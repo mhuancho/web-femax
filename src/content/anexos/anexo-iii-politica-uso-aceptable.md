@@ -8,7 +8,7 @@ notaReferencia: Este Anexo III forma parte integrante del Acuerdo de Uso del Ser
 
 ## 1. Uso Permitido
 
-El Cliente y sus usuarios autorizados podrán utilizar la Plataforma únicamente para los fines de gestión empresarial y facturación electrónica descritos en el documento principal, conforme a las funcionalidades habilitadas según el plan contratado.
+El Cliente y sus usuarios autorizados podrán utilizar la Plataforma únicamente para los fines de gestión de clientes, relaciones comerciales y facturación electrónica descritos en el documento principal, conforme a las funcionalidades habilitadas según el plan contratado.
 
 ## 2. Acciones Prohibidas
 
