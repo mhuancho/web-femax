@@ -3,7 +3,7 @@
 export const empresa = {
   razonSocial: "FEMAXX S.A.C.",
   nombreComercial: "FeMax CRM",
-  correo: "femaxsac@gmail.com",
+  correo: "femaxxsac@gmail.com",
   telefono: "+51 922 030 906",
   telefonoHref: "tel:+51922030906",
   direccion: "Av. Petit Thouars, 9 - 6",

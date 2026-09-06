@@ -12,7 +12,7 @@ De lunes a viernes, de 9:00 a.m. a 6:00 p.m. (hora del Perú), salvo feriados.
 
 ## 2. Canales de Soporte
 
-El Cliente podrá comunicarse a través del correo electrónico [femaxsac@gmail.com](mailto:femaxsac@gmail.com) o del teléfono [+51 922 030 906](tel:+51922030906). El canal formal de mesa de ayuda se encuentra _pendiente de definir_ y será comunicado oportunamente.
+Toda atención será realizada mediante el correo electrónico [femaxxsac@gmail.com](mailto:femaxxsac@gmail.com), el canal de WhatsApp o el teléfono [+51 922 030 906](tel:+51922030906).
 
 ## 3. Mantenimientos Programados
 
