@@ -25,6 +25,55 @@ html {
   scroll-margin-top: 5.5rem;
 }
 
+/* ─── Animaciones de entrada ───────────────────────────────────────────────
+   `.entrada`  → escalona la aparición de los hijos directos al cargar la página
+                 (solo CSS, no depende de JS; lo usa el Hero en todas las páginas).
+   `[data-revelar]` → aparece al entrar en pantalla; el observador de BaseLayout
+                 le añade `.visible`. Acepta `--retraso` para escalonar. */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entrada > * {
+    animation: aparecer 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--retraso, 0ms);
+  }
+
+  .entrada > *:nth-child(2) {
+    animation-delay: calc(var(--retraso, 0ms) + 90ms);
+  }
+
+  .entrada > *:nth-child(3) {
+    animation-delay: calc(var(--retraso, 0ms) + 170ms);
+  }
+
+  .entrada > *:nth-child(n + 4) {
+    animation-delay: calc(var(--retraso, 0ms) + 240ms);
+  }
+
+  /* Se oculta solo si hay JS, para que el contenido nunca quede invisible.
+     Se anima con `animation` (no `transition`) para no pisar las transiciones
+     de hover que ya tienen las tarjetas. */
+  .js [data-revelar] {
+    opacity: 0;
+  }
+
+  .js [data-revelar].visible {
+    opacity: 1;
+    animation: aparecer 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--retraso, 0ms);
+  }
+}
+
 /* Contenido documental: tipografía base para secciones y anexos */
 .doc-content p {
   font-size: 0.925rem;

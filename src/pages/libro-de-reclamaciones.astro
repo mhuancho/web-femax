@@ -39,7 +39,7 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
   <!-- HERO -->
   <Hero contenedor="max-w-6xl px-5 py-16 sm:py-20">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-14">
-      <div>
+      <div class="entrada">
         <p
           class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-gray-300"
         >
@@ -95,7 +95,7 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
     <!-- Guía lateral -->
     <aside class="mb-8 lg:mb-0">
       <div class="space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-2">
-        <div class:list={["doc-content bg-crema", claseTarjetaAside]}>
+        <div data-revelar class:list={["doc-content bg-crema", claseTarjetaAside]}>
           <h2 class={claseTituloAside}>Antes de reclamar</h2>
           <p>
             <strong>Reclamo:</strong> disconformidad relacionada a los productos o servicios contratados (por ejemplo,
@@ -107,7 +107,7 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
           </p>
         </div>
 
-        <div class:list={["bg-white", claseTarjetaAside]}>
+        <div data-revelar style="--retraso: 90ms" class:list={["bg-white", claseTarjetaAside]}>
           <h2 class={claseTituloAside}>Plazo de respuesta</h2>
           <p class="text-tinta text-[0.925rem] leading-relaxed">
             Recibirás una respuesta en un plazo no mayor a <strong class="text-carbon font-semibold"
@@ -116,7 +116,7 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
           </p>
         </div>
 
-        <div class:list={["bg-white", claseTarjetaAside]}>
+        <div data-revelar style="--retraso: 170ms" class:list={["bg-white", claseTarjetaAside]}>
           <h2 class={claseTituloAside}>¿Prefieres escribirnos?</h2>
           <ul class="text-tinta space-y-2 text-[0.925rem]">
             <li>
@@ -137,7 +137,7 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
 
     <!-- Hoja de reclamación -->
     <div class="min-w-0">
-      <div class="border-borde rounded-2xl border bg-white p-6 sm:p-8">
+      <div data-revelar style="--retraso: 60ms" class="border-borde rounded-2xl border bg-white p-6 sm:p-8">
         <div class="border-borde mb-7 border-b pb-5">
           <h2 class="text-carbon text-xl font-bold">Hoja de reclamación</h2>
           <p class="text-tinta-suave mt-1 text-sm">

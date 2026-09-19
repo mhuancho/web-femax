@@ -407,6 +407,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
 
     <div class="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
       <header
+        data-revelar
         class="relative overflow-hidden rounded-[2rem] bg-white/[0.045] px-7 py-9 shadow-[0_24px_70px_rgba(0,0,0,0.24)] ring-1 ring-white/10 sm:px-10 sm:py-11 lg:px-12"
       >
         <div class="from-naranja via-verde to-naranja absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r">
@@ -441,7 +442,11 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
         </div>
       </header>
 
-      <div class="mt-12 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+      <div
+        data-revelar
+        style="--retraso: 90ms"
+        class="mt-12 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16"
+      >
         <div class="flex flex-col justify-center">
           <article>
             <p class="text-naranja text-xs font-bold tracking-[0.2em] uppercase">Nuestro propósito</p>
@@ -458,8 +463,8 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
             <p class="text-verde text-xs font-bold tracking-[0.2em] uppercase">Hacia dónde vamos</p>
             <h3 class="text-verde mt-2 text-3xl font-medium sm:text-4xl">Visión</h3>
             <p class="mt-5 text-base leading-relaxed text-slate-200 sm:text-lg">
-              Ser el CRM referente para empresas que quieren construir relaciones duraderas, vender con orden y
-              crecer con información confiable.
+              Ser el CRM referente para empresas que quieren construir relaciones duraderas, vender con orden
+              y crecer con información confiable.
             </p>
           </article>
         </div>
@@ -537,12 +542,17 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
       Todo lo que tu equipo comercial necesita
     </h2>
     <p class="text-tinta-suave mx-auto mt-3 max-w-xl text-center">
-      Diseñado para pequeñas, medianas y grandes empresas que quieren conocer mejor a sus clientes y crecer sus ventas.
+      Diseñado para pequeñas, medianas y grandes empresas que quieren conocer mejor a sus clientes y crecer
+      sus ventas.
     </p>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        funcionalidades.map((f) => (
-          <div class="group border-borde hover:border-naranja/60 hover:shadow-naranja/10 rounded-2xl border bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-xl">
+        funcionalidades.map((f, i) => (
+          <div
+            data-revelar
+            style={`--retraso: ${i * 70}ms`}
+            class="group border-borde hover:border-naranja/60 hover:shadow-naranja/10 rounded-2xl border bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-xl"
+          >
             <div class="from-naranja/15 to-verde/15 text-naranja-oscuro group-hover:from-naranja group-hover:to-naranja-oscuro mb-4 inline-flex rounded-xl bg-gradient-to-br p-3 transition-colors group-hover:text-white">
               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d={f.icono} />
@@ -717,6 +727,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
   <!-- BANDA SUNAT -->
   <section class="from-verde-oscuro to-verde bg-gradient-to-r text-white">
     <div
+      data-revelar
       class="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-12 text-center lg:flex-row lg:justify-between lg:text-left"
     >
       <div class="max-w-2xl">
@@ -747,8 +758,10 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
     </p>
     <div class="mt-12 grid gap-6 lg:grid-cols-3">
       {
-        planes.map((p) => (
+        planes.map((p, i) => (
           <div
+            data-revelar
+            style={`--retraso: ${i * 80}ms`}
             class:list={[
               "relative flex flex-col rounded-2xl border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-xl",
               p.destacado ? "border-naranja shadow-naranja/15 shadow-lg" : "border-borde",
@@ -804,7 +817,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
   <!-- SEGURIDAD -->
   <section id="seguridad" class="bg-carbon text-white">
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-2">
-      <div>
+      <div data-revelar>
         <p class="text-verde text-xs font-bold tracking-widest uppercase">Seguridad y disponibilidad</p>
         <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Tu información, protegida y siempre disponible</h2>
         <p class="mt-4 leading-relaxed text-gray-400">
@@ -820,7 +833,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
           >.
         </p>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
+      <ul data-revelar style="--retraso: 100ms" class="grid gap-3 sm:grid-cols-2">
         {
           seguridad.map((s) => (
             <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm">
@@ -848,7 +861,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
   <!-- CONTACTO -->
   <section id="contacto" class="mx-auto max-w-6xl px-5 py-20">
     <div class="grid items-center gap-12 lg:grid-cols-2">
-      <div>
+      <div data-revelar>
         <p class="text-naranja-oscuro text-xs font-bold tracking-widest uppercase">Contacto</p>
         <h2 class="text-carbon mt-2 text-3xl font-bold sm:text-4xl">Conversemos sobre tu empresa</h2>
         <p class="text-tinta-suave mt-4 leading-relaxed">
@@ -868,8 +881,12 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
       </div>
       <div class="grid gap-4 sm:grid-cols-2">
         {
-          contacto.map((c) => (
-            <div class="border-borde rounded-2xl border bg-white p-5">
+          contacto.map((c, i) => (
+            <div
+              data-revelar
+              style={`--retraso: ${i * 70}ms`}
+              class="border-borde rounded-2xl border bg-white p-5"
+            >
               <div class="bg-crema text-naranja-oscuro mb-3 inline-flex rounded-lg p-2.5">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d={c.icono} />
