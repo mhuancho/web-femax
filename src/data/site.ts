@@ -68,6 +68,7 @@ export const badgeTitulo = (badge: string) => `Anexo ${badge.split(" ")[1] ?? ""
 
 /** Documentos legales para el menú "Legal" y el footer. */
 export const legales = [
+  { href: "/libro-de-reclamaciones", label: "Libro de Reclamaciones" },
   { href: "/terminos-y-condiciones", label: "Términos y Condiciones" },
   ...anexos.map((a) => ({ href: hrefAnexo(a), label: `${badgeTitulo(a.badge)} — ${a.corto}` })),
 ] as const;

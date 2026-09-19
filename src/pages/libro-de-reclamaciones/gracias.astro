@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import { empresa } from "../../data/site";
+---
+
+<BaseLayout
+  title="Reclamo recibido | FeMax CRM — FEMAXX S.A.C."
+  description="Tu reclamo o queja fue registrado correctamente en el Libro de Reclamaciones de FEMAXX S.A.C."
+>
+  <Hero contenedor="max-w-3xl px-5 py-24 text-center">
+    <span
+      class="bg-verde/15 text-verde mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full"
+    >
+      <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+      </svg>
+    </span>
+    <h1 class="text-3xl font-bold sm:text-4xl">Tu reclamo fue registrado</h1>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-gray-400">
+      Gracias por comunicarte con {empresa.razonSocial}. Recibirás una respuesta en un plazo no mayor a quince
+      (15) días hábiles, prorrogable por diez (10) días hábiles adicionales, al correo o teléfono que
+      registraste.
+    </p>
+    <a
+      href="/"
+      class="bg-naranja shadow-naranja/25 hover:bg-naranja-oscuro mt-8 inline-flex items-center gap-2.5 rounded-xl px-6 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5"
+    >
+      Volver al inicio
+    </a>
+  </Hero>
+</BaseLayout>

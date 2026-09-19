@@ -1,0 +1,364 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Callout from "../components/Callout.astro";
+import { anexos as anexosData, empresa } from "../data/site";
+
+const planesContratados = [
+  "Plan Trial",
+  "Plan PyME",
+  "Plan Pro",
+  "Facturación electrónica",
+  "Otro / No aplica",
+] as const;
+
+const tiposDocumento = ["DNI", "Carné de Extranjería", "Pasaporte", "RUC"] as const;
+
+const anexoRespaldo = anexosData.find((a) => a.slug === "anexo-iv-politica-respaldo-conservacion");
+
+/** Datos del proveedor exigidos por el Código de Protección y Defensa del Consumidor. */
+const datosProveedor = [
+  ["Razón social", empresa.razonSocial],
+  ["Domicilio", empresa.direccion],
+  ["Correo", empresa.correo],
+  ["Teléfono", empresa.telefono],
+  ["Atención", empresa.horarioCorto],
+] as const;
+
+const claseCampo =
+  "border-borde focus:border-naranja focus:ring-naranja/20 w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition-colors focus:ring-4";
+const claseEtiqueta = "text-carbon mb-1.5 block font-semibold";
+const claseTarjetaAside = "border-borde rounded-2xl border px-5 py-5";
+const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wider uppercase";
+---
+
+<BaseLayout
+  title="Libro de Reclamaciones | FeMax CRM — FEMAXX S.A.C."
+  description="Registra tu reclamo o queja sobre FeMax CRM, el CRM de FEMAXX S.A.C., conforme al Código de Protección y Defensa del Consumidor."
+>
+  <!-- HERO -->
+  <Hero contenedor="max-w-6xl px-5 py-16 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-14">
+      <div>
+        <p
+          class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-gray-300"
+        >
+          <span class="bg-verde h-1.5 w-1.5 rounded-full"></span>
+          Hoja de Reclamación Virtual
+        </p>
+        <h1 class="text-4xl leading-tight font-bold sm:text-5xl">
+          Libro de <span class="text-naranja">Reclamaciones</span>
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-gray-400">
+          Este Libro de Reclamaciones Virtual está a disposición del consumidor para registrar un reclamo o
+          una queja relacionada con FeMax CRM, conforme al Código de Protección y Defensa del Consumidor (Ley
+          N° 29571).
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3 text-sm">
+          <span class="rounded-lg bg-white/10 px-3.5 py-2"
+            >Respuesta en <strong class="font-semibold text-white">15 días hábiles</strong></span
+          >
+          <span class="rounded-lg bg-white/10 px-3.5 py-2"
+            >Registro <strong class="font-semibold text-white">100 % en línea</strong></span
+          >
+          <a
+            href="#formulario"
+            class="bg-verde hover:bg-verde-oscuro rounded-lg px-3.5 py-2 font-semibold text-white transition-colors"
+          >
+            Ir al formulario ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Identificación del proveedor -->
+      <aside class="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur sm:p-6">
+        <p class="mb-4 text-xs font-bold tracking-wider text-gray-400 uppercase">Datos del proveedor</p>
+        <dl class="space-y-3.5 text-sm">
+          {
+            datosProveedor.map(([etiqueta, valor]) => (
+              <div>
+                <dt class="text-xs text-gray-400">{etiqueta}</dt>
+                <dd class="font-semibold text-white">{valor}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </Hero>
+
+  <!-- CUERPO -->
+  <div
+    id="formulario"
+    class="mx-auto max-w-6xl px-5 py-14 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-12"
+  >
+    <!-- Guía lateral -->
+    <aside class="mb-8 lg:mb-0">
+      <div class="space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-2">
+        <div class:list={["doc-content bg-crema", claseTarjetaAside]}>
+          <h2 class={claseTituloAside}>Antes de reclamar</h2>
+          <p>
+            <strong>Reclamo:</strong> disconformidad relacionada a los productos o servicios contratados (por ejemplo,
+            cobros indebidos, errores en la facturación electrónica o incumplimiento del servicio contratado).
+          </p>
+          <p class="mb-0!">
+            <strong>Queja:</strong> disconformidad no relacionada con los productos o servicios, o malestar respecto
+            a la atención al cliente.
+          </p>
+        </div>
+
+        <div class:list={["bg-white", claseTarjetaAside]}>
+          <h2 class={claseTituloAside}>Plazo de respuesta</h2>
+          <p class="text-tinta text-[0.925rem] leading-relaxed">
+            Recibirás una respuesta en un plazo no mayor a <strong class="text-carbon font-semibold"
+              >15 días hábiles</strong
+            >, prorrogable por 10 días hábiles adicionales previo aviso.
+          </p>
+        </div>
+
+        <div class:list={["bg-white", claseTarjetaAside]}>
+          <h2 class={claseTituloAside}>¿Prefieres escribirnos?</h2>
+          <ul class="text-tinta space-y-2 text-[0.925rem]">
+            <li>
+              <a href={`mailto:${empresa.correo}`} class="text-naranja-oscuro font-semibold hover:underline"
+                >{empresa.correo}</a
+              >
+            </li>
+            <li>
+              <a href={empresa.telefonoHref} class="text-naranja-oscuro font-semibold hover:underline"
+                >{empresa.telefono}</a
+              >
+            </li>
+            <li class="text-tinta-suave">{empresa.horario}</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Hoja de reclamación -->
+    <div class="min-w-0">
+      <div class="border-borde rounded-2xl border bg-white p-6 sm:p-8">
+        <div class="border-borde mb-7 border-b pb-5">
+          <h2 class="text-carbon text-xl font-bold">Hoja de reclamación</h2>
+          <p class="text-tinta-suave mt-1 text-sm">
+            Completa los datos del formulario. Los campos marcados con <span class="text-naranja-oscuro"
+              >*</span
+            > son obligatorios.
+          </p>
+        </div>
+
+        <form
+          name="libro-de-reclamaciones"
+          method="POST"
+          action="/libro-de-reclamaciones/gracias"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="space-y-9"
+        >
+          <input type="hidden" name="form-name" value="libro-de-reclamaciones" />
+          <p class="hidden">
+            <label>
+              No llenar este campo: <input name="bot-field" />
+            </label>
+          </p>
+
+          <fieldset>
+            <legend class="mb-4 flex items-center gap-3">
+              <span
+                class="bg-naranja/10 text-naranja-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                >1</span
+              >
+              <span class="text-carbon text-xs font-bold tracking-widest uppercase"
+                >Datos del consumidor reclamante</span
+              >
+            </legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="block text-sm sm:col-span-2">
+                <span class={claseEtiqueta}>Nombres y apellidos *</span>
+                <input type="text" name="nombres_apellidos" required autocomplete="name" class={claseCampo} />
+              </label>
+
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Tipo de documento *</span>
+                <select name="tipo_documento" required class:list={["bg-white", claseCampo]}>
+                  {tiposDocumento.map((t) => <option value={t}>{t}</option>)}
+                </select>
+              </label>
+
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Número de documento *</span>
+                <input type="text" name="numero_documento" required inputmode="numeric" class={claseCampo} />
+              </label>
+
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Teléfono *</span>
+                <input type="tel" name="telefono" required autocomplete="tel" class={claseCampo} />
+              </label>
+
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Correo electrónico *</span>
+                <input type="email" name="correo" required autocomplete="email" class={claseCampo} />
+              </label>
+
+              <label class="block text-sm sm:col-span-2">
+                <span class={claseEtiqueta}>Domicilio *</span>
+                <input
+                  type="text"
+                  name="domicilio"
+                  required
+                  autocomplete="street-address"
+                  class={claseCampo}
+                />
+              </label>
+
+              <label class="block text-sm sm:col-span-2">
+                <span class={claseEtiqueta}>Nombre del padre, madre o apoderado</span>
+                <input type="text" name="apoderado" class={claseCampo} />
+                <span class="text-tinta-suave mt-1.5 block text-xs"
+                  >Solo si el reclamante es menor de edad.</span
+                >
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-4 flex items-center gap-3">
+              <span
+                class="bg-naranja/10 text-naranja-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                >2</span
+              >
+              <span class="text-carbon text-xs font-bold tracking-widest uppercase"
+                >Detalle del bien contratado</span
+              >
+            </legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Servicio o plan contratado *</span>
+                <select name="servicio_contratado" required class:list={["bg-white", claseCampo]}>
+                  {planesContratados.map((p) => <option value={p}>{p}</option>)}
+                </select>
+              </label>
+
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Monto reclamado (S/, si aplica)</span>
+                <input type="number" min="0" step="0.01" name="monto_reclamado" class={claseCampo} />
+              </label>
+
+              <label class="block text-sm sm:col-span-2">
+                <span class={claseEtiqueta}>Fecha de contratación o del incidente *</span>
+                <input type="date" name="fecha_incidente" required class:list={["sm:w-1/2", claseCampo]} />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-4 flex items-center gap-3">
+              <span
+                class="bg-naranja/10 text-naranja-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                >3</span
+              >
+              <span class="text-carbon text-xs font-bold tracking-widest uppercase">Tipo de reclamación</span>
+            </legend>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label
+                class="border-borde has-checked:border-verde has-checked:bg-verde/5 hover:border-verde/60 flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors"
+              >
+                <input type="radio" name="tipo" value="Reclamo" required class="accent-verde mt-1 h-4 w-4" />
+                <span>
+                  <span class="text-carbon block font-semibold">Reclamo</span>
+                  <span class="text-tinta-suave">Disconformidad relacionada al producto o servicio.</span>
+                </span>
+              </label>
+              <label
+                class="border-borde has-checked:border-verde has-checked:bg-verde/5 hover:border-verde/60 flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors"
+              >
+                <input type="radio" name="tipo" value="Queja" required class="accent-verde mt-1 h-4 w-4" />
+                <span>
+                  <span class="text-carbon block font-semibold">Queja</span>
+                  <span class="text-tinta-suave"
+                    >Disconformidad no relacionada al producto o servicio, o malestar en la atención.</span
+                  >
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-4 flex items-center gap-3">
+              <span
+                class="bg-naranja/10 text-naranja-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                >4</span
+              >
+              <span class="text-carbon text-xs font-bold tracking-widest uppercase">Detalle</span>
+            </legend>
+            <div class="space-y-4">
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Detalle del reclamo o queja *</span>
+                <textarea name="detalle" required rows="5" class={claseCampo}></textarea>
+              </label>
+              <label class="block text-sm">
+                <span class={claseEtiqueta}>Pedido del consumidor *</span>
+                <textarea name="pedido" required rows="3" class={claseCampo}></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <Callout>
+            De conformidad con el Código de Protección y Defensa del Consumidor (Ley N° 29571) y su
+            reglamento, FEMAXX S.A.C. dará respuesta a su reclamo o queja en un plazo no mayor a quince (15)
+            días hábiles, prorrogable por diez (10) días hábiles adicionales, informando al consumidor dicha
+            prórroga. La formulación del reclamo no impide acudir a otras vías de solución de controversias,
+            ni es un requisito previo para interponer una denuncia ante el INDECOPI.
+          </Callout>
+
+          <div class="border-borde bg-crema/60 space-y-3 rounded-xl border px-4 py-4">
+            <label class="text-tinta flex items-start gap-2.5 text-sm">
+              <input
+                type="checkbox"
+                name="declaracion_veracidad"
+                required
+                class="accent-verde mt-0.5 h-4 w-4 shrink-0"
+              />
+              Declaro que la información consignada en este formulario es verdadera.
+            </label>
+            <label class="text-tinta flex items-start gap-2.5 text-sm">
+              <input
+                type="checkbox"
+                name="autorizacion_datos"
+                required
+                class="accent-verde mt-0.5 h-4 w-4 shrink-0"
+              />
+              <span>
+                Autorizo el tratamiento de mis datos personales para la atención de este reclamo o queja{
+                  anexoRespaldo && (
+                    <>
+                      , conforme al{" "}
+                      <a
+                        href={`/${anexoRespaldo.slug}`}
+                        class="text-naranja-oscuro font-semibold hover:underline"
+                      >
+                        {anexoRespaldo.nombre}
+                      </a>
+                    </>
+                  )
+                }.
+              </span>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
+              type="submit"
+              class="bg-naranja shadow-naranja/25 hover:bg-naranja-oscuro w-full rounded-xl px-6 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 sm:w-auto"
+            >
+              Enviar reclamo
+            </button>
+            <p class="text-tinta-suave text-sm">
+              Recibirás una copia de tu reclamo en el correo que registres.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
