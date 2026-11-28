@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import isotipo from "../assets/isotipo.png";
 import { empresa } from "../data/site";
+import { products } from "../data/products";
 
 const funcionalidades = [
   {
@@ -49,55 +50,13 @@ const funcionalidades = [
   },
 ] as const;
 
-const planes = [
-  {
-    nombre: "Trial",
-    precio: "Gratis",
-    descripcion: "Plan de evaluación para conocer la Plataforma antes de contratar un plan pago.",
-    caracteristicas: [
-      "Acceso limitado en el tiempo",
-      "Funcionalidades básicas para evaluar",
-      "Sin compromiso de pago",
-      "Ideal para conocer FeMax",
-    ],
-    cta: "Probar gratis",
-    destacado: false,
-  },
-  {
-    nombre: "PyME",
-    precio: "Consultar",
-    descripcion: "Orientado a pequeñas y medianas empresas que necesitan crecer con orden.",
-    caracteristicas: [
-      "Funcionalidades ampliadas",
-      "Mayor cantidad de usuarios",
-      "Más sucursales",
-      "Mayor volumen de comprobantes",
-    ],
-    cta: "Solicitar propuesta",
-    destacado: true,
-  },
-  {
-    nombre: "Pro",
-    precio: "Consultar",
-    descripcion: "Para empresas de mayor escala que requieren el máximo de la Plataforma.",
-    caracteristicas: [
-      "Acceso completo a la Plataforma",
-      "Mayores límites de uso",
-      "Soporte prioritario",
-      "Facturación mensual o anual",
-    ],
-    cta: "Solicitar propuesta",
-    destacado: false,
-  },
-] as const;
-
 const seguridad = [
-  "Conexión cifrada mediante protocolo HTTPS",
-  "Cifrado de contraseñas de los usuarios",
-  "Control de acceso y auditoría de actividades",
-  "Copias de seguridad (backups) periódicas",
-  "Registro de eventos (logs) del sistema",
-  "Monitoreo continuo de la infraestructura",
+  "Acceso protegido a cada producto",
+  "Credenciales API administrables desde tu cuenta",
+  "Seguimiento de consultas y movimientos",
+  "Disponibilidad visible según cada servicio",
+  "Canales de soporte para consultas e incidencias",
+  "Controles de acceso para las operaciones de cuenta",
 ] as const;
 
 const contacto = [
@@ -133,25 +92,25 @@ const contacto = [
 const heroSlides = [
   {
     variant: "intro",
-    badge: "CRM en la nube · 100% conectado",
-    titulo: "Convierte cada relación comercial en una oportunidad de crecimiento",
+    badge: "Consultoría y soluciones tecnológicas",
+    titulo: "Tecnología que conecta empresas, personas y sistemas",
     descripcion:
-      "FeMax CRM centraliza clientes, oportunidades, actividades y ventas para que tu equipo venda mejor, con la operación y la facturación conectadas en un solo lugar.",
+      "En FEMAXX diseñamos soluciones digitales para la gestión empresarial y la integración de servicios. Conoce Femax APIs, Femax CRM y nuestra hoja de ruta.",
   },
   {
     variant: "promo",
-    badge: "Promoción de lanzamiento",
-    titulo: "Tu equipo comercial, listo desde el primer día.",
+    badge: "Disponible para desarrolladores",
+    titulo: "Integra consultas con Femax APIs",
     descripcion:
-      "Configuramos FeMax CRM y guiamos a tu equipo para que adopte una forma simple, ordenada y medible de gestionar sus relaciones comerciales.",
-    puntos: ["Configuración inicial", "Usuarios y permisos", "Capacitación básica"],
+      "Conecta tus aplicaciones con consultas de DNI, RUC y tipo de cambio mediante una API REST con autenticación por credenciales.",
+    puntos: ["API REST v1", "Consultas individuales y por lotes", "Documentación dentro del sistema"],
   },
   {
     variant: "product",
-    badge: "Producto destacado",
-    titulo: "Toda tu relación con clientes, en un solo entorno.",
+    badge: "Femax CRM · próximamente · en pruebas",
+    titulo: "Ordena tu gestión comercial en un solo lugar",
     descripcion:
-      "Consulta clientes, oportunidades, ventas, inventario y comprobantes desde cualquier lugar. La información se mantiene centralizada para decidir con mayor rapidez.",
+      "Conoce la solución Femax para centralizar clientes, oportunidades, ventas, inventario y facturación electrónica. Solicita una demo para participar en las pruebas.",
     puntos: [
       "Ventas y stock en tiempo real",
       "Sucursales y usuarios por rol",
@@ -170,8 +129,8 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
 ---
 
 <BaseLayout
-  title="FeMax CRM — Gestión de Clientes y Ventas"
-  description="FeMax CRM es la plataforma en la nube de FEMAXX S.A.C. para gestionar clientes, oportunidades, actividades y ventas, con inventario y facturación electrónica conectados."
+  title="FEMAXX S.A.C. | Tecnología para empresas y desarrolladores"
+  description="FEMAXX S.A.C. es una consultora tecnológica. Conoce Femax APIs, Femax CRM y nuestra hoja de ruta de productos digitales."
 >
   <!-- HERO -->
   <Hero contenedor="max-w-6xl px-5 py-0">
@@ -199,8 +158,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
 
                     {slide.variant === "intro" ? (
                       <h1 class="mt-6 max-w-2xl text-4xl leading-[1.12] font-bold text-white sm:text-5xl lg:text-[3.4rem]">
-                        Gestiona tu empresa y <span class="text-naranja">factura electrónicamente</span> en un
-                        solo lugar
+                        FEMAXX: <span class="text-naranja">tecnología para empresas</span> y desarrolladores
                       </h1>
                     ) : (
                       <h2 class="mt-6 max-w-2xl text-4xl leading-[1.12] font-bold text-white sm:text-5xl">
@@ -235,10 +193,10 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
 
                     <div class="mt-8 flex flex-wrap gap-3">
                       <a
-                        href="#planes"
+                        href="#productos"
                         class="bg-naranja shadow-naranja/25 hover:bg-naranja-oscuro rounded-xl px-6 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5"
                       >
-                        {slide.variant === "promo" ? "Conocer promoción" : "Ver planes"}
+                        {slide.variant === "promo" ? "Explorar Femax APIs" : "Ver productos"}
                       </a>
                       <a
                         href="#contacto"
@@ -251,16 +209,16 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
                     {slide.variant === "intro" && (
                       <dl class="mt-9 flex flex-wrap gap-x-9 gap-y-4 min-[1340px]:hidden">
                         <div>
-                          <dd class="text-verde text-xl font-bold">99%</dd>
-                          <dt class="text-xs text-gray-400">disponibilidad mensual</dt>
+                          <dd class="text-verde text-xl font-bold">API v1</dd>
+                          <dt class="text-xs text-gray-400">Femax APIs disponible</dt>
                         </div>
                         <div>
-                          <dd class="text-verde text-xl font-bold">SUNAT</dd>
-                          <dt class="text-xs text-gray-400">facturación conforme a norma</dt>
+                          <dd class="text-verde text-xl font-bold">DNI · RUC</dd>
+                          <dt class="text-xs text-gray-400">consultas documentales</dt>
                         </div>
                         <div>
-                          <dd class="text-verde text-xl font-bold">24/7</dd>
-                          <dt class="text-xs text-gray-400">acceso desde cualquier lugar</dt>
+                          <dd class="text-verde text-xl font-bold">2027</dd>
+                          <dt class="text-xs text-gray-400">Femax PSE en hoja de ruta</dt>
                         </div>
                       </dl>
                     )}
@@ -340,16 +298,16 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
                       class="absolute top-6 hidden w-56 gap-5 min-[1340px]:grid"
                     >
                       <div class="border-verde/50 border-l-2 pl-4">
-                        <dd class="text-verde text-2xl font-bold">99%</dd>
-                        <dt class="mt-1 text-sm text-gray-300">disponibilidad mensual</dt>
+                        <dd class="text-verde text-2xl font-bold">API v1</dd>
+                        <dt class="mt-1 text-sm text-gray-300">Femax APIs disponible</dt>
                       </div>
                       <div class="border-verde/50 border-l-2 pl-4">
-                        <dd class="text-verde text-2xl font-bold">SUNAT</dd>
-                        <dt class="mt-1 text-sm text-gray-300">facturación conforme a norma</dt>
+                        <dd class="text-verde text-2xl font-bold">DNI · RUC</dd>
+                        <dt class="mt-1 text-sm text-gray-300">consultas documentales</dt>
                       </div>
                       <div class="border-verde/50 border-l-2 pl-4">
-                        <dd class="text-verde text-2xl font-bold">24/7</dd>
-                        <dt class="mt-1 text-sm text-gray-300">acceso desde cualquier lugar</dt>
+                        <dd class="text-verde text-2xl font-bold">2027</dd>
+                        <dt class="mt-1 text-sm text-gray-300">Femax PSE en hoja de ruta</dt>
                       </div>
                     </dl>
                   )}
@@ -425,18 +383,18 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
             <span
               class="bg-verde/10 text-verde hidden rounded-full px-4 py-2 text-xs font-bold tracking-[0.16em] uppercase sm:inline-flex"
             >
-              FEMAXX S.A.C.
+              CONSULTORÍA TECNOLÓGICA
             </span>
           </div>
 
           <p class="mt-8 text-xl leading-relaxed font-semibold text-white sm:text-2xl">
-            <span class="text-naranja">Somos FEMAXX S.A.C.</span>, la empresa que desarrolla FeMax CRM para
-            fortalecer las relaciones comerciales y simplificar la gestión diaria de los negocios.
+            <span class="text-naranja">Somos FEMAXX S.A.C.</span>, una consultora tecnológica que crea soluciones
+            digitales para empresas, profesionales y desarrolladores.
           </p>
           <p class="mt-5 max-w-5xl leading-relaxed text-slate-300">
-            Creamos un CRM en la nube que conecta clientes, oportunidades, actividades, ventas, inventario y
-            facturación electrónica. Convertimos procesos comerciales complejos en herramientas claras,
-            seguras y fáciles de usar.
+            Nuestro portafolio reúne Femax APIs, disponible para integraciones, Femax CRM, próximamente en pruebas,
+            y Femax PSE, previsto en nuestra hoja de ruta para 2027. También acompañamos a
+            organizaciones en sus iniciativas de transformación y desarrollo tecnológico.
           </p>
         </div>
       </header>
@@ -458,8 +416,8 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
             <p class="text-verde text-xs font-bold tracking-[0.2em] uppercase">Hacia dónde vamos</p>
             <h3 class="text-verde mt-2 text-3xl font-medium sm:text-4xl">Visión</h3>
             <p class="mt-5 text-base leading-relaxed text-slate-200 sm:text-lg">
-              Ser el CRM referente para empresas que quieren construir relaciones duraderas, vender con orden y
-              crecer con información confiable.
+              Crear tecnología útil y accesible que ayude a empresas y equipos a operar mejor y
+              conectar sus procesos con información confiable.
             </p>
           </article>
         </div>
@@ -530,20 +488,49 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
       </div>
     </div>
   </section>
-  <!-- FUNCIONALIDADES -->
-  <section id="funcionalidades" class="mx-auto max-w-6xl px-5 py-20">
-    <p class="text-naranja-oscuro text-center text-xs font-bold tracking-widest uppercase">Funcionalidades</p>
-    <h2 class="text-carbon mx-auto mt-2 max-w-2xl text-center text-3xl font-bold sm:text-4xl">
-      Todo lo que tu equipo comercial necesita
-    </h2>
-    <p class="text-tinta-suave mx-auto mt-3 max-w-xl text-center">
-      Diseñado para pequeñas, medianas y grandes empresas que quieren conocer mejor a sus clientes y crecer sus ventas.
-    </p>
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <!-- PRODUCTOS -->
+  <section id="productos" class="bg-crema border-borde border-y">
+    <div class="mx-auto max-w-6xl px-5 py-20">
+      <p class="text-naranja-oscuro text-center text-xs font-bold tracking-widest uppercase">Tecnología y consultoría</p>
+      <h2 class="text-carbon mx-auto mt-2 max-w-3xl text-center text-3xl font-bold sm:text-4xl">Productos para empresas y desarrolladores</h2>
+      <p class="text-tinta-suave mx-auto mt-3 max-w-2xl text-center leading-relaxed">Explora nuestros productos disponibles, próximos lanzamientos y servicios de consultoría.</p>
+      <div class="mt-10 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {products.map((product) => (
+          <article class="group border-borde relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7">
+            <span class:list={["absolute inset-x-0 top-0 h-1", product.statusKind === "available" ? "bg-verde" : "bg-naranja/70"]} aria-hidden="true"></span>
+            <div class="flex flex-wrap items-start justify-between gap-3 pt-1">
+              <p class="text-naranja-oscuro max-w-[12rem] text-xs leading-relaxed font-bold tracking-wide uppercase">{product.category}</p>
+              <span class:list={["max-w-full rounded-full px-2.5 py-1 text-center text-[10px] leading-snug font-bold sm:max-w-[11rem]", product.statusKind === "available" ? "bg-green-100 text-green-800" : "bg-crema text-tinta"]}>{product.status}</span>
+            </div>
+            <h3 class="text-carbon mt-5 text-2xl font-bold tracking-tight">{product.name}</h3>
+            <p class="text-tinta-suave mt-3 min-h-12 flex-1 text-sm leading-relaxed">{product.summary}</p>
+            <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
+              {product.bullets.slice(0, 3).map((item) => <li class="text-tinta flex gap-2 text-sm"><span class="text-verde" aria-hidden="true">✓</span>{item}</li>)}
+            </ul>
+            <a href={product.href} class="text-naranja-oscuro mt-6 inline-flex items-center justify-between border-t border-slate-100 pt-4 font-semibold transition-colors group-hover:text-naranja-oscuro hover:underline">
+              {product.slug === "femax-apis" ? "Conocer Femax APIs" : product.slug === "femax-crm" ? "Solicitar demo" : "Conocer la hoja de ruta"}
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES CRM -->
+  <section id="funcionalidades" class="border-borde border-b bg-gradient-to-b from-white to-crema/70">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-naranja/20 bg-white px-3 py-1.5 text-[11px] font-bold text-naranja-oscuro shadow-sm"><span class="h-1.5 w-1.5 rounded-full bg-naranja"></span>Disponible próximamente · en pruebas</span>
+      <p class="text-naranja-oscuro mt-7 text-xs font-bold tracking-widest uppercase">Femax CRM</p>
+      <h2 class="text-carbon mt-2 text-3xl font-bold sm:text-4xl">Una gestión comercial conectada</h2>
+      <p class="text-tinta-suave mt-4 leading-relaxed">Centraliza clientes, oportunidades, actividades, ventas, inventario y facturación electrónica. Solicita una demo para conocer el producto y participar en las próximas pruebas.</p>
+    </div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         funcionalidades.map((f) => (
-          <div class="group border-borde hover:border-naranja/60 hover:shadow-naranja/10 rounded-2xl border bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-xl">
-            <div class="from-naranja/15 to-verde/15 text-naranja-oscuro group-hover:from-naranja group-hover:to-naranja-oscuro mb-4 inline-flex rounded-xl bg-gradient-to-br p-3 transition-colors group-hover:text-white">
+          <div class="group border-borde hover:border-naranja/40 hover:shadow-naranja/10 rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
+            <div class="from-naranja/10 to-verde/10 text-naranja-oscuro group-hover:from-naranja group-hover:to-naranja-oscuro mb-4 inline-flex rounded-xl bg-gradient-to-br p-3 transition-colors group-hover:text-white">
               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d={f.icono} />
               </svg>
@@ -553,6 +540,10 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
           </div>
         ))
       }
+    </div>
+    <div class="mt-9 text-center">
+      <a href="/productos/femax-crm" class="bg-naranja hover:bg-naranja-oscuro inline-flex rounded-xl px-6 py-3 font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">Conocer Femax CRM · solicitar demo</a>
+    </div>
     </div>
   </section>
 
@@ -714,103 +705,36 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
     }
   </style>
 
-  <!-- BANDA SUNAT -->
+  <!-- BANNER FEMAX APIS -->
   <section class="from-verde-oscuro to-verde bg-gradient-to-r text-white">
     <div
       class="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-12 text-center lg:flex-row lg:justify-between lg:text-left"
     >
       <div class="max-w-2xl">
-        <h2 class="text-2xl font-bold">Facturación electrónica conforme a la SUNAT</h2>
+        <h2 class="text-2xl font-bold">Femax APIs ya está disponible</h2>
         <p class="mt-2 text-white/85">
-          Emite tus comprobantes con validación a través de PSE/OSE, obtén la Constancia de Recepción (CDR) y
-          consulta tus comprobantes emitidos directamente en la Plataforma.
+          Integra consultas de DNI, RUC y tipo de cambio. Solicita una demo para conocer Femax APIs y acceder a la
+          documentación de integración dentro del sistema.
         </p>
       </div>
       <a
-        href="#contacto"
+        href="mailto:femaxxsac@gmail.com?subject=Quiero%20una%20demo%20de%20Femax%20APIs"
         class="text-verde-oscuro shrink-0 rounded-xl bg-white px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 hover:shadow-lg"
       >
-        Quiero saber más
+        Solicitar demo y acceso
       </a>
     </div>
   </section>
 
-  <!-- PLANES -->
-  <section id="planes" class="mx-auto max-w-6xl px-5 py-20">
-    <p class="text-naranja-oscuro text-center text-xs font-bold tracking-widest uppercase">Planes</p>
-    <h2 class="text-carbon mx-auto mt-2 max-w-2xl text-center text-3xl font-bold sm:text-4xl">
-      Un plan para cada etapa de tu empresa
-    </h2>
-    <p class="text-tinta-suave mx-auto mt-3 max-w-xl text-center">
-      Las condiciones comerciales, precios y límites específicos están disponibles en la propuesta comercial
-      correspondiente.
-    </p>
-    <div class="mt-12 grid gap-6 lg:grid-cols-3">
-      {
-        planes.map((p) => (
-          <div
-            class:list={[
-              "relative flex flex-col rounded-2xl border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-xl",
-              p.destacado ? "border-naranja shadow-naranja/15 shadow-lg" : "border-borde",
-            ]}
-          >
-            {p.destacado && (
-              <span class="bg-naranja absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3.5 py-1 text-xs font-bold text-white">
-                Más popular
-              </span>
-            )}
-            <h3 class="text-carbon text-lg font-bold">{p.nombre}</h3>
-            <p class="text-verde-oscuro mt-1 text-3xl font-bold">{p.precio}</p>
-            <p class="text-tinta-suave mt-3 text-sm leading-relaxed">{p.descripcion}</p>
-            <ul class="mt-5 mb-7 space-y-2.5">
-              {p.caracteristicas.map((c) => (
-                <li class="text-tinta flex items-start gap-2.5 text-sm">
-                  <svg
-                    class="text-verde mt-0.5 h-4 w-4 shrink-0"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-                  </svg>
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#contacto"
-              class:list={[
-                "mt-auto rounded-xl px-5 py-2.5 text-center font-semibold transition-colors",
-                p.destacado
-                  ? "bg-naranja hover:bg-naranja-oscuro text-white"
-                  : "border-carbon/20 text-carbon hover:bg-carbon border hover:text-white",
-              ]}
-            >
-              {p.cta}
-            </a>
-          </div>
-        ))
-      }
-    </div>
-    <p class="text-tinta-suave mt-8 text-center text-sm">
-      Facturación mensual o anual · Renovación automática · Cancela según lo previsto en los{" "}
-      <a href="/terminos-y-condiciones" class="text-naranja-oscuro font-semibold hover:underline"
-        >Términos y Condiciones</a
-      >.
-    </p>
-  </section>
-
   <!-- SEGURIDAD -->
-  <section id="seguridad" class="bg-carbon text-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-2">
-      <div>
+  <section id="seguridad" class="bg-carbon relative overflow-hidden text-white">
+    <div class="pointer-events-none absolute -top-32 right-0 h-80 w-80 rounded-full bg-verde/10 blur-3xl"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <div class="max-w-xl">
         <p class="text-verde text-xs font-bold tracking-widest uppercase">Seguridad y disponibilidad</p>
-        <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Tu información, protegida y siempre disponible</h2>
+        <h2 class="mt-3 text-3xl font-bold leading-tight sm:text-4xl">Controles claros para una experiencia confiable</h2>
         <p class="mt-4 leading-relaxed text-gray-400">
-          FeMax CRM administra la infraestructura cloud, la seguridad del servidor y de la base de datos, las
-          actualizaciones y el monitoreo permanente, para que tú te concentres en tus clientes. Conoce el
-          detalle en el{" "}
+          Cada producto informa sus capacidades, estado de servicio y condiciones de uso. Revisa el alcance y las responsabilidades en el{" "}
           <a
             href="/anexo-i-modelo-responsabilidad-compartida"
             class="text-naranja font-semibold hover:underline">Modelo de Responsabilidad Compartida</a
@@ -823,7 +747,7 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
       <ul class="grid gap-3 sm:grid-cols-2">
         {
           seguridad.map((s) => (
-            <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm">
+            <li class="flex min-h-20 items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-4 text-sm leading-relaxed transition-colors hover:border-verde/30 hover:bg-white/[0.07]">
               <svg
                 class="text-verde mt-0.5 h-4.5 w-4.5 shrink-0"
                 fill="none"
@@ -852,11 +776,11 @@ const matrixCells = Array.from({ length: 63 }, (_, index) => ({
         <p class="text-naranja-oscuro text-xs font-bold tracking-widest uppercase">Contacto</p>
         <h2 class="text-carbon mt-2 text-3xl font-bold sm:text-4xl">Conversemos sobre tu empresa</h2>
         <p class="text-tinta-suave mt-4 leading-relaxed">
-          Escríbenos para conocer FeMax CRM, solicitar una propuesta comercial o resolver cualquier consulta
-          sobre la solución. Te responderemos dentro de nuestro horario de atención.
+          Escríbenos para conocer Femax APIs, solicitar una demo de Femax CRM o conversar sobre Femax PSE y
+          nuestras iniciativas de consultoría tecnológica.
         </p>
         <a
-          href="mailto:femaxxsac@gmail.com?subject=Quiero%20conocer%20FeMax"
+          href="mailto:femaxxsac@gmail.com?subject=Quiero%20conocer%20FEMAXX"
           class="bg-verde shadow-verde/25 hover:bg-verde-oscuro mt-7 inline-flex items-center gap-2.5 rounded-xl px-6 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5"
         >
           Escríbenos

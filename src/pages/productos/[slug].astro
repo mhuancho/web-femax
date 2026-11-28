@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { crmPlans, products } from "../../data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const isCrm = product.slug === "femax-crm";
+const isApi = product.slug === "femax-apis";
+const subject = encodeURIComponent(`Quiero conocer ${product.name}`);
+const contactHref = `mailto:femaxxsac@gmail.com?subject=${subject}`;
+---
+
+<BaseLayout title={`${product.name} | FEMAXX S.A.C.`} description={product.description}>
+  <section class="bg-carbon relative overflow-hidden text-white">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="bg-naranja/15 absolute -top-36 right-0 h-96 w-96 rounded-full blur-3xl"></div>
+      <div class="bg-verde/10 absolute -bottom-40 left-0 h-96 w-96 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative mx-auto max-w-6xl px-5 py-20 sm:py-28">
+      <a href="/#productos" class="text-sm text-gray-300 hover:text-white">← Todos los productos</a>
+      <div class="mt-10 max-w-3xl">
+        <p class="text-verde text-xs font-bold tracking-[0.2em] uppercase">{product.category}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <h1 class="text-4xl font-bold sm:text-6xl">{product.name}</h1>
+          <span class:list={[
+            "rounded-full px-3 py-1.5 text-xs font-semibold",
+            product.statusKind === "available" ? "bg-verde/15 text-green-300" : "bg-white/10 text-gray-200",
+          ]}>{product.status}</span>
+        </div>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">{product.description}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={contactHref} class="bg-naranja hover:bg-naranja-oscuro rounded-xl px-6 py-3 font-semibold text-white transition-colors">{isApi ? "Solicitar demo y acceso" : product.cta}</a>
+          {!isApi && (
+            <a href="/#contacto" class="rounded-xl bg-white/10 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/15">Contactar a FEMAXX</a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1fr_0.8fr] lg:py-20">
+    <div>
+      <p class="text-naranja-oscuro text-xs font-bold tracking-widest uppercase">{isApi ? "Capacidades" : isCrm ? "Enfoque" : "Hoja de ruta"}</p>
+      <h2 class="text-carbon mt-2 text-3xl font-bold">{isApi ? "Integra Femax en tus sistemas" : isCrm ? "Una operación comercial más conectada" : "Una nueva experiencia de emisión electrónica"}</h2>
+      <ul class="mt-8 space-y-4">
+        {product.bullets.map((item) => (
+          <li class="text-tinta flex items-start gap-3">
+            <span class="bg-verde/10 text-verde-oscuro mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full" aria-hidden="true">✓</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      {isApi && <p class="text-tinta-suave mt-8 text-sm leading-relaxed">La disponibilidad de cada consulta depende de la fuente configurada. Solo las consultas exitosas descuentan créditos. La documentación técnica se encuentra dentro del sistema y se habilita al acceder a Femax APIs.</p>}
+      {product.statusKind !== "available" && <p class="text-tinta-suave mt-8 text-sm leading-relaxed">El estado y alcance indicado corresponde a la planificación actual de FEMAXX S.A.C. Solicita una demo o escríbenos para conocer el avance.</p>}
+    </div>
+    <aside class="border-borde bg-crema h-fit rounded-3xl border p-7 sm:p-9">
+      <p class="text-naranja-oscuro text-xs font-bold tracking-widest uppercase">{isApi ? "Para empezar" : "Conversemos"}</p>
+      <h2 class="text-carbon mt-3 text-2xl font-bold">Solicita una demo</h2>
+      <p class="text-tinta-suave mt-3 leading-relaxed">{isApi ? "Solicita una demo para conocer la plataforma. Con el acceso al sistema tendrás disponible la documentación de endpoints y ejemplos de integración." : "Cuéntanos qué necesita tu empresa. Coordinaremos una presentación y resolveremos tus consultas."}</p>
+      <div class="mt-6 flex flex-wrap gap-3"><a href={contactHref} class="bg-verde hover:bg-verde-oscuro inline-flex rounded-xl px-5 py-3 font-semibold text-white transition-colors">{isApi ? "Solicitar demo y documentación" : "Solicitar demo"}</a></div>
+      {isApi && (
+        <div class="border-borde mt-7 rounded-2xl border bg-white/75 p-5">
+          <p class="text-carbon text-sm font-bold">Con tu acceso podrás</p>
+          <ul class="text-tinta-suave mt-3 space-y-2.5 text-sm">
+            <li class="flex gap-2"><span class="text-verde" aria-hidden="true">✓</span>Consultar la documentación desde el sistema</li>
+            <li class="flex gap-2"><span class="text-verde" aria-hidden="true">✓</span>Crear y administrar tus credenciales API</li>
+            <li class="flex gap-2"><span class="text-verde" aria-hidden="true">✓</span>Revisar saldo, consultas y movimientos</li>
+          </ul>
+        </div>
+      )}
+    </aside>
+  </section>
+
+  {isCrm && (
+    <section id="planes-crm" class="bg-crema border-borde border-y">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <p class="text-naranja-oscuro text-center text-xs font-bold tracking-widest uppercase">Planes de Femax CRM</p>
+        <h2 class="text-carbon mx-auto mt-2 max-w-2xl text-center text-3xl font-bold sm:text-4xl">Opciones para cada etapa de tu empresa</h2>
+        <p class="text-tinta-suave mx-auto mt-3 max-w-2xl text-center">Estos planes corresponden a Femax CRM. Precios y condiciones finales se confirman en la propuesta comercial.</p>
+        <div class="mt-10 grid gap-5 lg:grid-cols-3">
+          {crmPlans.map((plan) => (
+            <article class:list={["flex flex-col rounded-2xl border bg-white p-7", plan.featured ? "border-naranja shadow-lg shadow-orange-900/10" : "border-borde"]}>
+              {plan.featured && <span class="bg-naranja mb-4 w-fit rounded-full px-3 py-1 text-xs font-bold text-white">Recomendado</span>}
+              <h3 class="text-carbon text-xl font-bold">{plan.name}</h3>
+              <p class="text-verde-oscuro mt-2 text-3xl font-bold">{plan.price}</p>
+              <p class="text-tinta-suave mt-3 text-sm leading-relaxed">{plan.description}</p>
+              <ul class="mt-5 mb-7 space-y-3">
+                {plan.features.map((feature) => <li class="text-tinta flex gap-2 text-sm"><span class="text-verde" aria-hidden="true">✓</span>{feature}</li>)}
+              </ul>
+              <a href={contactHref} class="border-borde text-carbon hover:bg-carbon mt-auto rounded-xl border px-4 py-2.5 text-center font-semibold transition-colors hover:text-white">Solicitar demo</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-6xl px-5 py-14 text-center">
+    <h2 class="text-carbon text-2xl font-bold">¿Quieres conversar con FEMAXX?</h2>
+    <p class="text-tinta-suave mt-2">Conoce la propuesta de {product.name} y conversemos sobre las necesidades de tu equipo.</p>
+    <a href={contactHref} class="text-naranja-oscuro mt-5 inline-flex font-semibold hover:underline">Escríbenos sobre {product.name} →</a>
+  </section>
+</BaseLayout>

@@ -2,7 +2,7 @@
 
 export const empresa = {
   razonSocial: "FEMAXX S.A.C.",
-  nombreComercial: "FeMax CRM",
+  nombreComercial: "FeMaxx",
   correo: "femaxxsac@gmail.com",
   telefono: "+51 922 030 906",
   telefonoHref: "tel:+51922030906",
@@ -21,8 +21,8 @@ export const documento = {
 /** Anclas de la landing usadas por el header y el menú móvil. */
 export const seccionesNav = [
   { href: "/#nosotros", label: "Nosotros" },
-  { href: "/#funcionalidades", label: "Soluciones" },
-  { href: "/#planes", label: "Planes" },
+  { href: "/#productos", label: "Productos" },
+  { href: "/productos/femax-apis", label: "Femax APIs" },
   { href: "/#seguridad", label: "Seguridad" },
   { href: "/#contacto", label: "Contacto" },
 ] as const;
