@@ -1,0 +1,93 @@
+---
+import CrmPlans from "./CrmPlans.astro";
+import { empresa } from "../../data/site";
+---
+
+<section class="section bg-crema">
+  <div class="container">
+    <p class="eyebrow mb-3">Del contacto a la operación</p>
+    <h2>Menos información dispersa. Más contexto para tu equipo.</h2>
+    <div class="mt-8 grid gap-9 md:grid-cols-3">
+      <article class="border-borde border-t pt-5">
+        <h3>Seguimiento comercial</h3>
+        <p class="text-tinta-suave mt-4">
+          Organiza oportunidades, interacciones y tareas para dar continuidad a tus relaciones comerciales.
+        </p>
+      </article>
+      <article class="border-borde border-t pt-5">
+        <h3>Operación conectada</h3>
+        <p class="text-tinta-suave mt-4">Relaciona las ventas con inventario, compras y punto de venta.</p>
+      </article>
+      <article class="border-borde border-t pt-5">
+        <h3>Administración de acceso</h3>
+        <p class="text-tinta-suave mt-4">
+          Gestiona usuarios, roles y permisos según las responsabilidades de tu equipo.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<CrmPlans />
+
+<section class="section bg-crema">
+  <div class="container">
+    <h2 class="mb-8">Seguridad y preguntas frecuentes</h2>
+    <div class="divide-borde border-borde divide-y border-y">
+      <details class="py-4">
+        <summary class="flex items-center justify-between gap-6 font-semibold">
+          ¿Qué módulos describe el proyecto? <span aria-hidden="true">+</span>
+        </summary>
+        <p class="text-tinta-suave mt-3 max-w-3xl">
+          Clientes, contactos, oportunidades, actividades, tareas, usuarios, roles, permisos, inventario,
+          compras, POS y facturación electrónica. El alcance contratado se confirma en la propuesta comercial.
+        </p>
+      </details>
+      <details class="py-4">
+        <summary class="flex items-center justify-between gap-6 font-semibold">
+          ¿Cómo ingreso al sistema? <span aria-hidden="true">+</span>
+        </summary>
+        <p class="text-tinta-suave mt-3 max-w-3xl">
+          Selecciona Acceder y luego FEMAX CRM para ingresar a tu plataforma con tu cuenta.
+        </p>
+      </details>
+      <details class="py-4">
+        <summary class="flex items-center justify-between gap-6 font-semibold">
+          ¿Puedo solicitar una demostración? <span aria-hidden="true">+</span>
+        </summary>
+        <p class="text-tinta-suave mt-3 max-w-3xl">
+          Sí. Contáctanos al <a class="underline underline-offset-4" href={empresa.telefonoHref}
+            >{empresa.telefono}</a
+          >
+          o escríbenos a <a class="underline underline-offset-4" href={`mailto:${empresa.correo}`}
+            >{empresa.correo}</a
+          >
+          para coordinar una presentación.
+        </p>
+      </details>
+      <details class="py-4">
+        <summary class="flex items-center justify-between gap-6 font-semibold">
+          ¿Cómo se distribuyen las responsabilidades de seguridad? <span aria-hidden="true">+</span>
+        </summary>
+        <p class="text-tinta-suave mt-3 max-w-3xl">
+          FEMAX administra la infraestructura, la seguridad del servidor, las actualizaciones y las copias de
+          seguridad. El cliente gestiona sus usuarios, permisos y contraseñas, la información registrada y su
+          configuración tributaria. Consulta el
+          <a class="underline underline-offset-4" href="/legal/crm/responsabilidad-compartida">
+            Modelo de Responsabilidad Compartida del CRM
+          </a> para conocer el detalle y las exclusiones.
+        </p>
+      </details>
+      <details class="py-4">
+        <summary class="flex items-center justify-between gap-6 font-semibold">
+          ¿Dónde consulto las condiciones? <span aria-hidden="true">+</span>
+        </summary>
+        <p class="text-tinta-suave mt-3 max-w-3xl">
+          Consulta los términos y sus cuatro anexos en el
+          <a class="underline underline-offset-4" href="/legal/crm">Centro legal del CRM</a>. Allí se muestra
+          la fecha de vigencia declarada en los documentos originales.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

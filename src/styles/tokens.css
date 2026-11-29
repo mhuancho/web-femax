@@ -1,0 +1,29 @@
+@theme {
+  --color-naranja: #f0923b;
+  --color-naranja-oscuro: #9b4b0c;
+  --color-verde: #1eb554;
+  --color-verde-claro: #29c24e;
+  --color-verde-oscuro: #0e7a32;
+  --color-carbon: #1e1f22;
+  --color-carbon-medio: #2c2e33;
+  --color-crema: #f7f4f0;
+  --color-borde: #e3ded7;
+  --color-tinta: #2b2f36;
+  --color-tinta-suave: #58616e;
+  --color-surface: #fff;
+  --color-success: #0e7a32;
+  --color-warning: #86420b;
+  --color-error: #b42318;
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, Arial, sans-serif;
+  --radius-card: 1rem;
+  --shadow-card: 0 4px 16px #1e1f2208;
+  --spacing-section: 5rem;
+  --default-transition-duration: 160ms;
+}
+:root {
+  --surface-muted: var(--color-crema);
+  --text-primary: var(--color-tinta);
+  --text-secondary: var(--color-tinta-suave);
+  --focus-color: var(--color-verde-oscuro);
+  --radius-control: 0.65rem;
+}

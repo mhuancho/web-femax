@@ -1,0 +1,17 @@
+---
+import { products } from "../../data/products";
+import ProductCard from "../products/ProductCard.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section id="productos" class="section bg-crema">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Nuestro portafolio"
+      title="Una solución para cada conexión"
+      description="Gestión empresarial, integración de información y nuevas iniciativas de emisión electrónica."
+    /><div class="grid gap-5 lg:grid-cols-3">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+  </div>
+</section>

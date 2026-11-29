@@ -1,0 +1,46 @@
+.corporate-home {
+  --spacing-section: clamp(3.75rem, 7vw, 6.5rem);
+}
+.corporate-home > section:not(.corporate-banner) h2 {
+  letter-spacing: -0.04em;
+}
+.corporate-home > section:nth-child(2) {
+  position: relative;
+  background: #fff;
+}
+.corporate-home > section:nth-child(2) .eyebrow {
+  padding-top: 0.5rem;
+}
+.corporate-home > section:nth-child(2) h2 {
+  max-width: 25ch;
+}
+.corporate-home #productos {
+  background: #f3f6f3;
+  border-block: 1px solid #e4ebe5;
+}
+.corporate-home #seguridad {
+  position: relative;
+  background: #1b2520;
+  overflow: hidden;
+}
+.corporate-home #seguridad dl > div {
+  padding-left: 1.5rem;
+  border-left: 2px solid #549d6b;
+  border-bottom: 0;
+  padding-bottom: 0.3rem;
+}
+.corporate-home #nosotros {
+  background: #faf9f6;
+}
+.corporate-home #nosotros .mt-9.grid > div {
+  padding: 1.75rem;
+  border-radius: 1rem;
+  background: white;
+  border: 1px solid #e7e7df;
+}
+.corporate-home #contacto address {
+  padding: 2rem;
+  background: #f4f7f4;
+  border: 1px solid #e0e9e1;
+  border-radius: 1.25rem;
+}

@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Centro de ayuda | FEMAX"
+  description="Canales reales de asistencia para los productos FEMAX."
+  ><main class="section help-center container">
+    <header class="help-header">
+      <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Centro de ayuda</h1>
+    </header>
+    <div class="help-layout">
+      <div class="help-contact">
+        <h2>¿Necesitas orientación?</h2><p>
+          Escribe a <a href="mailto:femaxxsac@gmail.com">femaxxsac@gmail.com</a> o llama al <a
+            href="tel:+51922030906">+51 922 030 906</a
+          >. Horario: lunes a viernes, de 9:00 a.m. a 6:00 p.m.
+        </p>
+      </div><aside class="help-guidance">
+        <p>
+          Indica el producto y describe el problema sin incluir contraseñas, claves API ni datos personales
+          innecesarios.
+        </p><p>
+          <a href="/recursos/preguntas-frecuentes"
+            >Revisar preguntas frecuentes <span aria-hidden="true">→</span></a>
+        </p>
+      </aside>
+    </div>
+  </main></BaseLayout
+>
+<style>
+  .help-center {
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  .help-header {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    overflow: hidden;
+    border: 1px solid #d8e5da;
+    border-radius: 1.5rem;
+    background: radial-gradient(ellipse at 95% 10%, #bce9ca80, transparent 65%), #f1f7f2;
+  }
+  .help-header::after {
+    content: "?";
+    position: absolute;
+    right: 6%;
+    top: -0.25em;
+    color: #15803d0d;
+    font-size: 15rem;
+    font-weight: 800;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+  .help-header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    letter-spacing: -0.04em;
+  }
+  .help-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .help-contact,
+  .help-guidance {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 1.25rem;
+  }
+  .help-contact {
+    border: 1px solid #dce5de;
+    background: #fff;
+    box-shadow: 0 10px 32px #153a2210;
+  }
+  .help-contact h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    letter-spacing: -0.025em;
+  }
+  .help-contact p {
+    color: #526158;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+  .help-contact a {
+    color: #126534;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .help-contact a:hover {
+    color: #094621;
+  }
+  .help-guidance {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    border: 1px solid #244b32;
+    background: radial-gradient(ellipse at top right, #225a36, transparent 85%), #12291c;
+    color: #e1ede4;
+  }
+  .help-guidance > p {
+    line-height: 1.8;
+  }
+  .help-guidance a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #68ca8b70;
+    border-radius: 0.7rem;
+    background: #ffffff08;
+    color: #b5f4c8;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 160ms;
+  }
+  .help-guidance a:hover {
+    background: #ffffff15;
+  }
+  @media (max-width: 767px) {
+    .help-layout {
+      grid-template-columns: 1fr;
+    }
+    .help-header::after {
+      right: 2%;
+      font-size: 11rem;
+    }
+  }
+</style>

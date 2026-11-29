@@ -1,0 +1,362 @@
+---
+import { externalLinks } from "../../../config/external-links";
+
+const examples = [
+  ["Consultas 1 documento y la consulta es exitosa", 1],
+  ["Consultas 1 documento y la consulta falla", 0],
+  ["Envías 100 documentos y los 100 son exitosos", 100],
+  ["Envías 100 documentos: 80 exitosos y 20 fallidos", 80],
+  ["Envías 100 documentos y todos fallan", 0],
+  ["Vuelves a ver los resultados de un lote ya procesado", 0],
+];
+const tokenPackages = [
+  ["1,000 créditos", "1,000", "PEN 10.00"],
+  ["2,000 créditos", "2,000", "PEN 20.00"],
+  ["3,000 créditos", "3,000", "PEN 30.00"],
+  ["10,000 créditos", "10,000", "PEN 50.00"],
+  ["30,000 créditos", "30,000", "PEN 100.00"],
+  ["50,000 créditos", "50,000", "PEN 150.00"],
+  ["100,000 créditos", "100,000", "PEN 250.00"],
+  ["200,000 créditos", "200,000", "PEN 500.00"],
+  ["300,000 créditos", "300,000", "PEN 750.00"],
+];
+---
+
+<section class="section bg-crema" id="consumo">
+  <div class="container">
+    <p class="eyebrow mb-3">Consumo de tokens</p><h2>Solo cuentan los resultados exitosos.</h2><p
+      class="text-tinta-suave mt-4 max-w-3xl"
+    >
+      Todas las cuentas comienzan con el plan Free. El consumo se gestiona mediante la compra de paquetes de
+      tokens; los planes de suscripción estarán disponibles próximamente.
+    </p>
+    <div class="rounded-card border-borde mt-8 border bg-white p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3>Planes</h3><p class="text-tinta-suave mt-1 text-sm">Plan Free incluido en todas las cuentas.</p>
+        </div>
+        <span class="bg-crema text-verde-oscuro rounded-full px-3 py-1 text-xs font-bold"
+          >Próximamente: planes de suscripción</span
+        >
+      </div>
+    </div>
+    <div class="token-packages mt-8">
+      <div class="token-packages__heading">
+        <div>
+          <p class="eyebrow mb-2">Compra según tu consumo</p><h3>Paquetes de tokens</h3>
+          <p class="text-tinta-suave mt-1 text-sm">
+            Compra créditos FEMAX APIs según el volumen de consultas de tu empresa.
+          </p>
+        </div><span class="token-packages__info">Pago único · Sin permanencia</span>
+      </div>
+      <div class="token-packages__grid mt-5">
+        {
+          tokenPackages.map(([name, tokens, price]) => (
+            <article class="token-package-card">
+              <>
+                <div class="token-package-card__icon" aria-hidden="true">
+                  ✦
+                </div>
+                <h4>{name}</h4>
+              </>
+              <p class="token-package-card__description">Paquete de {name} FEMAX APIs</p>
+              <p class="token-package-card__price">{price}</p>
+              <p class="token-package-card__amount">
+                <strong>{tokens}</strong> tokens
+              </p>
+              <a
+                class="token-package-card__button"
+                href={externalLinks.apis}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Comprar paquete <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+    <div class="consumption-guide">
+      <p class="eyebrow mb-3">Así funciona tu saldo</p>
+      <h3>1 documento consultado con éxito = 1 token</h3>
+      <p class="text-tinta-suave mt-3 max-w-3xl">
+        Los tokens son el saldo que utilizas para realizar consultas. Solo se descuentan por los documentos
+        procesados exitosamente.
+      </p>
+      <div class="consumption-rules">
+        <article>
+          <span class="consumption-rules__number">1 token</span><h4>Si la consulta es exitosa</h4><p>
+            Se descuenta un token de tu saldo por cada documento.
+          </p>
+        </article>
+        <article>
+          <span class="consumption-rules__number">0 tokens</span><h4>Si la consulta falla</h4><p>
+            Una consulta fallida no descuenta tokens de tu saldo.
+          </p>
+        </article>
+        <article>
+          <span class="consumption-rules__number">Hasta 100</span><h4>Documentos por lote</h4><p>
+            Puedes enviar varios juntos. Solo pagas por los que se procesan con éxito.
+          </p>
+        </article>
+      </div>
+      <div class="consumption-example">
+        <strong>Por ejemplo:</strong> envías 100 documentos; 80 son exitosos y 20 fallan. Se descuentan <strong
+          >80 tokens</strong
+        >. Si tenías 1,000, te quedan <strong>920 tokens</strong>.
+      </div>
+      <p class="text-tinta-suave mt-4 text-sm">
+        Volver a consultar el estado o ver los resultados del mismo lote no consume tokens adicionales. Enviar
+        un lote nuevo inicia un nuevo procesamiento.
+      </p>
+    </div>
+    <div class="mt-9 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <div class="overflow-x-auto">
+        <h3 class="mb-4">Ejemplos de consumo</h3>
+        <table class="w-full text-left">
+          <caption class="sr-only">Ejemplos de consumo de tokens de consulta</caption><thead
+            ><tr class="border-carbon border-b-2"
+              ><th scope="col" class="py-3 pr-5">¿Qué ocurre?</th><th scope="col" class="py-3"
+                >Tokens descontados</th
+              ></tr
+            ></thead
+          ><tbody
+            >{
+              examples.map(([label, value]) => (
+                <tr class="border-borde border-b">
+                  <>
+                    <th scope="row" class="py-3 pr-5 font-normal">
+                      {label}
+                    </th>
+                    <td class="py-3 font-bold">{value}</td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+      </div><div class="rounded-card border-borde border bg-white p-7" data-token-simulator>
+        <h3>Calcula cuántos tokens usarías</h3><p class="text-tinta-suave my-4 text-sm">
+          Prueba con tus cantidades. Esta calculadora no realiza consultas ni modifica tu saldo.
+        </p><label for="documents" class="block font-semibold">¿Cuántos documentos envías? (1 a 100)</label
+        ><input
+          class="border-borde my-3 min-h-11 w-full rounded-lg border px-3"
+          id="documents"
+          type="number"
+          min="1"
+          max="100"
+          step="1"
+          value="100"
+        /><label for="successes" class="block font-semibold">¿Cuántos se procesan con éxito?</label><input
+          class="border-borde my-3 min-h-11 w-full rounded-lg border px-3"
+          id="successes"
+          type="number"
+          min="0"
+          max="100"
+          step="1"
+          value="80"
+        /><output
+          for="documents successes"
+          class="text-verde-oscuro mt-3 block text-xl font-bold"
+          aria-live="polite">Usarías 80 tokens. Los 20 documentos fallidos no consumen tokens.</output
+        ><p class="mt-4 text-sm">Volver a ver los resultados de este lote: 0 tokens adicionales.</p><noscript
+          >Activa JavaScript para modificar el ejemplo. La tabla muestra las reglas sin necesidad de
+          JavaScript.</noscript
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const form = document.querySelector("[data-token-simulator]");
+  if (form) {
+    const docs = form.querySelector<HTMLInputElement>("#documents")!;
+    const successes = form.querySelector<HTMLInputElement>("#successes")!;
+    const output = form.querySelector("output")!;
+    const update = () => {
+      if (docs.value === "" || successes.value === "") {
+        output.textContent = "Completa ambos valores.";
+        return;
+      }
+      const d = Math.min(100, Math.max(1, Math.trunc(Number(docs.value) || 1)));
+      const s = Math.min(d, Math.max(0, Math.trunc(Number(successes.value) || 0)));
+      docs.value = String(d);
+      successes.max = String(d);
+      successes.value = String(s);
+      output.textContent = `Usarías ${s} ${s === 1 ? "token" : "tokens"}. ${d - s === 1 ? "El documento fallido no consume tokens." : `Los ${d - s} documentos fallidos no consumen tokens.`}`;
+    };
+    docs.addEventListener("input", update);
+    successes.addEventListener("input", update);
+  }
+</script>
+<style>
+  .consumption-guide {
+    margin-top: 3rem;
+  }
+  .consumption-guide > h3 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+  }
+  .consumption-rules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .consumption-rules article {
+    padding: 1.5rem;
+    border: 1px solid #d6e5d9;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .consumption-rules__number {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #166534;
+    font-size: 1.7rem;
+    font-weight: 800;
+  }
+  .consumption-rules h4 {
+    font-size: 1rem;
+  }
+  .consumption-rules p {
+    margin-top: 0.5rem;
+    color: #526158;
+    font-size: 0.9rem;
+  }
+  .consumption-example {
+    margin-top: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.8rem;
+    background: #e5f1e7;
+    color: #23432c;
+    line-height: 1.7;
+  }
+  @media (max-width: 640px) {
+    .consumption-rules {
+      grid-template-columns: 1fr;
+    }
+  }
+  .token-packages {
+    padding: 1.5rem;
+    border: 1px solid #d7e1ec;
+    border-radius: 1rem;
+    background: #f4f7fb;
+  }
+  .token-packages__heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .token-packages__info {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid #c9d8e8;
+    border-radius: 999px;
+    color: #234b7b;
+    background: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .token-packages__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .token-package-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #d8e1eb;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(25, 53, 88, 0.06);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .token-package-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(25, 53, 88, 0.12);
+  }
+  .token-package-card__icon {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-bottom: 0.65rem;
+    border-radius: 0.5rem;
+    color: #fff;
+    background: #16834b;
+    font-size: 0.8rem;
+  }
+  .token-package-card h4 {
+    color: #173b69;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+  .token-package-card__description {
+    min-height: 2.4rem;
+    margin-top: 0.45rem;
+    color: #52677e;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+  .token-package-card__price {
+    margin-top: 0.9rem;
+    color: #173b69;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .token-package-card__amount {
+    margin-top: 0.3rem;
+    color: #233b55;
+    font-size: 0.78rem;
+  }
+  .token-package-card__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.5rem;
+    margin-top: 1rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.45rem;
+    color: #fff;
+    background: #234b7b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.18s ease;
+  }
+  .token-package-card__button:hover {
+    background: #0f693b;
+  }
+  @media (max-width: 1100px) {
+    .token-packages__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .token-packages {
+      padding: 1rem;
+    }
+    .token-packages__heading {
+      align-items: start;
+      flex-direction: column;
+    }
+    .token-packages__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .token-package-card__price {
+      font-size: 1.15rem;
+    }
+  }
+  @media (max-width: 390px) {
+    .token-packages__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

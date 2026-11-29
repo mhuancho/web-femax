@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from "astro:content";
+import LegalLayout from "../../../layouts/LegalLayout.astro";
+import { crmSlugs, crmMetadata } from "../../../data/legal-documents";
+import { anexos } from "../../../data/site";
+export async function getStaticPaths() {
+  const legal = await getCollection("legal");
+  const originals = await getCollection("anexos");
+  return [
+    ...legal
+      .filter((e) => e.data.product !== "general")
+      .map((entry) => ({
+        params: { product: entry.data.product, document: entry.data.slug },
+        props: { entry, isCrm: false },
+      })),
+    ...originals.map((entry) => {
+      const index = anexos.findIndex((a) => a.slug === entry.id);
+      return { params: { product: "crm", document: crmSlugs[index] }, props: { entry, isCrm: true } };
+    }),
+  ];
+}
+const { entry } = Astro.props;
+const rendered = await render(entry);
+const { Content } = rendered;
+const headings = rendered.headings.length
+  ? rendered.headings
+  : [...entry.body!.matchAll(/<section[^>]*id="([^"]+)"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(
+      (m) => ({ slug: m[1], text: m[2].replace(/<[^>]+>/g, ""), depth: 2 }),
+    );
+const data =
+  "titulo" in entry.data
+    ? { product: "crm", title: entry.data.titulo, description: entry.data.description, ...crmMetadata }
+    : entry.data;
+---
+
+<LegalLayout {...data} headings={headings}
+  ><Content />{"notaReferencia" in entry.data && <p>{entry.data.notaReferencia}</p>}</LegalLayout
+>

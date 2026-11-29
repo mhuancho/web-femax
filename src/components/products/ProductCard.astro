@@ -1,0 +1,79 @@
+---
+import type { Product } from "../../types/product";
+import ProductStatus from "./ProductStatus.astro";
+import Button from "../ui/Button.astro";
+import ProductIcon from "./ProductIcon.astro";
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+---
+
+<article class="product-card rounded-card border-borde shadow-card flex flex-col border bg-white p-7">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <span class="product-card-icon"><ProductIcon id={p.id} /></span><ProductStatus status={p.status} />
+  </div>
+  <p class="eyebrow mb-2">{p.category}</p><h3 class="text-2xl">{p.name}</h3><p class="text-tinta-suave mt-4">
+    {p.summary}
+  </p>
+  <ul class="my-6 space-y-2 text-sm">
+    {p.features.slice(0, 3).map((f) => <li class="border-borde border-b pb-2">{f}</li>)}
+  </ul>
+  <div class="mt-auto flex flex-wrap gap-3">
+    <Button href={p.href} secondary>Conocer producto</Button>{
+      p.accessUrl && p.status === "available" && (
+        <a class="text-verde-oscuro inline-flex min-h-11 items-center font-semibold" href={p.accessUrl}>
+          Acceder
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .product-card::before {
+    content: "";
+    height: 3px;
+    position: absolute;
+    inset: 0 0 auto;
+    background: var(--color-verde-oscuro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover,
+  .product-card:focus-within {
+    border-color: #9ebca6;
+    box-shadow: 0 16px 40px #182c1c0a;
+    transform: translateY(-5px);
+  }
+  .product-card:hover::before,
+  .product-card:focus-within::before {
+    transform: scaleX(1);
+  }
+  .product-card-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #dde9df;
+    border-radius: 0.9rem;
+    color: #0e7a32;
+    background: #f1f7f2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card:hover,
+    .product-card:focus-within {
+      transform: none;
+    }
+  }
+</style>

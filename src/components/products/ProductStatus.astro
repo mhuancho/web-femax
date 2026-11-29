@@ -1,0 +1,15 @@
+---
+import { statusLabel } from "../../data/products";
+import type { ProductStatus } from "../../types/product";
+interface Props {
+  status: ProductStatus;
+}
+const { status } = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-flex rounded-full px-3 py-1 text-sm font-semibold",
+    status === "available" ? "text-verde-oscuro bg-green-50" : "text-naranja-oscuro bg-orange-50",
+  ]}>{statusLabel(status)}</span
+>

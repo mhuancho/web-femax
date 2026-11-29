@@ -1,65 +1,73 @@
-export const products = [
+import type { Product } from "../types/product";
+import { externalLinks } from "../config/external-links";
+export const products: Product[] = [
   {
-    slug: "femax-apis",
-    name: "Femax APIs",
-    category: "APIs para desarrolladores",
-    status: "Disponible",
-    statusKind: "available",
-    summary: "Integra consultas de DNI, RUC y tipo de cambio desde tus aplicaciones.",
+    id: "crm",
+    slug: "crm",
+    name: "FEMAX CRM",
+    icon: "CRM",
+    category: "Gestión empresarial",
+    status: "available",
+    href: "/productos/crm",
+    accessUrl: externalLinks.crm,
+    legalSection: "/legal/crm",
+    summary: "Clientes, equipos y operaciones en un mismo flujo.",
     description:
-      "Una API REST para integrar consultas documentales y datos de tipo de cambio. Usa credenciales API, procesa consultas individuales o por lotes y paga créditos por resultados exitosos.",
-    href: "/productos/femax-apis",
-    cta: "Explorar Femax APIs",
-    bullets: ["Consultas DNI y RUC", "Lotes con estado y resultados", "Tipo de cambio SUNAT y SBS", "Documentación disponible dentro del sistema", "Créditos por consulta exitosa"],
+      "Organiza la gestión comercial y empresarial: desde el primer contacto hasta la venta, el inventario y la facturación electrónica.",
+    features: [
+      "Clientes, contactos y oportunidades",
+      "Seguimiento comercial, actividades y tareas",
+      "Usuarios, roles y permisos",
+      "Inventario, compras y proveedores",
+      "Ventas y punto de venta (POS)",
+      "Facturación electrónica y sucursales",
+    ],
   },
   {
-    slug: "femax-crm",
-    name: "Femax CRM",
-    category: "Gestión comercial y empresarial",
-    status: "Próximamente · en pruebas",
-    statusKind: "testing",
-    summary: "Organiza clientes, oportunidades, ventas, inventario y facturación en un solo flujo.",
+    id: "apis",
+    slug: "apis",
+    name: "FEMAX APIs",
+    icon: "API",
+    category: "Integración de información",
+    status: "available",
+    href: "/productos/apis",
+    accessUrl: externalLinks.apis,
+    documentationUrl: "/recursos/documentacion",
+    legalSection: "/legal/apis",
+    summary: "Integra consultas individuales y masivas en tus sistemas.",
     description:
-      "Una plataforma para ordenar la gestión comercial, conectar equipos y acompañar cada etapa desde el cliente hasta la venta y su comprobante.",
-    href: "/productos/femax-crm",
-    cta: "Solicitar demo de Femax CRM",
-    bullets: ["Clientes y seguimiento comercial", "Oportunidades y tareas", "Ventas, inventario y sucursales", "Facturación electrónica integrada"],
+      "Automatiza consultas de documentos con una sola integración y un modelo de consumo por consultas exitosas.",
+    features: [
+      "Consultas de DNI y RUC",
+      "Consultas individuales y lotes de hasta 100 documentos",
+      "Tipo de cambio SUNAT y SBS",
+      "Tokens de consulta por resultado exitoso",
+      "Recuperación de resultados de un mismo lote sin consumo adicional",
+    ],
   },
   {
-    slug: "femax-pse",
-    name: "Femax PSE",
+    id: "pse",
+    slug: "pse",
+    name: "FEMAX PSE",
+    icon: "PSE",
     category: "Emisión electrónica",
-    status: "En desarrollo · previsto para 2027",
-    statusKind: "roadmap",
-    summary: "La próxima solución Femax para emisión de comprobantes electrónicos.",
+    status: "coming-soon",
+    href: "/productos/pse",
+    legalSection: "/legal/pse",
+    summary: "Una próxima solución para la emisión electrónica.",
     description:
-      "Femax PSE forma parte de la hoja de ruta de FEMAXX S.A.C. Su disponibilidad está prevista para 2027. Las características y condiciones se comunicarán cuando el producto esté listo.",
-    href: "/productos/femax-pse",
-    cta: "Consultar novedades",
-    bullets: ["Producto en desarrollo", "Disponibilidad prevista para 2027", "Información de lanzamiento próximamente"],
+      "Producto en desarrollo orientado a servicios relacionados con la emisión electrónica. Su alcance final se comunicará antes del lanzamiento.",
+    features: [
+      "Previsto: acompañar los procesos de emisión electrónica",
+      "Proyectado: conectar la emisión con la operación empresarial",
+      "En desarrollo: alcance técnico y comercial",
+    ],
   },
-] as const;
-
-export const crmPlans = [
-  {
-    name: "Trial",
-    price: "Gratis",
-    description: "Plan de evaluación para conocer Femax CRM antes de contratar.",
-    features: ["Acceso limitado en el tiempo", "Funcionalidades básicas para evaluar", "Sin compromiso de pago"],
-    featured: false,
-  },
-  {
-    name: "PyME",
-    price: "Consultar",
-    description: "Para pequeñas y medianas empresas que necesitan crecer con orden.",
-    features: ["Funcionalidades ampliadas", "Mayor cantidad de usuarios", "Más sucursales y volumen de comprobantes"],
-    featured: true,
-  },
-  {
-    name: "Pro",
-    price: "Consultar",
-    description: "Para empresas que requieren mayores capacidades y acompañamiento.",
-    features: ["Acceso ampliado a la plataforma", "Mayores límites de uso", "Soporte prioritario"],
-    featured: false,
-  },
-] as const;
+];
+export const statusLabel = (status: Product["status"]) =>
+  ({
+    available: "Disponible",
+    "coming-soon": "Próximamente · En desarrollo",
+    maintenance: "En mantenimiento",
+    discontinued: "Descontinuado",
+  })[status];

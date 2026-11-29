@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { products } from "../../data/products";
+---
+
+<BaseLayout
+  title="Centro legal multiproducto | FEMAX"
+  description="Documentos independientes de FEMAX CRM, APIs y PSE. Consulta el estado, alcance y vigencia de cada documento."
+  ><main class="section container">
+    <p class="eyebrow mb-3">Transparencia por producto</p><h1>Centro de documentación legal</h1><p
+      class="text-tinta-suave mt-5 max-w-3xl"
+    >
+      Consulta los términos, anexos y políticas de cada producto, con su alcance y fecha de vigencia.
+    </p><div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        products.map((p) => (
+          <article class="rounded-card border-borde border p-7">
+            <>
+              <h2 class="text-xl">{p.name}</h2>
+              <p class="my-5">
+                {p.id === "crm"
+                  ? "Términos y cuatro anexos originales conservados."
+                  : p.id === "apis"
+                    ? "Términos, cuatro anexos y política de privacidad. Vigencia desde el 20/11/2026."
+                    : "Seis documentos preliminares no vigentes."}
+              </p>
+              <a class="text-verde-oscuro inline-block py-2 font-semibold underline" href={p.legalSection}>
+                Consultar documentos
+              </a>
+            </>
+          </article>
+        ))
+      }
+    </div><a class="text-verde-oscuro mt-9 inline-block py-3 underline" href="/legal/privacidad"
+      >Política de privacidad corporativa — Borrador</a
+    >
+  </main></BaseLayout
+>

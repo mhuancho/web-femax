@@ -1,4 +1,6 @@
-/** Única fuente de verdad para los datos del sitio: empresa, documento legal y navegación. */
+/** Datos corporativos existentes y metadatos originales del contrato CRM.
+ * La navegación corporativa se configura en config/navigation.ts.
+ */
 
 export const empresa = {
   razonSocial: "FEMAXX S.A.C.",
@@ -13,19 +15,10 @@ export const empresa = {
 
 export const documento = {
   version: "1.0",
-  vigencia: "01/01/2027",
-  anio: "2027",
-  actualizacion: "enero 2027",
+  vigencia: "01/12/2026",
+  anio: "2026",
+  actualizacion: "diciembre 2026",
 } as const;
-
-/** Anclas de la landing usadas por el header y el menú móvil. */
-export const seccionesNav = [
-  { href: "/#nosotros", label: "Nosotros" },
-  { href: "/#productos", label: "Productos" },
-  { href: "/productos/femax-apis", label: "Femax APIs" },
-  { href: "/#seguridad", label: "Seguridad" },
-  { href: "/#contacto", label: "Contacto" },
-] as const;
 
 /** Anexos del Acuerdo. El slug es también el id de la content collection `anexos`. */
 export const anexos = [
@@ -57,17 +50,4 @@ export const anexos = [
     corto: "Respaldo y Conservación",
     detalle: "Copias de seguridad, conservación y exportación de datos.",
   },
-] as const;
-
-export type Anexo = (typeof anexos)[number];
-
-export const hrefAnexo = (a: Anexo) => `/${a.slug}`;
-
-/** "ANEXO I" → "Anexo I" (conserva el número romano en mayúsculas). */
-export const badgeTitulo = (badge: string) => `Anexo ${badge.split(" ")[1] ?? ""}`.trim();
-
-/** Documentos legales para el menú "Legal" y el footer. */
-export const legales = [
-  { href: "/terminos-y-condiciones", label: "Términos y Condiciones" },
-  ...anexos.map((a) => ({ href: hrefAnexo(a), label: `${badgeTitulo(a.badge)} — ${a.corto}` })),
 ] as const;

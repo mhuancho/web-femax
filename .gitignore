@@ -1,1 +1,3 @@
 node_modules
+.astro/qa/
+.astro/crm-original-text.json

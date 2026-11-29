@@ -1,0 +1,25 @@
+---
+import { empresa } from "../../data/site";
+import Button from "../ui/Button.astro";
+---
+
+<section id="contacto" class="section">
+  <div class="container grid gap-10 md:grid-cols-2">
+    <div>
+      <p class="eyebrow mb-3">Contacto</p><h2>Conversemos sobre tu empresa</h2><p
+        class="text-tinta-suave my-5"
+      >
+        Consulta por nuestros productos, solicita una demostración o cuéntanos qué necesita tu equipo.
+      </p><Button href={"mailto:" + empresa.correo}>Contactar con ventas</Button>
+    </div><address class="border-borde border-l pl-8 not-italic">
+      <p class="font-bold">{empresa.razonSocial}</p><a
+        class="text-verde-oscuro block py-2 break-all"
+        href={"mailto:" + empresa.correo}>{empresa.correo}</a
+      ><a class="block py-2" href={empresa.telefonoHref}>{empresa.telefono}</a><p>{empresa.direccion}</p><p
+        class="text-tinta-suave mt-3"
+      >
+        {empresa.horario}
+      </p>
+    </address>
+  </div>
+</section>

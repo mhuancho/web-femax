@@ -8,7 +8,7 @@ notaReferencia: Este Anexo IV forma parte integrante del Acuerdo de Uso del Serv
 
 ## 1. Frecuencia de Respaldos
 
-_Pendiente de definir por FeMax_ (por ejemplo, copias de seguridad diarias), conforme a lo indicado en el documento principal y el [Anexo I](/anexo-i-modelo-responsabilidad-compartida).
+FEMAX realizará copias de seguridad diarias de la información registrada en la Plataforma FEMAX CRM, conforme a lo indicado en el documento principal y el [Anexo I](/anexo-i-modelo-responsabilidad-compartida).
 
 ## 2. Tiempo de Conservación de la Información
 
@@ -16,7 +16,7 @@ Los comprobantes de pago electrónicos y la documentación relacionada con la fa
 
 ## 3. Procedimiento en Caso de Cancelación de la Suscripción
 
-Al cancelarse la Suscripción, la información del Cliente permanecerá disponible durante _[plazo pendiente de definir, por ejemplo, 30 días calendario]_ para efectos de su exportación, transcurrido el cual FeMax podrá proceder a su eliminación definitiva.
+Al cancelarse la Suscripción, la información del Cliente se conservará hasta cumplir el plazo de tres (3) años señalado en el numeral 2, contado desde la fecha de emisión de cada comprobante y de su documentación relacionada. La cancelación no reinicia este plazo. Durante el periodo de conservación, el Cliente podrá solicitar la exportación de su información conforme al numeral 5. Una vez cumplido dicho plazo, FEMAX eliminará definitivamente la información, salvo que exista una obligación legal de conservarla durante un periodo distinto.
 
 ## 4. Tiempo de Disponibilidad Previo a la Eliminación Definitiva
 

@@ -1,21 +1,6 @@
 @import "tailwindcss";
 
-@theme {
-  /* Paleta tomada del logo FEMAXX */
-  --color-naranja: #f0923b;
-  --color-naranja-oscuro: #d97a24;
-  --color-verde: #1eb554;
-  --color-verde-claro: #29c24e;
-  --color-verde-oscuro: #0e7a32;
-  --color-carbon: #1e1f22;
-  --color-carbon-medio: #2c2e33;
-  --color-crema: #f7f4f0;
-  --color-borde: #e3ded7;
-  --color-tinta: #2b2f36;
-  --color-tinta-suave: #6b7280;
-
-  --font-sans: "Segoe UI", ui-sans-serif, system-ui, Arial, Helvetica, sans-serif;
-}
+@import "./tokens.css";
 
 html {
   scroll-behavior: smooth;
@@ -98,4 +83,172 @@ html {
 .doc-content a:hover {
   color: var(--color-verde-oscuro);
   border-bottom-color: var(--color-verde-oscuro);
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 750;
+}
+h2 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.container {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+.section {
+  padding-block: var(--spacing-section);
+}
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-naranja-oscuro);
+}
+.dark .eyebrow {
+  color: var(--color-naranja);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-control);
+  background: var(--color-verde-oscuro);
+  color: white;
+  font-weight: 650;
+  border: 1px solid transparent;
+  transition:
+    background 160ms,
+    transform 160ms,
+    box-shadow 160ms;
+}
+.btn:hover {
+  background: #095b25;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px #0e7a3218;
+}
+.btn-secondary {
+  background: white;
+  color: var(--color-carbon);
+  border-color: var(--color-borde);
+}
+.btn-secondary:hover {
+  background: var(--color-crema);
+}
+.site-header {
+  background: rgb(25 31 28 / 97%);
+  backdrop-filter: blur(16px);
+}
+.site-header summary {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.site-header nav[aria-label="Navegación principal"] {
+  font-size: 0.9rem;
+}
+.site-header nav a {
+  text-underline-offset: 4px;
+}
+.site-header details[open] > summary {
+  background-color: rgb(255 255 255 / 10%);
+}
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 4px;
+}
+.dark :focus-visible,
+header :focus-visible {
+  outline-color: var(--color-naranja);
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -6rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin-block: 1rem;
+}
+.prose h2 {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+}
+.prose li {
+  margin-block: 0.45rem;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.prose a:not(.btn) {
+  color: var(--color-verde-oscuro);
+  text-decoration: underline;
+}
+.doc-content .bg-verde {
+  background-color: var(--color-verde-oscuro);
+}
+[id] {
+  scroll-margin-top: 7rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  header,
+  footer,
+  .whatsapp,
+  .skip-link,
+  .legal-nav {
+    display: none !important;
+  }
+  body,
+  section {
+    background: white !important;
+    color: black !important;
+  }
+  .section {
+    padding-block: 1rem;
+  }
+  a {
+    color: inherit !important;
+  }
 }

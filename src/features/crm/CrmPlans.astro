@@ -1,0 +1,328 @@
+---
+import Button from "../../components/ui/Button.astro";
+import { plans, featureGroups, cardKeys, formatPEN } from "./plans";
+const features = featureGroups.flatMap((group) => group.features);
+const highlights = cardKeys
+  .map((key) => features.find((feature) => feature.key === key))
+  .filter((feature) => !!feature);
+---
+
+<section class="section crm-plans" aria-labelledby="crm-plans-title">
+  <div class="container">
+    <div class="plans-intro">
+      <p class="eyebrow">Planes de FEMAX CRM</p><h2 id="crm-plans-title">Elige cómo quieres crecer.</h2><p>
+        Encuentra el plan para tu operación. Revisa el precio mensual y compara sus capacidades antes de
+        elegir.
+      </p>
+    </div>
+    <div class="plans-grid">
+      {
+        plans.map((plan, index) => (
+          <article class="plan-card">
+            <p class="plan-name">{plan.name}</p>
+            <p class="plan-price">
+              {plan.monthly === null ? (
+                <strong>{plan.priceLabel}</strong>
+              ) : (
+                <>
+                  <strong>{formatPEN(plan.monthly)}</strong>
+                  <span>/ mes</span>
+                </>
+              )}
+            </p>
+            {plan.tagline && <p class="plan-tagline">{plan.tagline}</p>}
+            <dl class="plan-highlights">
+              {highlights.map((feature) => (
+                <div>
+                  <dt>{feature.label}</dt>
+                  <dd>{String(feature.values[index])}</dd>
+                </div>
+              ))}
+            </dl>
+            <Button
+              href={
+                "mailto:femaxxsac@gmail.com?subject=" +
+                encodeURIComponent(
+                  plan.id === "trial" ? "Prueba de FEMAX CRM" : "Plan " + plan.name + " de FEMAX CRM",
+                )
+              }
+              secondary
+            >
+              {plan.id === "trial" ? "Solicitar prueba" : "Consultar este plan"}
+            </Button>
+          </article>
+        ))
+      }
+    </div>
+    <div class="comparison">
+      <div class="comparison-heading">
+        <div>
+          <p class="eyebrow">Compara antes de elegir</p><h3>Todos los planes, en una sola tabla.</h3><p>
+            Compara precios mensuales, capacidades y funcionalidades de los seis planes.
+          </p>
+        </div>
+      </div>
+      <p class="comparison-hint" id="crm-comparison-hint">
+        Desliza la tabla horizontalmente para ver todos los planes.
+      </p>
+      <div
+        class="comparison-table-wrap"
+        role="region"
+        aria-label="Comparativa de los seis planes de CRM"
+        aria-describedby="crm-comparison-hint"
+        tabindex="0"
+      >
+        <table>
+          <caption class="sr-only">Comparativa de precios mensuales y funcionalidades de FEMAX CRM</caption>
+          <thead
+            ><tr
+              ><th scope="col">Característica</th>{
+                plans.map((plan) => (
+                  <th scope="col">
+                    <>
+                      <span>{plan.name}</span>
+                      <small>
+                        {plan.monthly === null ? plan.priceLabel : formatPEN(plan.monthly) + " / mes"}
+                      </small>
+                    </>
+                  </th>
+                ))
+              }</tr
+            ></thead
+          >
+          {
+            featureGroups.map((group) => (
+              <tbody>
+                <tr class="comparison-group">
+                  <th colspan={plans.length + 1} scope="rowgroup">
+                    {group.title}
+                  </th>
+                </tr>
+                {group.features.map((feature) => (
+                  <tr>
+                    <th scope="row">{feature.label}</th>
+                    {feature.values.map((value) => (
+                      <td>
+                        {typeof value === "boolean" ? (
+                          <span class:list={["feature-state", { "feature-state--excluded": !value }]}>
+                            <span aria-hidden="true">{value ? "✓" : "—"}</span>
+                            {value ? "Incluido" : "No incluido"}
+                          </span>
+                        ) : (
+                          value
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ))
+          }
+        </table>
+      </div>
+      <p class="comparison-note">
+        Los importes corresponden a la cuota mensual. El alcance y las condiciones finales se confirman en la
+        propuesta comercial.
+      </p>
+    </div>
+  </div>
+</section>
+<style>
+  .plans-intro {
+    max-width: 42rem;
+    margin-bottom: 2.5rem;
+  }
+  .plans-intro h2 {
+    margin-top: 0.75rem;
+  }
+  .plans-intro > p:last-child {
+    margin-top: 1rem;
+    color: var(--color-tinta-suave);
+  }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .plan-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.7rem;
+    border: 1px solid #dce6de;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .plan-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #183e25;
+  }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .plan-price strong {
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+  .plan-price > span {
+    font-size: 0.85rem;
+    color: #58665d;
+  }
+  .plan-tagline {
+    color: #58665d;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+  }
+  .plan-highlights {
+    margin-block: 1.5rem;
+  }
+  .plan-highlights > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.7rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid #e8eee9;
+    font-size: 0.8rem;
+  }
+  .plan-highlights dt {
+    color: #58665d;
+  }
+  .plan-highlights dd {
+    font-weight: 650;
+    color: #213b29;
+  }
+  .plan-card :global(.btn) {
+    margin-top: auto;
+    width: 100%;
+    font-size: 0.85rem;
+  }
+  .comparison {
+    margin-top: 4rem;
+  }
+  .comparison-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .comparison-heading h3 {
+    margin-top: 0.65rem;
+    font-size: 1.6rem;
+  }
+  .comparison-heading p:last-child {
+    color: #58665d;
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+  }
+  .comparison-hint {
+    margin-block: 1.3rem 0.7rem;
+    color: #4a6151;
+    font-size: 0.8rem;
+  }
+  .comparison-table-wrap {
+    border: 1px solid #dce6de;
+    border-radius: 0.9rem;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .comparison-table-wrap:focus-visible {
+    outline: 3px solid #168843;
+    outline-offset: 4px;
+  }
+  table {
+    min-width: 72rem;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  th,
+  td {
+    padding: 1rem 0.85rem;
+    overflow-wrap: anywhere;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #e5ece6;
+  }
+  thead th:first-child,
+  tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    width: 14rem;
+    z-index: 1;
+    box-shadow: 1px 0 #dce6de;
+  }
+  thead th {
+    color: #f0f8f2;
+    background: #163d25;
+    font-weight: 650;
+  }
+  thead small {
+    display: block;
+    margin-top: 0.4rem;
+    color: #bce4c8;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+  tbody th[scope="row"] {
+    font-weight: 500;
+    color: #405547;
+    background: #fff;
+  }
+  tbody tr:nth-child(odd):not(.comparison-group),
+  tbody tr:nth-child(odd) th[scope="row"] {
+    background: #fafcfa;
+  }
+  tbody tr:hover:not(.comparison-group),
+  tbody tr:hover th[scope="row"] {
+    background: #f0f7f1;
+  }
+  .comparison-group th {
+    padding: 0.65rem 1.2rem;
+    background: #edf4ee;
+    color: #245532;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .feature-state {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: #116b31;
+    font-size: 0.8rem;
+  }
+  .feature-state--excluded {
+    color: #66736a;
+  }
+  .comparison-note {
+    margin-top: 1rem;
+    color: #66736a;
+    font-size: 0.8rem;
+  }
+  @media (max-width: 1023px) {
+    .plans-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .comparison-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 639px) {
+    .plans-grid {
+      grid-template-columns: 1fr;
+    }
+    .plan-card {
+      padding: 1.4rem;
+    }
+  }
+</style>

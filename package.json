@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "validate:site": "node scripts/validate-site.mjs",
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",

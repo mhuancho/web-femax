@@ -1,0 +1,5 @@
+src/assets/
+src/content/anexos/
+dist/
+.astro/
+node_modules/

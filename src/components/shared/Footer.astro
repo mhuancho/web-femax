@@ -1,0 +1,276 @@
+---
+import { navigation } from "../../config/navigation";
+import { empresa } from "../../data/site";
+import { Image } from "astro:assets";
+import logo from "../../assets/logo.png";
+---
+
+<footer class="corporate-footer" data-spotlight="dark">
+  <div class="container">
+    <div class="footer-invitation">
+      <div>
+        <p class="footer-eyebrow">El siguiente paso empieza contigo</p><h2>
+          Conectemos con lo que necesita tu empresa.
+        </h2>
+      </div>
+      <a href="/contacto" class="footer-cta"
+        >Conversemos<svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+          ><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"></path></svg
+        ></a
+      >
+    </div>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="/" aria-label="FEMAX, inicio"
+          ><Image src={logo} alt="FEMAX" height={64} class="footer-logo" /></a
+        ><p class="footer-description">Tecnología para conectar empresas, información y procesos.</p><a
+          class="footer-email"
+          href={"mailto:" + empresa.correo}>{empresa.correo}</a
+        >
+        <a class="footer-phone" href={empresa.telefonoHref}>{empresa.telefono}</a>
+      </div>{
+        navigation
+          .filter((g) => g.label !== "Acceder")
+          .map((group) => (
+            <nav class="footer-nav" aria-label={"Pie: " + group.label}>
+              <>
+                <h2>{group.label}</h2>
+                <ul>
+                  {group.items
+                    .filter((i) => i.href)
+                    .map((item) => (
+                      <li>
+                        <a href={item.href}>{item.label}</a>
+                      </li>
+                    ))}
+                </ul>
+              </>
+            </nav>
+          ))
+      }
+    </div>
+    <div class="footer-company">
+      <span>{empresa.razonSocial}</span><span>{empresa.direccion}</span><span>{empresa.horarioCorto}</span>
+    </div>
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} {empresa.razonSocial}. Todos los derechos reservados.</p><div>
+        <a href="/legal">Centro legal</a><a href="/legal/privacidad">Privacidad</a>
+        <a href="/libro-de-reclamaciones">Libro de Reclamaciones</a>
+      </div><a class="footer-back" href="#contenido">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<style>
+  .corporate-footer {
+    padding: 0 0 6rem;
+    background: #0b1710;
+    border-top: 1px solid #80ae902b;
+    color: #edf6ef;
+  }
+  .footer-invitation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid #a7ccb223;
+  }
+  .footer-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #8fe5ab;
+    margin-bottom: 0.85rem;
+  }
+  .footer-invitation h2 {
+    max-width: 26ch;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+  .footer-cta {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    min-height: 48px;
+    padding: 0.8rem 1.3rem;
+    background: #5ee08f;
+    border: 1px solid #8cedaf;
+    color: #092916;
+    font-size: 0.9rem;
+    font-weight: 650;
+    border-radius: 0.7rem;
+    flex-shrink: 0;
+    transition: background 150ms;
+  }
+  .footer-cta:hover {
+    background: #8ef0ae;
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1.65fr repeat(4, 1fr);
+    gap: 2rem;
+    padding-block: 3.5rem 2.5rem;
+  }
+  .footer-logo {
+    width: auto;
+    height: 42px;
+  }
+  .footer-description {
+    max-width: 25ch;
+    margin-block: 1.2rem;
+    color: #b2c4b8;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .footer-email,
+  .footer-phone {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.85rem;
+    color: #c9e6d1;
+    overflow-wrap: anywhere;
+  }
+  .footer-phone {
+    color: #b2c4b8;
+  }
+  .footer-nav h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    font-weight: 650;
+    text-transform: uppercase;
+    color: #f0f8f2;
+    margin-bottom: 0.9rem;
+  }
+  .footer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #b2c4b8;
+    transition: color 150ms;
+  }
+  .footer-nav a:hover,
+  .footer-email:hover,
+  .footer-phone:hover {
+    color: #96efb3;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .footer-company {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    color: #9fb5a6;
+    font-size: 0.75rem;
+    padding: 1.2rem 0;
+  }
+  .footer-company span:first-child {
+    color: #c6d8cb;
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #a7ccb223;
+    color: #a4b9ab;
+    font-size: 0.7rem;
+  }
+  .footer-bottom > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+  }
+  .footer-bottom a:hover {
+    color: #a2f2bd;
+  }
+  .footer-back {
+    color: #d4e9da;
+  }
+  .footer-back span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+  }
+  .corporate-footer :focus-visible {
+    outline: 2px solid #5ee08f;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+  @media (min-width: 1280px) {
+    .corporate-footer {
+      padding-bottom: 5rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .footer-main {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.5rem 1.5rem;
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+    .footer-description {
+      max-width: 40ch;
+    }
+  }
+  @media (max-width: 639px) {
+    .footer-invitation {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 2.5rem 0;
+      gap: 1.5rem;
+    }
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-top: 2.5rem;
+    }
+    .footer-company {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-top: 1.5rem;
+    }
+    .footer-back {
+      margin-top: 0.25rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-cta,
+    .footer-nav a {
+      transition: none;
+    }
+  }
+</style>

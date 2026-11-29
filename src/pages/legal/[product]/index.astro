@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { products } from "../../../data/products";
+import { legalDocuments } from "../../../data/legal-documents";
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { product: product.id }, props: { product } }));
+}
+const { product } = Astro.props;
+const documents = (await legalDocuments()).filter((d) => d.product === product.id);
+---
+
+<BaseLayout
+  title={"Documentación legal de " + product.name + " | FEMAX"}
+  description={"Consulta los documentos y su estado de aprobación de " + product.name + "."}
+  ><main class="section container">
+    <a class="text-verde-oscuro underline" href="/legal">Centro legal</a><h1 class="mt-6">
+      Documentación legal de {product.name}
+    </h1><p class="text-tinta-suave mt-5 max-w-3xl">
+      {
+        product.id === "crm"
+          ? "Se conservan las condiciones originales del CRM y su fecha declarada de vigencia: 01/12/2026."
+          : product.id === "apis"
+            ? "Consulta los términos, sus cuatro anexos y la política de privacidad de FEMAX APIs. Versión 1.0 · Vigencia desde el 20/11/2026."
+            : "Los documentos siguientes no están vigentes: son " +
+              (product.id === "pse"
+                ? "preliminares de un producto en desarrollo."
+                : "borradores pendientes de revisión y aprobación legal.")
+      }
+    </p><ul class="divide-borde mt-9 max-w-3xl divide-y">
+      {
+        documents.map((d) => (
+          <li>
+            <a class="text-verde-oscuro block py-5 font-semibold underline" href={d.href}>
+              {d.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main></BaseLayout
+>

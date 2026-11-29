@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
-import AnexoLayout from "../layouts/AnexoLayout.astro";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { crmMetadata } from "../data/legal-documents";
 
 export async function getStaticPaths() {
   const entradas = await getCollection("anexos");
@@ -8,9 +9,16 @@ export async function getStaticPaths() {
 }
 
 const { entrada } = Astro.props;
-const { Content } = await render(entrada);
+const { Content, headings } = await render(entrada);
 ---
 
-<AnexoLayout {...entrada.data}>
+<LegalLayout
+  product="crm"
+  title={entrada.data.titulo}
+  description={entrada.data.description}
+  {...crmMetadata}
+  headings={headings}
+>
   <Content />
-</AnexoLayout>
+  <p>{entrada.data.notaReferencia}</p>
+</LegalLayout>

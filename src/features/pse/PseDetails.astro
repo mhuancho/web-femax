@@ -1,0 +1,41 @@
+---
+import Accordion from "../../components/ui/Accordion.astro";
+---
+
+<section class="section bg-crema">
+  <div class="container">
+    <p class="eyebrow mb-3">Una iniciativa en desarrollo</p><h2>El próximo paso en emisión electrónica.</h2><p
+      class="mt-5 max-w-3xl"
+    >
+      La visión de FEMAX PSE es acompañar la emisión electrónica y su conexión con los procesos de las
+      empresas. Los beneficios son proyectados y las funcionalidades previstas no están disponibles todavía.
+    </p><p class="mt-5 max-w-3xl font-semibold">
+      No se afirma que FEMAX tenga autorización, registro o certificación como PSE ante SUNAT. Su alcance,
+      requisitos y condiciones deberán validarse antes del lanzamiento.
+    </p>
+  </div>
+</section><section class="section">
+  <div class="container">
+    <h2 class="mb-8">Preguntas frecuentes de FEMAX PSE</h2><Accordion
+      items={[
+        {
+          question: "¿Ya puedo utilizar FEMAX PSE?",
+          answer: "No. El producto está en desarrollo; no hay contratación, registro ni acceso habilitados.",
+        },
+        {
+          question: "¿Cuándo se lanzará?",
+          answer: "No hay una fecha confirmada. Puedes contactar al equipo para conocer futuras novedades.",
+        },
+        {
+          question: "¿Los beneficios anunciados están disponibles?",
+          answer: "Son objetivos de una solución futura. El alcance real se comunicará cuando esté validado.",
+        },
+        {
+          question: "¿Sus documentos legales están vigentes?",
+          answer:
+            "No. Todos los documentos de FEMAX PSE son preliminares y están sujetos a revisión antes del lanzamiento.",
+        },
+      ]}
+    />
+  </div>
+</section>

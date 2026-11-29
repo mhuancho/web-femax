@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { externalLinks } from "../../config/external-links";
+---
+
+<BaseLayout
+  title="Documentación de FEMAX APIs | FEMAX"
+  description="Consulta la documentación técnica de FEMAX APIs en el portal y sus documentos legales en esta web."
+  ><main class="section container">
+    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Documentación de FEMAX APIs</h1><div
+      class="prose mt-10 max-w-4xl"
+    >
+      <p>
+        La documentación técnica de FEMAX APIs se consulta dentro del portal. Allí encontrarás los detalles
+        para conectar tus sistemas, realizar consultas individuales y por lotes, e interpretar las respuestas
+        y los errores del servicio.
+      </p><ol>
+        <li>Ingresa a la pantalla de acceso y elige iniciar sesión o crear una cuenta.</li><li>
+          Revisa los términos y condiciones, la política de privacidad y la política de uso aceptable.
+        </li><li>
+          Completa las aceptaciones requeridas por el portal y consulta la documentación dentro de tu cuenta.
+        </li>
+      </ol><p>
+        <a class="btn" href={externalLinks.apis} target="_blank" rel="noopener noreferrer"
+          >Acceder a FEMAX APIs</a>
+      </p>
+      <h2>Documentación legal</h2><p>
+        Consulta las condiciones del servicio, las responsabilidades y el tratamiento de tu información.
+        Versión 1.0 · Vigencia desde el 20/11/2026.
+      </p><ul>
+        <li><a href="/legal/apis/terminos-y-condiciones">Términos y condiciones</a></li>
+        <li><a href="/legal/apis/responsabilidad-compartida">Anexo I — Responsabilidad compartida</a></li>
+        <li><a href="/legal/apis/sla">Anexo II — Niveles de servicio</a></li>
+        <li><a href="/legal/apis/uso-aceptable">Anexo III — Política de uso aceptable</a></li>
+        <li><a href="/legal/apis/respaldo-y-conservacion">Anexo IV — Respaldo y conservación</a></li>
+        <li><a href="/legal/apis/privacidad">Política de privacidad</a></li>
+      </ul>
+    </div>
+  </main></BaseLayout
+>
