@@ -66,7 +66,7 @@ export const products: Product[] = [
   {
     id: "yapago",
     slug: "yapago",
-    name: "YapaGo",
+    name: "FEMAX YapaGo",
     icon: "YapaGo",
     category: "Validación de pagos",
     status: "available",
