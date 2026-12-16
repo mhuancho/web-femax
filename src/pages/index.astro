@@ -54,21 +54,21 @@ const values = ["Innovación práctica", "Confianza", "Seguridad", "Cercanía", 
           </a>
         </div>
 
-        <dl class="security-list">
+        <ol class="security-list">
           {
             trustItems.map((item) => (
-              <div class="security-item">
+              <li class="security-item">
                 <span class="security-num" aria-hidden="true">
                   {item.number}
                 </span>
                 <div>
-                  <dt>{item.title}</dt>
-                  <dd>{item.description}</dd>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
-              </div>
+              </li>
             ))
           }
-        </dl>
+        </ol>
       </div>
     </section>
 
@@ -96,9 +96,9 @@ const values = ["Innovación práctica", "Confianza", "Seguridad", "Cercanía", 
           </article>
         </div>
 
-        <div class="values-bar" aria-label="Valores de FEMAX">
-          <span class="values-label">Nuestros valores</span>
-          <ul class="values-list">
+        <div class="values-bar">
+          <span id="values-label" class="values-label">Nuestros valores</span>
+          <ul class="values-list" aria-labelledby="values-label">
             {values.map((value) => <li>{value}</li>)}
           </ul>
         </div>

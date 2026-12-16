@@ -1,0 +1,29 @@
+# FEMAX
+
+> FEMAXX S.A.C. desarrolla soluciones digitales para la gestión empresarial, integración de información, validación móvil de pagos y automatización de procesos en Perú.
+
+## Productos
+
+- [FEMAX CRM](https://femax.pe/productos/crm): Clientes, equipos y operaciones en un mismo flujo. (Disponible)
+- [FEMAX APIs](https://femax.pe/productos/apis): Integra consultas individuales y masivas en tus sistemas. (Disponible)
+- [FEMAX PSE](https://femax.pe/productos/pse): Una próxima solución para la emisión electrónica. (Próximamente · En desarrollo)
+- [FEMAX YapaGo](https://femax.pe/productos/yapago): Valida todos tus pagos desde una sola aplicación móvil con aviso por voz. (Disponible)
+- [Portafolio completo](https://femax.pe/productos): Resumen de todos los productos FEMAX.
+
+## Empresa y contacto
+
+- [Nosotros](https://femax.pe/empresa/nosotros): Propósito, misión, visión y valores de FEMAX.
+- [Seguridad y tecnología](https://femax.pe/empresa/seguridad): Responsabilidades, privacidad e infraestructura.
+- [Contacto](https://femax.pe/contacto): Canales de atención (femaxxsac@gmail.com, +51 922 030 906, Lunes a viernes, de 9:00 a.m. a 6:00 p.m.).
+
+## Recursos
+
+- [Documentación de APIs](https://femax.pe/recursos/documentacion): Guía de acceso al portal técnico y consumo por tokens.
+- [Preguntas frecuentes](https://femax.pe/recursos/preguntas-frecuentes): Respuestas sobre productos, planes y soporte.
+- [Centro de ayuda](https://femax.pe/recursos/ayuda): Canales de soporte y horarios de atención.
+
+## Legal
+
+- [Centro legal](https://femax.pe/legal): Términos, privacidad, SLA y anexos por producto.
+- [Política de privacidad](https://femax.pe/legal/privacidad): Tratamiento de datos corporativos.
+- [Libro de Reclamaciones](https://femax.pe/libro-de-reclamaciones): Registro oficial de quejas y reclamos.

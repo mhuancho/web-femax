@@ -87,14 +87,12 @@ const totalSlides = String(products.length).padStart(2, "0");
                   data-status={p.status}
                   data-active={i === 0 ? "true" : "false"}
                   aria-pressed={i === 0}
-                  aria-label={
-                    "Mostrar " + p.name + ", " + (p.status === "available" ? "Disponible" : "Próximamente")
-                  }
                 >
-                  <span class="node-symbol">
+                  <span class="node-symbol" aria-hidden="true">
                     <ProductIcon id={p.id} />
                   </span>
-                  <strong>{p.icon === "API" ? "APIs" : p.icon}</strong>
+                  <span class="sr-only">Mostrar </span>
+                  <strong>{p.icon === "API" ? "APIs" : p.icon}</strong>{" "}
                   <small>{p.status === "available" ? "Disponible" : "Próximamente"}</small>
                 </button>
               ))
@@ -186,7 +184,6 @@ const totalSlides = String(products.length).padStart(2, "0");
     const indicators = [...banner.querySelectorAll<HTMLElement>("[data-banner-indicator]")];
     const navLinks = [...banner.querySelectorAll<HTMLElement>(".banner-product-nav a")];
     const counter = banner.querySelector<HTMLElement>("[data-banner-counter]")!;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const DURATION = 5000;
     let index = 0;
@@ -197,7 +194,7 @@ const totalSlides = String(products.length).padStart(2, "0");
     let focused = false;
     let visible = false;
 
-    const isHalted = () => hovered || focused || !visible || document.hidden || reducedMotion.matches;
+    const isHalted = () => hovered || focused || !visible || document.hidden;
 
     const clearTimer = () => {
       if (timer) {
@@ -279,15 +276,11 @@ const totalSlides = String(products.length).padStart(2, "0");
       }
     });
     document.addEventListener("visibilitychange", syncPlayback);
-    reducedMotion.addEventListener("change", syncPlayback);
 
-    new IntersectionObserver(
-      (entries) => {
-        visible = entries[0].isIntersecting;
-        syncPlayback();
-      },
-      { threshold: 0.05 },
-    ).observe(visual ?? banner);
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      syncPlayback();
+    }).observe(visual ?? banner);
 
     // Seguimiento del mouse: solo actualiza variables CSS (no re-renderiza nada)
     let raf = 0;

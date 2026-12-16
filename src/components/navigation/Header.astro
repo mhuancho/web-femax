@@ -860,7 +860,7 @@ const isGroupCurrent = (items: { href?: string }[]) =>
       d.trigger.addEventListener("click", (event) => {
         if (!isWide()) {
           event.preventDefault();
-          const willOpen = d.panel.hidden;
+          const willOpen = Boolean(d.panel.hidden);
           dropdowns.forEach((other) => {
             if (other !== d) {
               other.panel.hidden = true;
