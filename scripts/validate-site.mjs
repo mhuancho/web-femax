@@ -50,6 +50,9 @@ assert(api.includes("vehiculares: próximamente"));
 const pse = fs.readFileSync("dist/productos/pse/index.html", "utf8");
 assert(pse.includes("Próximamente"));
 assert(!pse.includes("2027"));
+const yapago = fs.readFileSync("dist/productos/yapago/index.html", "utf8");
+assert(yapago.includes("YapaGo"));
+assert(yapago.includes("aviso por voz"));
 const audit = ".astro/crm-original-text.json";
 if (fs.existsSync(audit)) {
   const tree = cache.get(path.resolve("dist/terminos-y-condiciones/index.html"));

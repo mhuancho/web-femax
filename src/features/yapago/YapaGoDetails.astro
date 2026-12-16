@@ -1,0 +1,216 @@
+---
+import Accordion from "../../components/ui/Accordion.astro";
+import Button from "../../components/ui/Button.astro";
+import { empresa } from "../../data/site";
+import { externalLinks } from "../../config/external-links";
+
+const pillars = [
+  {
+    number: "01",
+    title: "Lectura de notificaciones",
+    description:
+      "Detecta los avisos de cobro que llegan a tu equipo móvil para validar cada operación sin depender únicamente de capturas.",
+  },
+  {
+    number: "02",
+    title: "Validación centralizada",
+    description:
+      "Reúne todos tus pagos digitales en una sola aplicación móvil para llevar un control más claro durante la atención diaria.",
+  },
+  {
+    number: "03",
+    title: "Aviso por voz inmediato",
+    description:
+      "Te avisa por voz quién te yapeó, plineó o sipeó al momento, para confirmar cobros sin soltar lo que estás haciendo.",
+  },
+];
+
+const steps = [
+  "Tu cliente realiza el pago digital hacia la cuenta configurada en tu teléfono.",
+  "El dispositivo recibe la notificación y la aplicación móvil YapaGo la lee automáticamente.",
+  "YapaGo valida el aviso y reproduce una alerta por voz indicando quién te yapeó, plineó o sipeó.",
+];
+
+const yapaGoFaq = [
+  {
+    question: "¿Qué es YapaGo?",
+    answer:
+      "Es una aplicación móvil del ecosistema FEMAX pensada para validar todos tus pagos desde una sola aplicación y anunciar por voz quién te yapeó, plineó o sipeó.",
+  },
+  {
+    question: "¿Cómo valida YapaGo los pagos recibidos?",
+    answer:
+      "Funciona desde la aplicación móvil leyendo las notificaciones de pago que llegan al equipo autorizado, ayudándote a confirmar cada cobro de forma rápida y directa.",
+  },
+  {
+    question: "¿Para qué sirve el aviso por voz?",
+    answer:
+      "Permite escuchar al instante quién realizó el pago sin tener que interrumpir la atención en caja o mostrador ni revisar el teléfono manualmente en cada operación.",
+  },
+  {
+    question: "¿Cómo solicito acceso o información sobre YapaGo?",
+    answer: `Escríbenos a ${empresa.correo}, llámanos al ${empresa.telefono} o contáctanos por WhatsApp para conocer detalles de activación y compatibilidad para tu negocio.`,
+    links: [
+      { label: empresa.correo, href: `mailto:${empresa.correo}` },
+      { label: empresa.telefono, href: empresa.telefonoHref },
+      { label: "Consultar por WhatsApp", href: externalLinks.whatsapp, external: true },
+    ],
+  },
+  {
+    question: "¿Dónde consulto la documentación legal de YapaGo?",
+    answer:
+      "Puedes revisar los documentos preliminares de YapaGo en nuestro centro legal, incluyendo condiciones de uso y privacidad.",
+    links: [{ label: "Documentación legal de YapaGo", href: "/legal/yapago" }],
+  },
+];
+---
+
+<section id="como-funciona" class="section bg-crema border-borde border-y">
+  <div class="container">
+    <p class="eyebrow mb-3">Cómo funciona</p>
+    <h2>De la notificación al aviso por voz en segundos.</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        pillars.map((pillar) => (
+          <article class="yapago-pillar-card">
+            <span class="yapago-pillar-num" aria-hidden="true">
+              {pillar.number}
+            </span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid items-start gap-10 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow mb-3">Aplicación móvil</p>
+      <h2>Atiende más rápido y confirma cada cobro sin distracciones.</h2>
+      <p class="mt-5">
+        En horarios de alta demanda, revisar pantalla por pantalla cada transferencia frena la atención en
+        caja o mostrador. YapaGo concentra la validación de tus pagos desde una sola aplicación móvil.
+      </p>
+      <p class="text-tinta-suave mt-4">
+        Al leer las notificaciones recibidas en el equipo, anuncia por voz quién te yapeó, plineó o sipeó para
+        que tu equipo confirme el ingreso de inmediato y mantenga el ritmo de ventas.
+      </p>
+      <p class="yapago-callout">
+        Funciona desde la aplicación móvil leyendo las notificaciones de pago recibidas en el dispositivo.
+      </p>
+    </div>
+
+    <div class="yapago-flow-card">
+      <h3>Flujo de confirmación en tienda</h3>
+      <ol class="yapago-steps-list">
+        {steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <div class="yapago-flow-footer">
+        <p class="text-tinta-suave text-sm">¿Quieres conocer cómo implementar YapaGo en tu punto de venta?</p>
+        <Button href="/contacto" secondary>Hablar con el equipo</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-crema border-borde border-t">
+  <div class="container">
+    <p class="eyebrow mb-3">Dudas frecuentes</p>
+    <h2 class="mb-8">Preguntas frecuentes de YapaGo</h2>
+    <Accordion items={yapaGoFaq} />
+  </div>
+</section>
+
+<style>
+  .yapago-pillar-card {
+    padding: 1.65rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .yapago-pillar-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cce6d5;
+    background: #eaf6ee;
+    color: var(--color-verde-oscuro);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .yapago-pillar-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-tinta);
+  }
+
+  .yapago-pillar-card p {
+    margin: 0.65rem 0 0;
+    font-size: 0.925rem;
+    line-height: 1.62;
+    color: var(--color-tinta-suave);
+  }
+
+  .yapago-callout {
+    margin-top: 1.35rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid #cce6d5;
+    border-radius: 0.7rem;
+    background: #eaf6ee;
+    color: #0b5d27;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .yapago-flow-card {
+    padding: 1.65rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: var(--color-crema);
+    box-shadow: var(--shadow-card);
+  }
+
+  .yapago-flow-card h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--color-tinta);
+  }
+
+  .yapago-steps-list {
+    margin: 1.25rem 0 0;
+    padding-left: 1.35rem;
+    list-style: decimal;
+    display: grid;
+    gap: 0.85rem;
+    font-size: 0.925rem;
+    line-height: 1.58;
+    color: var(--color-tinta);
+  }
+
+  .yapago-flow-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-borde);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .yapago-flow-footer p {
+    margin: 0;
+    max-width: 34ch;
+  }
+</style>

@@ -9,6 +9,7 @@ const sections = [
   { id: "faq-general", label: "Productos FEMAX", count: 2 },
   { id: "faq-crm", label: "FEMAX CRM", count: 5 },
   { id: "faq-apis", label: "FEMAX APIs", count: apiFaq.length },
+  { id: "faq-yapago", label: "YapaGo", count: 3 },
   { id: "faq-pse", label: "FEMAX PSE", count: 4 },
 ];
 ---
@@ -31,15 +32,15 @@ const sections = [
           <p class="eyebrow mb-2.5">Respuestas claras</p>
           <h1>Preguntas frecuentes</h1>
           <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
-            Resuelve tus dudas sobre disponibilidad, planes del CRM, consumo de tokens en APIs y el estado de
-            FEMAX PSE.
+            Resuelve tus dudas sobre disponibilidad, planes del CRM, consumo de tokens en APIs, YapaGo y el
+            estado de FEMAX PSE.
           </p>
           <nav aria-label="Categorías de preguntas frecuentes" class="mt-5 flex flex-wrap gap-2">
             {
               sections.map((section) => (
                 <a
                   href={"#" + section.id}
-                  class="border-borde text-tinta hover:border-[#9ec5ab] hover:bg-[#eaf6ee] inline-flex min-h-9 items-center gap-2 rounded-full border bg-white px-3.5 py-1 text-sm font-semibold transition"
+                  class="border-borde text-tinta inline-flex min-h-9 items-center gap-2 rounded-full border bg-white px-3.5 py-1 text-sm font-semibold transition hover:border-[#9ec5ab] hover:bg-[#eaf6ee]"
                 >
                   <span>{section.label}</span>
                   <span class="text-tinta-suave text-xs font-medium">{section.count}</span>
@@ -91,7 +92,7 @@ const sections = [
               {
                 question: "¿Qué productos están disponibles?",
                 answer:
-                  "FEMAX CRM y FEMAX APIs están disponibles. FEMAX PSE está en desarrollo y no tiene una fecha de lanzamiento confirmada.",
+                  "FEMAX CRM, FEMAX APIs y YapaGo están disponibles. FEMAX PSE está en desarrollo y no tiene una fecha de lanzamiento confirmada.",
               },
               {
                 question: "¿Cómo solicito una demostración?",
@@ -154,6 +155,34 @@ const sections = [
         <div id="faq-apis">
           <h2 class="mb-4 text-2xl">FEMAX APIs</h2>
           <Accordion items={apiFaq} />
+        </div>
+
+        <div id="faq-yapago">
+          <h2 class="mb-4 text-2xl">YapaGo</h2>
+          <Accordion
+            items={[
+              {
+                question: "¿Qué es YapaGo?",
+                answer:
+                  "Es una aplicación móvil que valida todos tus pagos desde una sola aplicación y te avisa por voz quién te yapeó, plineó o sipeó.",
+                links: [{ label: "Conocer YapaGo", href: "/productos/yapago" }],
+              },
+              {
+                question: "¿Cómo detecta YapaGo cada pago?",
+                answer:
+                  "Funciona desde la aplicación móvil leyendo las notificaciones de cobro que llegan al dispositivo para confirmar el pago al instante con aviso por voz.",
+              },
+              {
+                question: "¿Cómo puedo solicitar información sobre YapaGo?",
+                answer:
+                  "Escríbenos por correo, teléfono o WhatsApp para consultar compatibilidad y activación para tu negocio.",
+                links: [
+                  { label: empresa.correo, href: `mailto:${empresa.correo}` },
+                  { label: "Consultar por WhatsApp", href: externalLinks.whatsapp, external: true },
+                ],
+              },
+            ]}
+          />
         </div>
 
         <div id="faq-pse">

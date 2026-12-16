@@ -21,18 +21,21 @@ const productDescriptions: Record<string, string> = {
   crm: "Clientes, ventas, inventario y facturación",
   apis: "Consultas DNI, RUC y tipo de cambio",
   pse: "Emisión electrónica para empresas",
+  yapago: "Validación de pagos y aviso por voz móvil",
 };
 
 const accessDescriptions: Record<string, string> = {
   crm: "Portal de gestión empresarial",
   apis: "Portal técnico y consumo de tokens",
   pse: "Acceso no habilitado todavía",
+  yapago: "Aplicación móvil · Consultar acceso",
 };
 
 const legalDescriptions: Record<string, string> = {
   crm: "Términos vigentes y cuatro anexos",
   apis: "Condiciones, SLA y privacidad",
   pse: "Documentos preliminares en revisión",
+  yapago: "Documentos preliminares en revisión",
 };
 
 export const navigation: NavGroup[] = [
@@ -109,7 +112,7 @@ export const navigation: NavGroup[] = [
         label: p.name,
         href: p.legalSection,
         description: legalDescriptions[p.id],
-        badge: p.status === "coming-soon" ? "Preliminar" : undefined,
+        badge: p.status === "coming-soon" || p.id === "yapago" ? "Preliminar" : undefined,
       })),
       {
         label: "Política de privacidad",
@@ -130,10 +133,11 @@ export const navigation: NavGroup[] = [
     items: products.map((product) => ({
       label: product.name,
       icon: product.icon,
-      href: product.status === "available" ? product.accessUrl : undefined,
+      href: product.status === "available" ? (product.accessUrl ?? product.href) : undefined,
       description: accessDescriptions[product.id],
-      badge: product.status === "coming-soon" ? "Próximamente" : undefined,
-      external: product.status === "available",
+      badge:
+        product.status === "coming-soon" ? "Próximamente" : product.id === "yapago" ? "App móvil" : undefined,
+      external: Boolean(product.status === "available" && product.accessUrl),
     })),
   },
 ];

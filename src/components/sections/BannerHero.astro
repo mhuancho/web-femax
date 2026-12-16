@@ -5,6 +5,21 @@ import { products, statusLabel } from "../../data/products";
 import ProductIcon from "../products/ProductIcon.astro";
 import Button from "../ui/Button.astro";
 import "../../styles/banner.css";
+
+const hub = { x: 250, y: 156 };
+const nodeCoords = [
+  { x: 90, y: 61 },
+  { x: 410, y: 61 },
+  { x: 90, y: 245 },
+  { x: 410, y: 245 },
+];
+const spotlightTags: Record<string, string[]> = {
+  crm: ["Personas", "Ventas", "Operaciones"],
+  apis: ["Consultas", "Integración", "Automatización"],
+  pse: ["Emisión electrónica", "En desarrollo"],
+  yapago: ["Aviso por voz", "App móvil", "Notificaciones"],
+};
+const totalSlides = String(products.length).padStart(2, "0");
 ---
 
 <section class="corporate-banner dark" aria-label="Presentación de FEMAX" data-banner>
@@ -43,21 +58,19 @@ import "../../styles/banner.css";
             aria-hidden="true"
           >
             {
-              products.map((_, i) => (
-                <g class="ecosystem-connection" data-connection data-active={i === 0 ? "true" : "false"}>
-                  <>
-                    <path
-                      d={i === 0 ? "M250 146 90 66" : i === 1 ? "M250 146 410 66" : "M250 146V245"}
-                      pathLength="100"
-                    />
-                    <path
-                      class="connection-pulse"
-                      d={i === 0 ? "M90 66 250 146" : i === 1 ? "M410 66 250 146" : "M250 245V146"}
-                      pathLength="100"
-                    />
-                  </>
-                </g>
-              ))
+              products.map((_, i) => {
+                const target = nodeCoords[i] ?? { x: hub.x, y: 245 };
+                const outward = `M${hub.x} ${hub.y} ${target.x} ${target.y}`;
+                const inward = `M${target.x} ${target.y} ${hub.x} ${hub.y}`;
+                return (
+                  <g class="ecosystem-connection" data-connection data-active={i === 0 ? "true" : "false"}>
+                    <>
+                      <path d={outward} pathLength="100" />
+                      <path class="connection-pulse" d={inward} pathLength="100" />
+                    </>
+                  </g>
+                );
+              })
             }
           </svg>
           <div class="ecosystem-core" aria-hidden="true">
@@ -71,6 +84,7 @@ import "../../styles/banner.css";
                   class="ecosystem-node"
                   data-node
                   data-banner-select
+                  data-status={p.status}
                   data-active={i === 0 ? "true" : "false"}
                   aria-pressed={i === 0}
                   aria-label={
@@ -118,12 +132,7 @@ import "../../styles/banner.css";
                   <div class="spotlight-bottom">
                     <>
                       <ul class="spotlight-tags" aria-label="Enfoque del producto">
-                        {(p.id === "crm"
-                          ? ["Personas", "Ventas", "Operaciones"]
-                          : p.id === "apis"
-                            ? ["Consultas", "Integración", "Automatización"]
-                            : ["Emisión electrónica", "En desarrollo"]
-                        ).map((tag) => (
+                        {(spotlightTags[p.id] ?? [p.category]).map((tag) => (
                           <li>{tag}</li>
                         ))}
                       </ul>
@@ -136,7 +145,7 @@ import "../../styles/banner.css";
           }
         </div>
         <div class="banner-controls">
-          <span class="banner-counter" data-banner-counter>01 / 03</span>
+          <span class="banner-counter" data-banner-counter>01 / {totalSlides}</span>
           <div class="banner-dots" aria-hidden="true">
             {products.map((_, i) => <span data-banner-indicator data-active={i === 0 ? "true" : "false"} />)}
           </div>

@@ -7,6 +7,7 @@ import ProductIcon from "../../components/products/ProductIcon.astro";
 import ApiDetails from "../../features/apis/components/ApiDetails.astro";
 import CrmDetails from "../../features/crm/CrmDetails.astro";
 import PseDetails from "../../features/pse/PseDetails.astro";
+import YapaGoDetails from "../../features/yapago/YapaGoDetails.astro";
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -50,6 +51,17 @@ const quickFacts: Record<
     footerLabel: "Ver documentos preliminares →",
     footerHref: "/legal/pse",
   },
+  yapago: {
+    label: "Ficha rápida · YapaGo",
+    rows: [
+      ["Plataforma", "Aplicación móvil"],
+      ["Validación", "Lectura de notificaciones"],
+      ["Alerta", "Aviso por voz en tiempo real"],
+      ["Cobros", "Quién te yapeó, plineó o sipeó"],
+    ],
+    footerLabel: "Ver cómo funciona ↓",
+    footerHref: "#como-funciona",
+  },
 };
 
 const facts = quickFacts[p.id];
@@ -82,7 +94,9 @@ const facts = quickFacts[p.id];
                 ? "Conecta tus sistemas con información mediante una sola integración."
                 : p.id === "crm"
                   ? "Conecta tu gestión. Acompaña a tus clientes."
-                  : "FEMAX PSE — Próximamente"
+                  : p.id === "yapago"
+                    ? "Valida todos tus pagos desde una sola aplicación."
+                    : "FEMAX PSE — Próximamente"
             }
           </h1>
 
@@ -94,6 +108,7 @@ const facts = quickFacts[p.id];
                 <Button href={p.accessUrl}>Acceder a la plataforma</Button>
               )
             }
+            {p.id === "yapago" && !p.accessUrl && <Button href="/contacto">Solicitar YapaGo</Button>}
             {
               p.documentationUrl && (
                 <Button href={p.documentationUrl} secondary>
@@ -183,7 +198,17 @@ const facts = quickFacts[p.id];
       </div>
     </section>
 
-    {p.id === "apis" ? <ApiDetails /> : p.id === "crm" ? <CrmDetails /> : <PseDetails />}
+    {
+      p.id === "apis" ? (
+        <ApiDetails />
+      ) : p.id === "crm" ? (
+        <CrmDetails />
+      ) : p.id === "yapago" ? (
+        <YapaGoDetails />
+      ) : (
+        <PseDetails />
+      )
+    }
 
     <section class="section">
       <div class="container">

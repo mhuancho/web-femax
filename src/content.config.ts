@@ -19,7 +19,7 @@ const legal = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
   schema: z.object({
-    product: z.enum(["crm", "apis", "pse", "general"]),
+    product: z.enum(["crm", "apis", "pse", "yapago", "general"]),
     title: z.string(),
     description: z.string(),
     slug: z.string(),

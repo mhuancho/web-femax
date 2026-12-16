@@ -30,6 +30,7 @@ El uso de nuestros sistemas se rige por la documentación específica de cada pr
 - [FEMAX CRM: condiciones sobre información y privacidad](/legal/crm/terminos-y-condiciones#s12).
 - [FEMAX APIs: Política de Privacidad](/legal/apis/privacidad).
 - [FEMAX PSE: documentación de privacidad del producto en desarrollo](/legal/pse/privacidad).
+- [YapaGo: documentación preliminar de privacidad](/legal/yapago/privacidad).
 
 Esta política corporativa no reemplaza las condiciones de los productos. Puedes consultar todos los documentos en el [centro legal](/legal).
 

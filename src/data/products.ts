@@ -63,6 +63,26 @@ export const products: Product[] = [
       "En desarrollo: alcance técnico y comercial",
     ],
   },
+  {
+    id: "yapago",
+    slug: "yapago",
+    name: "YapaGo",
+    icon: "YapaGo",
+    category: "Validación de pagos",
+    status: "available",
+    href: "/productos/yapago",
+    legalSection: "/legal/yapago",
+    summary: "Valida todos tus pagos desde una sola aplicación móvil con aviso por voz.",
+    description:
+      "Valida todos tus pagos desde una sola aplicación móvil leyendo las notificaciones de cobro y anunciando por voz quién te yapeó, plineó o sipeó.",
+    features: [
+      "Validación de todos tus pagos desde una sola aplicación móvil",
+      "Aviso por voz automático indicando quién te yapeó, plineó o sipeó",
+      "Lectura de notificaciones en tiempo real en tu dispositivo",
+      "Confirmación rápida en caja o mostrador sin revisar el teléfono",
+      "Mayor agilidad y control en tus cobros digitales diarios",
+    ],
+  },
 ];
 export const statusLabel = (status: Product["status"]) =>
   ({

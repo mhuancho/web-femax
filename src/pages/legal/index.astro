@@ -7,7 +7,7 @@ import ProductStatus from "../../components/products/ProductStatus.astro";
 
 <BaseLayout
   title="Centro legal multiproducto | FEMAX"
-  description="Documentos independientes de FEMAX CRM, APIs y PSE. Consulta el estado, alcance y vigencia de cada documento."
+  description="Documentos independientes de FEMAX CRM, APIs, PSE y YapaGo. Consulta el estado, alcance y vigencia de cada documento."
 >
   <main>
     <section class="page-hero">
@@ -40,6 +40,10 @@ import ProductStatus from "../../components/products/ProductStatus.astro";
               <dt>FEMAX PSE</dt>
               <dd>Preliminar · 6 documentos</dd>
             </div>
+            <div class="hero-panel-row">
+              <dt>YapaGo</dt>
+              <dd>Preliminar · 6 documentos</dd>
+            </div>
           </dl>
           <div class="hero-panel-footer">
             <a href="/libro-de-reclamaciones" class="text-verde-oscuro text-xs font-semibold hover:underline">
@@ -55,7 +59,7 @@ import ProductStatus from "../../components/products/ProductStatus.astro";
 
     <section class="section">
       <div class="container">
-        <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid gap-6 md:grid-cols-2">
           {
             products.map((p) => (
               <article class="rounded-card border-borde shadow-card flex flex-col border bg-white p-7">
@@ -71,7 +75,9 @@ import ProductStatus from "../../components/products/ProductStatus.astro";
                     ? "Términos y cuatro anexos originales conservados."
                     : p.id === "apis"
                       ? "Términos, cuatro anexos y política de privacidad. Vigencia desde el 20/11/2026."
-                      : "Seis documentos preliminares no vigentes."}
+                      : p.id === "yapago"
+                        ? "Seis documentos preliminares pendientes de revisión legal."
+                        : "Seis documentos preliminares no vigentes."}
                 </p>
                 <a
                   class="text-verde-oscuro mt-auto inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold hover:underline"
@@ -84,7 +90,9 @@ import ProductStatus from "../../components/products/ProductStatus.astro";
           }
         </div>
 
-        <div class="rounded-card border-borde bg-crema mt-8 flex flex-wrap items-center justify-between gap-4 border p-6">
+        <div
+          class="rounded-card border-borde bg-crema mt-8 flex flex-wrap items-center justify-between gap-4 border p-6"
+        >
           <div>
             <h2 class="text-lg">Política de privacidad corporativa</h2>
             <p class="text-tinta-suave mt-1 text-sm">Documento general de referencia.</p>
