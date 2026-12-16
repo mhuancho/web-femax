@@ -2,6 +2,34 @@
   --spacing-section: clamp(2.85rem, 4.6vw, 4.25rem);
 }
 
+.corporate-home #productos,
+.corporate-home #casos-de-uso,
+.corporate-home #seguridad,
+.corporate-home #nosotros,
+.corporate-home #contacto {
+  content-visibility: auto;
+}
+
+.corporate-home #productos {
+  contain-intrinsic-block-size: auto 72rem;
+}
+
+.corporate-home #casos-de-uso {
+  contain-intrinsic-block-size: auto 46rem;
+}
+
+.corporate-home #seguridad {
+  contain-intrinsic-block-size: auto 30rem;
+}
+
+.corporate-home #nosotros {
+  contain-intrinsic-block-size: auto 48rem;
+}
+
+.corporate-home #contacto {
+  contain-intrinsic-block-size: auto 30rem;
+}
+
 .corporate-home #productos {
   background: var(--color-crema);
   border-block: 1px solid var(--color-borde);

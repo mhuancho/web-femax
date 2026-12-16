@@ -16,7 +16,7 @@ const isGroupCurrent = (items: { href?: string }[]) =>
 <header class="site-header" data-site-header>
   <div class="header-inner container">
     <a class="site-logo" href="/" aria-label="FEMAX, inicio">
-      <Image src={logo} alt="FEMAX" height={48} class="site-logo-img" />
+      <Image src={logo} alt="FEMAX" height={48} loading="eager" class="site-logo-img" />
     </a>
 
     <nav class="site-nav" aria-label="Navegación principal">
@@ -70,13 +70,7 @@ const isGroupCurrent = (items: { href?: string }[]) =>
         </li>
 
         <li class="nav-root-item">
-          <a
-            class="nav-link"
-            href="/"
-            aria-current={currentPath === "/" ? "page" : undefined}
-          >
-            Inicio
-          </a>
+          <a class="nav-link" href="/" aria-current={currentPath === "/" ? "page" : undefined}> Inicio </a>
         </li>
 
         {
@@ -613,7 +607,9 @@ const isGroupCurrent = (items: { href?: string }[]) =>
   .site-header.is-wide .access-trigger {
     padding-inline: 1rem;
     border-radius: 0.55rem;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 25%), 0 6px 18px -6px rgb(74 222 128 / 38%);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 25%),
+      0 6px 18px -6px rgb(74 222 128 / 38%);
   }
 
   /* Submenú flotante en desktop usando Popover API + CSS Anchor Positioning */
@@ -651,7 +647,10 @@ const isGroupCurrent = (items: { href?: string }[]) =>
       margin: 0;
       margin-block-start: 0.55rem;
       position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
     }
 
     .site-header.is-wide .dropdown-panel--access[popover] {
@@ -774,28 +773,29 @@ const isGroupCurrent = (items: { href?: string }[]) =>
       panel.style.left = `${Math.round(left)}px`;
     };
 
-    const syncLayout = (force = false) => {
-      const currentWidth = header.clientWidth;
-      const wasWide = header.classList.contains("is-wide");
-      if (!force && !wasWide && currentWidth <= lastHeaderWidth) return;
-      lastHeaderWidth = currentWidth;
+    const WIDE_MIN = 680;
+    const isWide = () => header.classList.contains("is-wide");
+    const isOpen = (el: HTMLElement) => el.matches(":popover-open");
+    const setExp = (el: HTMLElement, v: boolean) => el.setAttribute("aria-expanded", String(v));
+    const hidePop = (el: HTMLElement) => {
+      try {
+        el.hidePopover();
+      } catch {}
+    };
 
-      const menuWasOpen = !wasWide && menu.matches(":popover-open");
-      const openNarrowPanels = !wasWide ? new Set(dropdowns.filter((d) => !d.panel.hidden)) : new Set();
-
-      header.classList.add("is-measuring");
-      header.classList.add("is-wide");
-      menu.removeAttribute("popover");
-      const fitsInline = inner.scrollWidth <= inner.clientWidth;
-      header.classList.toggle("is-wide", fitsInline);
-
-      if (fitsInline) {
+    const applyWide = (
+      wide: boolean,
+      keepMenuOpen = false,
+      keepPanels = new Set<(typeof dropdowns)[number]>(),
+    ) => {
+      header.classList.toggle("is-wide", wide);
+      if (wide) {
         menu.removeAttribute("popover");
-        menuButton.setAttribute("aria-expanded", "false");
+        setExp(menuButton, false);
         dropdowns.forEach((d) => {
           d.panel.hidden = false;
           d.panel.setAttribute("popover", "auto");
-          d.trigger.setAttribute("aria-expanded", String(d.panel.matches(":popover-open")));
+          setExp(d.trigger, isOpen(d.panel));
         });
       } else {
         menu.setAttribute("popover", "auto");
@@ -804,71 +804,97 @@ const isGroupCurrent = (items: { href?: string }[]) =>
           d.panel.removeAttribute("popover");
           d.panel.style.top = "";
           d.panel.style.left = "";
-          const keepOpen = initialized && !wasWide && openNarrowPanels.has(d);
-          d.panel.hidden = !keepOpen;
-          d.trigger.setAttribute("aria-expanded", String(keepOpen));
+          const keep = keepPanels.has(d);
+          d.panel.hidden = !keep;
+          setExp(d.trigger, keep);
         });
-        if (menuWasOpen && typeof menu.showPopover === "function") {
+        if (keepMenuOpen && typeof menu.showPopover === "function") {
           try {
             menu.showPopover();
           } catch {}
         }
-        menuButton.setAttribute("aria-expanded", String(menu.matches(":popover-open")));
+        setExp(menuButton, isOpen(menu));
+      }
+    };
+
+    const syncLayout = (force = false, measuredWidth?: number) => {
+      const currentWidth = measuredWidth ?? header.clientWidth;
+      const wasWide = isWide();
+      if (!force && !wasWide && currentWidth <= lastHeaderWidth) return;
+      lastHeaderWidth = currentWidth;
+      if (!wasWide && currentWidth < WIDE_MIN) {
+        initialized = true;
+        return;
+      }
+
+      const menuWasOpen = !wasWide && isOpen(menu);
+      const openNarrowPanels =
+        initialized && !wasWide
+          ? new Set(dropdowns.filter((d) => !d.panel.hidden))
+          : new Set<(typeof dropdowns)[number]>();
+
+      let fitsInline = false;
+      if (currentWidth >= WIDE_MIN) {
+        if (!wasWide) {
+          header.classList.add("is-measuring", "is-wide");
+          menu.removeAttribute("popover");
+        }
+        fitsInline = inner.scrollWidth <= inner.clientWidth;
+      }
+
+      if (fitsInline !== wasWide || force) {
+        applyWide(fitsInline, menuWasOpen, openNarrowPanels);
       }
 
       initialized = true;
-      requestAnimationFrame(() => header.classList.remove("is-measuring"));
+      if (!wasWide && currentWidth >= WIDE_MIN) {
+        requestAnimationFrame(() => header.classList.remove("is-measuring"));
+      }
     };
 
     menu.addEventListener("toggle", (event) => {
-      const state = (event as Event & { newState?: string }).newState;
-      menuButton.setAttribute("aria-expanded", String(state === "open"));
+      setExp(menuButton, (event as Event & { newState?: string }).newState === "open");
     });
 
     dropdowns.forEach((d) => {
       d.trigger.addEventListener("click", (event) => {
-        const wide = header.classList.contains("is-wide");
-        if (!wide) {
+        if (!isWide()) {
           event.preventDefault();
           const willOpen = d.panel.hidden;
           dropdowns.forEach((other) => {
             if (other !== d) {
               other.panel.hidden = true;
-              other.trigger.setAttribute("aria-expanded", "false");
+              setExp(other.trigger, false);
             }
           });
           d.panel.hidden = !willOpen;
-          d.trigger.setAttribute("aria-expanded", String(willOpen));
+          setExp(d.trigger, willOpen);
           return;
         }
-        if (d.hoverPreview && d.panel.matches(":popover-open")) {
-          // Si ya estaba en vista previa por hover, hacer clic lo fija abierto.
+        if (d.hoverPreview && isOpen(d.panel)) {
           d.hoverPreview = false;
           event.preventDefault();
         }
       });
 
       d.panel.addEventListener("toggle", (event) => {
-        if (!header.classList.contains("is-wide")) return;
-        const isOpen = (event as Event & { newState?: string }).newState === "open";
-        d.trigger.setAttribute("aria-expanded", String(isOpen));
-        if (!isOpen) {
-          d.hoverPreview = false;
-        } else if (!supportsAnchor) {
-          positionFallback(d.trigger, d.panel, d.isAccess);
-        }
+        if (!isWide()) return;
+        const open = (event as Event & { newState?: string }).newState === "open";
+        setExp(d.trigger, open);
+        if (!open) d.hoverPreview = false;
+        else if (!supportsAnchor) positionFallback(d.trigger, d.panel, d.isAccess);
       });
 
       d.li.addEventListener("pointerenter", (event) => {
-        if (!header.classList.contains("is-wide") || !hoverQuery.matches || event.pointerType === "touch") {
-          return;
-        }
-        window.clearTimeout(d.closeTimer);
-        if (!d.panel.matches(":popover-open") && typeof d.panel.showPopover === "function") {
+        if (!isWide() || !hoverQuery.matches || event.pointerType === "touch") return;
+        clearTimeout(d.closeTimer);
+        if (!isOpen(d.panel) && typeof d.panel.showPopover === "function") {
           d.hoverPreview = true;
           try {
             (d.panel as HTMLElement & { showPopover: (opts?: { source?: HTMLElement }) => void }).showPopover(
-              { source: d.trigger },
+              {
+                source: d.trigger,
+              },
             );
           } catch {
             try {
@@ -879,52 +905,44 @@ const isGroupCurrent = (items: { href?: string }[]) =>
       });
 
       d.li.addEventListener("pointerleave", (event) => {
-        if (!header.classList.contains("is-wide") || !hoverQuery.matches || event.pointerType === "touch") {
-          return;
-        }
-        if (!d.hoverPreview) return;
-        window.clearTimeout(d.closeTimer);
+        if (!isWide() || !hoverQuery.matches || event.pointerType === "touch" || !d.hoverPreview) return;
+        clearTimeout(d.closeTimer);
         d.closeTimer = window.setTimeout(() => {
-          if (d.hoverPreview && d.panel.matches(":popover-open") && !d.li.matches(":focus-within")) {
+          if (d.hoverPreview && isOpen(d.panel) && !d.li.matches(":focus-within")) {
             d.hoverPreview = false;
-            try {
-              d.panel.hidePopover();
-            } catch {}
+            hidePop(d.panel);
           }
         }, 160);
       });
 
       d.li.addEventListener("focusout", (event) => {
-        if (!header.classList.contains("is-wide")) return;
         const next = event.relatedTarget as Node | null;
-        if (next && !d.li.contains(next) && d.panel.matches(":popover-open")) {
+        if (isWide() && next && !d.li.contains(next) && isOpen(d.panel)) {
           d.hoverPreview = false;
-          try {
-            d.panel.hidePopover();
-          } catch {}
+          hidePop(d.panel);
         }
       });
     });
 
-    // Cerrar menú móvil cuando el usuario navega a un ancla en la misma página.
     menu.addEventListener("click", (event) => {
-      const link = (event.target as HTMLElement | null)?.closest("a");
-      if (link && !header.classList.contains("is-wide") && menu.matches(":popover-open")) {
-        try {
-          menu.hidePopover();
-        } catch {}
+      if ((event.target as HTMLElement | null)?.closest("a") && !isWide() && isOpen(menu)) {
+        hidePop(menu);
       }
     });
 
-    // Elevación sutil de la cabecera al hacer scroll.
     const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    requestAnimationFrame(onScroll);
 
-    const ro = new ResizeObserver(() => syncLayout());
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w) syncLayout(false, w);
+    });
     ro.observe(header);
-    ro.observe(menu);
-    document.fonts?.ready.then(() => syncLayout(true));
-    syncLayout(true);
+    document.fonts?.ready.then(() => {
+      if (lastHeaderWidth >= WIDE_MIN) syncLayout(true, lastHeaderWidth);
+    });
+    if (window.matchMedia("(min-width: 1024px)").matches) applyWide(true);
+    initialized = true;
   }
 </script>

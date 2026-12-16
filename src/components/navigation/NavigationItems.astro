@@ -17,10 +17,8 @@ const hasIcons = mainItems.some((item) => Boolean(item.icon));
 
 <div
   id={id}
-  class:list={[
-    "dropdown-panel",
-    { "dropdown-panel--rich": hasIcons, "dropdown-panel--access": isAccess },
-  ]}
+  hidden
+  class:list={["dropdown-panel", { "dropdown-panel--rich": hasIcons, "dropdown-panel--access": isAccess }]}
 >
   <ul class="dropdown-list">
     {

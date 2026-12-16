@@ -22,7 +22,7 @@ const spotlightTags: Record<string, string[]> = {
 const totalSlides = String(products.length).padStart(2, "0");
 ---
 
-<section class="corporate-banner dark" aria-label="Presentación de FEMAX" data-banner>
+<section class="corporate-banner dark" aria-label="Presentación de FEMAX" data-banner data-paused="true">
   <div class="banner-grid" aria-hidden="true"></div>
   <div class="banner-content container">
     <div class="banner-layout">
@@ -154,8 +154,8 @@ const totalSlides = String(products.length).padStart(2, "0");
     </div>
     <div class="banner-product-nav" aria-label="Productos FEMAX">
       {
-        products.map((p) => (
-          <a href={p.href}>
+        products.map((p, i) => (
+          <a href={p.href} data-active={i === 0 ? "true" : "false"}>
             <>
               <span class="banner-product-icon">
                 <ProductIcon id={p.id} />
@@ -186,22 +186,46 @@ const totalSlides = String(products.length).padStart(2, "0");
     const indicators = [...banner.querySelectorAll<HTMLElement>("[data-banner-indicator]")];
     const navLinks = [...banner.querySelectorAll<HTMLElement>(".banner-product-nav a")];
     const counter = banner.querySelector<HTMLElement>("[data-banner-counter]")!;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const DURATION = 5000;
     let index = 0;
-    let elapsed = 0;
-    let lastTick = performance.now();
+    let remaining = DURATION;
+    let startedAt = 0;
+    let timer = 0;
     let hovered = false;
     let focused = false;
-    let visible = true;
+    let visible = false;
 
-    const isHalted = () => hovered || focused || !visible || document.hidden;
+    const isHalted = () => hovered || focused || !visible || document.hidden || reducedMotion.matches;
 
-    const paintBar = () => {
-      const ratio = Math.min(1, Math.max(0, elapsed / DURATION));
-      indicators.forEach((indicator, i) => {
-        indicator.style.setProperty("--progress", i === index ? ratio.toFixed(4) : i < index ? "1" : "0");
-      });
+    const clearTimer = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+    };
+
+    const syncPlayback = () => {
+      const halted = isHalted();
+      banner.dataset.paused = String(halted);
+      if (halted) {
+        if (timer) {
+          remaining = Math.max(0, remaining - (performance.now() - startedAt));
+          clearTimer();
+        }
+        return;
+      }
+      if (!timer) {
+        startedAt = performance.now();
+        timer = window.setTimeout(() => {
+          timer = 0;
+          remaining = DURATION;
+          index = (index + 1) % panels.length;
+          render();
+          syncPlayback();
+        }, remaining);
+      }
     };
 
     const render = () => {
@@ -220,69 +244,65 @@ const totalSlides = String(products.length).padStart(2, "0");
       navLinks.forEach((link, i) => (link.dataset.active = String(i === index)));
       counter.textContent =
         String(index + 1).padStart(2, "0") + " / " + String(panels.length).padStart(2, "0");
-      paintBar();
-    };
-
-    const tick = (now: number) => {
-      const dt = Math.min(now - lastTick, 200);
-      lastTick = now;
-      if (!isHalted()) {
-        elapsed += dt;
-        if (elapsed >= DURATION) {
-          elapsed = 0;
-          index = (index + 1) % panels.length;
-          render();
-        } else {
-          paintBar();
-        }
-      }
-      requestAnimationFrame(tick);
     };
 
     buttons.forEach((button, i) =>
       button.addEventListener("click", () => {
+        clearTimer();
         index = i;
-        elapsed = 0;
+        remaining = DURATION;
+        // Reinicia la animación de progreso cuando se vuelve a pulsar el mismo nodo.
+        indicators[i].dataset.active = "false";
+        void indicators[i].offsetWidth;
         render();
+        syncPlayback();
       }),
     );
 
-    visual?.addEventListener("mouseenter", () => (hovered = true));
+    visual?.addEventListener("mouseenter", () => {
+      hovered = true;
+      syncPlayback();
+    });
     visual?.addEventListener("mouseleave", () => {
       hovered = false;
-      lastTick = performance.now();
+      syncPlayback();
     });
     visual?.addEventListener("focusin", (event) => {
       const target = event.target as HTMLElement | null;
       focused = Boolean(target?.matches(":focus-visible"));
+      syncPlayback();
     });
     visual?.addEventListener("focusout", (event) => {
       if (!visual.contains(event.relatedTarget as Node)) {
         focused = false;
-        lastTick = performance.now();
+        syncPlayback();
       }
     });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) lastTick = performance.now();
-    });
-    new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-      if (visible) lastTick = performance.now();
-    }).observe(banner);
+    document.addEventListener("visibilitychange", syncPlayback);
+    reducedMotion.addEventListener("change", syncPlayback);
+
+    new IntersectionObserver(
+      (entries) => {
+        visible = entries[0].isIntersecting;
+        syncPlayback();
+      },
+      { threshold: 0.05 },
+    ).observe(visual ?? banner);
 
     // Seguimiento del mouse: solo actualiza variables CSS (no re-renderiza nada)
     let raf = 0;
-    banner.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch" || raf) return;
-      raf = requestAnimationFrame(() => {
-        const r = banner.getBoundingClientRect();
-        banner.style.setProperty("--mx", event.clientX - r.left + "px");
-        banner.style.setProperty("--my", event.clientY - r.top + "px");
-        raf = 0;
-      });
-    });
-
-    render();
-    requestAnimationFrame(tick);
+    banner.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType === "touch" || raf) return;
+        raf = requestAnimationFrame(() => {
+          const r = banner.getBoundingClientRect();
+          banner.style.setProperty("--mx", event.clientX - r.left + "px");
+          banner.style.setProperty("--my", event.clientY - r.top + "px");
+          raf = 0;
+        });
+      },
+      { passive: true },
+    );
   });
 </script>

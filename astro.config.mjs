@@ -5,6 +5,9 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   // Confirmar el dominio definitivo antes de publicar.
   site: process.env.PUBLIC_SITE_URL || "https://femax.pe",
+  build: {
+    inlineStylesheets: "always",
+  },
   integrations: [
     sitemap({
       filter: (page) =>

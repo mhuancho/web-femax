@@ -564,12 +564,21 @@
   position: absolute;
   inset: 0;
   background: var(--bn-green);
-  transform: scaleX(var(--progress, 0));
+  transform: scaleX(0);
   transform-origin: left;
+}
+
+.banner-dots span[data-active="true"]::after {
+  animation: bn-fill 5s linear forwards;
   will-change: transform;
 }
 
+.corporate-banner[data-paused="true"] .banner-dots span[data-active="true"]::after {
+  animation-play-state: paused;
+}
+
 .banner-dots span[data-done="true"]::after {
+  animation: none;
   transform: scaleX(1);
 }
 
@@ -774,8 +783,12 @@
 @media (prefers-reduced-motion: reduce) {
   .ecosystem-orbit,
   .ecosystem-core::before,
-  .ecosystem-connection[data-active="true"] .connection-pulse {
+  .ecosystem-connection[data-active="true"] .connection-pulse,
+  .banner-dots span[data-active="true"]::after {
     animation: none;
+  }
+  .banner-dots span[data-active="true"]::after {
+    transform: scaleX(1);
   }
   .banner-panel,
   .node-symbol {
