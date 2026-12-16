@@ -1,58 +1,52 @@
 {
-  "$ref": "#/definitions/legal",
-  "definitions": {
-    "legal": {
-      "type": "object",
-      "properties": {
-        "product": {
-          "type": "string",
-          "enum": [
-            "crm",
-            "apis",
-            "pse",
-            "general"
-          ]
-        },
-        "title": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "slug": {
-          "type": "string"
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "draft",
-            "preliminary",
-            "original"
-          ]
-        },
-        "version": {
-          "type": "string"
-        },
-        "effectiveDate": {
-          "type": "string"
-        },
-        "order": {
-          "type": "number"
-        },
-        "$schema": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "product",
-        "title",
-        "description",
-        "slug",
-        "status",
-        "order"
-      ],
-      "additionalProperties": false
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "product": {
+      "type": "string",
+      "enum": [
+        "crm",
+        "apis",
+        "pse",
+        "general"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "preliminary",
+        "original"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "effectiveDate": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "$schema": {
+      "type": "string"
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  "required": [
+    "product",
+    "title",
+    "description",
+    "slug",
+    "status",
+    "order"
+  ]
 }

@@ -1,38 +1,118 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import { empresa } from "../../data/site";
 ---
 
 <BaseLayout
   title="Seguridad y tecnología | FEMAX"
   description="Conoce el enfoque de responsabilidades, privacidad e integración de FEMAX."
-  ><main class="section container">
-    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Seguridad y tecnología</h1><div
-      class="prose mt-10 max-w-4xl"
-    >
-      <h2>Responsabilidades compartidas</h2><p>
-        La administración de infraestructura y el uso de las cuentas tienen responsabilidades diferentes.
-        Consulta los documentos de cada producto para conocer su alcance.
-      </p><h2>Credenciales y acceso</h2><p>
-        Mantén tus contraseñas y claves API bajo tu control y autoriza el acceso solo a las personas que lo
-        necesitan. En FEMAX CRM, asigna los roles y permisos según las funciones de cada usuario y retira los
-        accesos que ya no correspondan.
-      </p><p>
-        En tus integraciones con FEMAX APIs, guarda la clave API en el servidor; evita publicarla en páginas,
-        aplicaciones o repositorios públicos. No la incluyas en mensajes de soporte ni capturas de pantalla.
-      </p><p>
-        Si sospechas que alguien accedió a tu cuenta o que una clave quedó expuesta, cambia la contraseña
-        afectada, deja de utilizar la clave comprometida y contacta a
-        <a href="mailto:femaxxsac@gmail.com">femaxxsac@gmail.com</a> para recibir asistencia. Consulta las responsabilidades
-        de acceso en el
-        <a href="/legal/crm/responsabilidad-compartida">anexo de FEMAX CRM</a> y el
-        <a href="/legal/apis/responsabilidad-compartida">anexo de FEMAX APIs</a>.
-      </p><h2>Privacidad e información</h2><p>
-        Utiliza los datos únicamente para finalidades legítimas. Revisa los documentos de privacidad de cada
-        producto y consulta a FEMAX sobre cualquier tratamiento específico.
-      </p><h2>Infraestructura y fuentes externas</h2><p>
-        La disponibilidad de la plataforma y el éxito de una consulta a terceros son medidas distintas. No se
-        afirman certificaciones, auditorías ni garantías adicionales no acreditadas.
-      </p><p><a href="/legal">Consultar documentación legal</a></p>
-    </div>
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/empresa">Empresa</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Seguridad y tecnología</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Confianza operativa</p>
+          <h1>Seguridad y tecnología</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Transparencia sobre las responsabilidades compartidas, el manejo de credenciales y el
+            funcionamiento de nuestras integraciones.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Accesos de seguridad">
+          <p class="hero-panel-label">Referencias directas</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Anexo CRM</dt>
+              <dd><a href="/legal/crm/responsabilidad-compartida">Responsabilidad compartida →</a></dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Anexo APIs</dt>
+              <dd><a href="/legal/apis/responsabilidad-compartida">Responsabilidad compartida →</a></dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Reporte de incidentes</dt>
+              <dd><a href={"mailto:" + empresa.correo}>{empresa.correo}</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container space-y-6">
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="rounded-card border-borde shadow-card border bg-white p-7">
+            <p class="eyebrow mb-2">01 · Alcance</p>
+            <h2 class="text-xl">Responsabilidades compartidas</h2>
+            <p class="text-tinta-suave mt-3 text-sm leading-relaxed">
+              La administración de infraestructura y el uso de las cuentas tienen responsabilidades
+              diferentes. Consulta los documentos de cada producto para conocer su alcance.
+            </p>
+          </article>
+
+          <article class="rounded-card border-borde shadow-card border bg-white p-7">
+            <p class="eyebrow mb-2">02 · Datos</p>
+            <h2 class="text-xl">Privacidad e información</h2>
+            <p class="text-tinta-suave mt-3 text-sm leading-relaxed">
+              Utiliza los datos únicamente para finalidades legítimas. Revisa los documentos de privacidad de
+              cada producto y consulta a FEMAX sobre cualquier tratamiento específico.
+            </p>
+          </article>
+        </div>
+
+        <article class="rounded-card border-borde shadow-card border bg-white p-7 sm:p-8">
+          <p class="eyebrow mb-2">03 · Control de cuentas</p>
+          <h2 class="text-2xl">Credenciales y acceso</h2>
+          <div class="prose mt-4 max-w-4xl">
+            <p>
+              Mantén tus contraseñas y claves API bajo tu control y autoriza el acceso solo a las personas que
+              lo necesitan. En FEMAX CRM, asigna los roles y permisos según las funciones de cada usuario y
+              retira los accesos que ya no correspondan.
+            </p>
+            <p>
+              En tus integraciones con FEMAX APIs, guarda la clave API en el servidor; evita publicarla en
+              páginas, aplicaciones o repositorios públicos. No la incluyas en mensajes de soporte ni capturas
+              de pantalla.
+            </p>
+            <p>
+              Si sospechas que alguien accedió a tu cuenta o que una clave quedó expuesta, cambia la
+              contraseña afectada, deja de utilizar la clave comprometida y contacta a
+              <a href="mailto:femaxxsac@gmail.com">femaxxsac@gmail.com</a> para recibir asistencia. Consulta las
+              responsabilidades de acceso en el
+              <a href="/legal/crm/responsabilidad-compartida">anexo de FEMAX CRM</a> y el
+              <a href="/legal/apis/responsabilidad-compartida">anexo de FEMAX APIs</a>.
+            </p>
+          </div>
+        </article>
+
+        <article class="rounded-card border-borde shadow-card border bg-white p-7 sm:p-8">
+          <p class="eyebrow mb-2">04 · Dependencias externas</p>
+          <h2 class="text-2xl">Infraestructura y fuentes externas</h2>
+          <p class="text-tinta-suave mt-3 max-w-3xl leading-relaxed">
+            La disponibilidad de la plataforma y el éxito de una consulta a terceros son medidas distintas. No
+            se afirman certificaciones, auditorías ni garantías adicionales no acreditadas.
+          </p>
+        </article>
+
+        <div class="rounded-card border-borde bg-crema flex flex-wrap items-center justify-between gap-6 border p-7">
+          <div>
+            <h2 class="text-xl">Documentación legal y anexos técnicos</h2>
+            <p class="text-tinta-suave mt-1 text-sm">
+              Accede al detalle completo por producto en nuestro centro legal.
+            </p>
+          </div>
+          <Button href="/legal" secondary>Consultar documentación legal</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

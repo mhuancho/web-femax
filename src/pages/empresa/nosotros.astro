@@ -1,31 +1,151 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import { empresa } from "../../data/site";
+import { products } from "../../data/products";
+
+const values = ["Innovación práctica", "Confianza", "Seguridad", "Cercanía", "Mejora continua"];
 ---
 
 <BaseLayout
   title="Tecnología útil, empresas conectadas | FEMAX"
   description="Conoce FEMAX, su misión, visión y valores."
-  ><main class="section container">
-    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Tecnología útil, empresas conectadas</h1><div
-      class="prose mt-10 max-w-4xl"
-    >
-      <h2>Nosotros</h2><p>
-        FEMAXX S.A.C. desarrolla soluciones tecnológicas y ofrece consultoría para empresas y equipos
-        técnicos. Nuestro portafolio incluye FEMAX CRM, FEMAX APIs y la iniciativa FEMAX PSE, actualmente en
-        desarrollo.
-      </p><section id="proposito">
-        <h2>Misión</h2><p>
-          Facilitar la gestión empresarial mediante tecnología accesible, confiable y conectada, ayudando a
-          cada empresa a trabajar con mayor orden, control y eficiencia.
-        </p><h2>Visión</h2><p>
-          Crear tecnología útil y accesible que ayude a empresas y equipos a operar mejor y conectar sus
-          procesos con información confiable.
-        </p><h2>Valores</h2><ul>
-          <li>Innovación práctica</li><li>Confianza</li><li>Seguridad</li><li>Cercanía</li><li>
-            Mejora continua
-          </li>
-        </ul>
-      </section><p><a href="/contacto">Conversemos sobre tu empresa</a></p>
-    </div>
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/empresa">Empresa</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Nosotros</span>
+          </nav>
+          <p class="eyebrow mb-2.5">FEMAX</p>
+          <h1>Tecnología útil, empresas conectadas</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            FEMAXX S.A.C. desarrolla soluciones tecnológicas y ofrece consultoría para empresas y equipos
+            técnicos.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <Button href="/productos">Explorar productos</Button>
+            <Button href="/contacto" secondary>Hablar con el equipo</Button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Resumen corporativo">
+          <p class="hero-panel-label">Resumen corporativo</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Razón social</dt>
+              <dd>{empresa.razonSocial}</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Portafolio</dt>
+              <dd>{products.map((p) => p.name.replace("FEMAX ", "")).join(" · ")}</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Enfoque</dt>
+              <dd>Software y consultoría</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Atención</dt>
+              <dd>{empresa.horarioCorto}</dd>
+            </div>
+          </dl>
+          <div class="hero-panel-footer">
+            <a href="/empresa/seguridad" class="text-verde-oscuro text-xs font-semibold hover:underline">
+              Seguridad y tecnología →
+            </a>
+            <a href="/legal" class="text-tinta-suave text-xs font-semibold hover:underline">
+              Centro legal →
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container space-y-8">
+        <div class="grid items-stretch gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div class="rounded-card border-borde shadow-card border bg-white p-7">
+            <p class="eyebrow mb-2">Quiénes somos</p>
+            <h2 class="text-2xl">Nosotros</h2>
+            <p class="text-tinta-suave mt-3 leading-relaxed">
+              FEMAXX S.A.C. desarrolla soluciones tecnológicas y ofrece consultoría para empresas y equipos
+              técnicos. Nuestro portafolio incluye FEMAX CRM, FEMAX APIs y la iniciativa FEMAX PSE, actualmente
+              en desarrollo.
+            </p>
+          </div>
+
+          <div class="rounded-card border-borde bg-crema flex flex-col justify-between border p-7">
+            <div>
+              <p class="eyebrow mb-2">Nuestros productos</p>
+              <h2 class="text-xl">Ecosistema en evolución</h2>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              {
+                products.map((p) => (
+                  <li class="border-borde flex items-center justify-between gap-3 rounded-lg border bg-white px-3.5 py-2.5">
+                    <a href={p.href} class="text-tinta hover:text-verde-oscuro font-semibold">
+                      {p.name}
+                    </a>
+                    <span class="text-tinta-suave text-xs font-medium">
+                      {p.status === "available" ? "Disponible" : "En desarrollo"}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <section id="proposito" class="space-y-6">
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="rounded-card border-borde shadow-card border bg-white p-7">
+              <p class="eyebrow mb-2">Propósito</p>
+              <h2 class="text-2xl">Misión</h2>
+              <p class="text-tinta-suave mt-3 leading-relaxed">
+                Facilitar la gestión empresarial mediante tecnología accesible, confiable y conectada,
+                ayudando a cada empresa a trabajar con mayor orden, control y eficiencia.
+              </p>
+            </article>
+            <article class="rounded-card border-borde shadow-card border bg-white p-7">
+              <p class="eyebrow mb-2">Dirección</p>
+              <h2 class="text-2xl">Visión</h2>
+              <p class="text-tinta-suave mt-3 leading-relaxed">
+                Crear tecnología útil y accesible que ayude a empresas y equipos a operar mejor y conectar sus
+                procesos con información confiable.
+              </p>
+            </article>
+          </div>
+
+          <div class="rounded-card border-borde bg-crema flex flex-wrap items-center justify-between gap-4 border p-6">
+            <h2 class="text-lg">Valores</h2>
+            <ul class="flex flex-wrap gap-2">
+              {
+                values.map((v) => (
+                  <li class="border-borde text-tinta inline-flex items-center gap-2 rounded-full border bg-white px-3.5 py-1.5 text-sm font-semibold">
+                    <span class="bg-verde h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+                    {v}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <div class="rounded-card border-borde bg-crema flex flex-wrap items-center justify-between gap-6 border p-6 sm:p-7">
+          <div>
+            <h2 class="text-xl">¿Quieres conocer qué solución encaja con tu empresa?</h2>
+            <p class="text-tinta-suave mt-1 text-sm">
+              Conversemos sobre tus procesos, integraciones o planes de crecimiento.
+            </p>
+          </div>
+          <Button href="/contacto">Conversemos sobre tu empresa</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

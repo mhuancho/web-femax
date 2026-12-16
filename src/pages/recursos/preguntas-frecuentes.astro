@@ -4,97 +4,189 @@ import Accordion from "../../components/ui/Accordion.astro";
 import { apiFaq } from "../../features/apis/data/faq";
 import { empresa } from "../../data/site";
 import { externalLinks } from "../../config/external-links";
+
+const sections = [
+  { id: "faq-general", label: "Productos FEMAX", count: 2 },
+  { id: "faq-crm", label: "FEMAX CRM", count: 5 },
+  { id: "faq-apis", label: "FEMAX APIs", count: apiFaq.length },
+  { id: "faq-pse", label: "FEMAX PSE", count: 4 },
+];
 ---
 
 <BaseLayout
   title="Preguntas frecuentes | FEMAX"
   description="Respuestas sobre los productos FEMAX, consumo de tokens de APIs, documentación y disponibilidad."
-  ><main class="section container">
-    <h1>Preguntas frecuentes</h1><h2 class="mt-12 mb-7">Productos FEMAX</h2><Accordion
-      items={[
-        {
-          question: "¿Qué productos están disponibles?",
-          answer:
-            "FEMAX CRM y FEMAX APIs están disponibles. FEMAX PSE está en desarrollo y no tiene una fecha de lanzamiento confirmada.",
-        },
-        {
-          question: "¿Cómo solicito una demostración?",
-          answer:
-            "Escríbenos o llámanos para coordinar una demostración. Indícanos qué producto te interesa y el horario en que podemos contactarte.",
-          links: [
-            { label: empresa.correo, href: `mailto:${empresa.correo}` },
-            { label: empresa.telefono, href: empresa.telefonoHref },
-            { label: "Contactar por WhatsApp", href: externalLinks.whatsapp, external: true },
-          ],
-        },
-      ]}
-    /><h2 class="mt-12 mb-7">FEMAX CRM</h2><Accordion
-      items={[
-        {
-          question: "¿Qué puedo gestionar con FEMAX CRM?",
-          answer:
-            "Puedes organizar clientes, contactos, oportunidades y tareas, y conectar tu operación con compras, inventario, punto de venta y facturación electrónica. Las capacidades y límites dependen del plan que elijas.",
-          links: [{ label: "Conocer FEMAX CRM", href: "/productos/crm" }],
-        },
-        {
-          question: "¿Cómo ingreso a FEMAX CRM?",
-          answer:
-            "Ingresa al portal FEMAX CRM con tu cuenta. Si necesitas ayuda para acceder, contacta al equipo de soporte.",
-          links: [
-            { label: "Ingresar a FEMAX CRM", href: externalLinks.crm, external: true },
-            { label: "Contactar por WhatsApp", href: externalLinks.whatsapp, external: true },
-          ],
-        },
-        {
-          question: "¿Qué planes están disponibles?",
-          answer:
-            "Puedes elegir entre Trial, Emprendedor, Pyme, Corporativo Estándar, Corporativo Premium y Corporativo Gold. Trial ofrece 15 días de prueba; los planes de pago tienen una cuota mensual. Compara sus límites de comprobantes, usuarios, sucursales y productos antes de elegir.",
-          links: [{ label: "Comparar los seis planes", href: "/productos/crm#crm-plans-title" }],
-        },
-        {
-          question: "¿Puedo solicitar una demostración de FEMAX CRM?",
-          answer:
-            "Sí. Escríbenos para coordinar una presentación y revisar qué plan se adapta a tu operación.",
-          links: [
-            { label: empresa.correo, href: `mailto:${empresa.correo}` },
-            { label: "Coordinar por WhatsApp", href: externalLinks.whatsapp, external: true },
-          ],
-        },
-        {
-          question: "¿Dónde consulto las condiciones y responsabilidades del CRM?",
-          answer:
-            "En el centro legal encontrarás los términos y sus cuatro anexos: responsabilidad compartida, niveles de servicio, uso aceptable y respaldo y conservación de información.",
-          links: [{ label: "Documentación legal de FEMAX CRM", href: "/legal/crm" }],
-        },
-      ]}
-    />
-    <h2 class="mt-12 mb-7">FEMAX APIs</h2><Accordion items={apiFaq} />
-    <h2 class="mt-12 mb-7">FEMAX PSE</h2><Accordion
-      items={[
-        {
-          question: "¿Qué es FEMAX PSE?",
-          answer:
-            "Es una solución en desarrollo orientada a acompañar la emisión electrónica y su conexión con los procesos de tu empresa. Sus funcionalidades todavía no están disponibles.",
-          links: [{ label: "Conocer el proyecto FEMAX PSE", href: "/productos/pse" }],
-        },
-        {
-          question: "¿Ya puedo registrarme o contratar FEMAX PSE?",
-          answer:
-            "Todavía no. El producto está en desarrollo y no tiene registro, contratación ni acceso habilitados.",
-        },
-        {
-          question: "¿Cuándo estará disponible FEMAX PSE?",
-          answer:
-            "No hay una fecha de lanzamiento confirmada. Puedes contactar al equipo para consultar las novedades del producto.",
-          links: [{ label: "Consultar por WhatsApp", href: externalLinks.whatsapp, external: true }],
-        },
-        {
-          question: "¿Los documentos legales de FEMAX PSE ya están vigentes?",
-          answer:
-            "No. Sus documentos son preliminares y corresponden a un producto en desarrollo. Puedes consultarlos en su centro legal; las condiciones aplicables se comunicarán antes del lanzamiento.",
-          links: [{ label: "Documentación legal de FEMAX PSE", href: "/legal/pse" }],
-        },
-      ]}
-    />
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/recursos">Recursos</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Preguntas frecuentes</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Respuestas claras</p>
+          <h1>Preguntas frecuentes</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Resuelve tus dudas sobre disponibilidad, planes del CRM, consumo de tokens en APIs y el estado de
+            FEMAX PSE.
+          </p>
+          <nav aria-label="Categorías de preguntas frecuentes" class="mt-5 flex flex-wrap gap-2">
+            {
+              sections.map((section) => (
+                <a
+                  href={"#" + section.id}
+                  class="border-borde text-tinta hover:border-[#9ec5ab] hover:bg-[#eaf6ee] inline-flex min-h-9 items-center gap-2 rounded-full border bg-white px-3.5 py-1 text-sm font-semibold transition"
+                >
+                  <span>{section.label}</span>
+                  <span class="text-tinta-suave text-xs font-medium">{section.count}</span>
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+
+        <aside class="hero-panel" aria-label="Canales de ayuda directa">
+          <p class="hero-panel-label">¿No encuentras tu respuesta?</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Correo</dt>
+              <dd><a href={"mailto:" + empresa.correo}>{empresa.correo}</a></dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Teléfono</dt>
+              <dd><a href={empresa.telefonoHref}>{empresa.telefono}</a></dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Horario</dt>
+              <dd>{empresa.horarioCorto}</dd>
+            </div>
+          </dl>
+          <div class="hero-panel-footer">
+            <a
+              href={externalLinks.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-verde-oscuro text-xs font-semibold hover:underline"
+            >
+              Escribir por WhatsApp ↗
+            </a>
+            <a href="/recursos/ayuda" class="text-tinta-suave text-xs font-semibold hover:underline">
+              Centro de ayuda →
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container space-y-12">
+        <div id="faq-general">
+          <h2 class="mb-4 text-2xl">Productos FEMAX</h2>
+          <Accordion
+            items={[
+              {
+                question: "¿Qué productos están disponibles?",
+                answer:
+                  "FEMAX CRM y FEMAX APIs están disponibles. FEMAX PSE está en desarrollo y no tiene una fecha de lanzamiento confirmada.",
+              },
+              {
+                question: "¿Cómo solicito una demostración?",
+                answer:
+                  "Escríbenos o llámanos para coordinar una demostración. Indícanos qué producto te interesa y el horario en que podemos contactarte.",
+                links: [
+                  { label: empresa.correo, href: `mailto:${empresa.correo}` },
+                  { label: empresa.telefono, href: empresa.telefonoHref },
+                  { label: "Contactar por WhatsApp", href: externalLinks.whatsapp, external: true },
+                ],
+              },
+            ]}
+          />
+        </div>
+
+        <div id="faq-crm">
+          <h2 class="mb-4 text-2xl">FEMAX CRM</h2>
+          <Accordion
+            items={[
+              {
+                question: "¿Qué puedo gestionar con FEMAX CRM?",
+                answer:
+                  "Puedes organizar clientes, contactos, oportunidades y tareas, y conectar tu operación con compras, inventario, punto de venta y facturación electrónica. Las capacidades y límites dependen del plan que elijas.",
+                links: [{ label: "Conocer FEMAX CRM", href: "/productos/crm" }],
+              },
+              {
+                question: "¿Cómo ingreso a FEMAX CRM?",
+                answer:
+                  "Ingresa al portal FEMAX CRM con tu cuenta. Si necesitas ayuda para acceder, contacta al equipo de soporte.",
+                links: [
+                  { label: "Ingresar a FEMAX CRM", href: externalLinks.crm, external: true },
+                  { label: "Contactar por WhatsApp", href: externalLinks.whatsapp, external: true },
+                ],
+              },
+              {
+                question: "¿Qué planes están disponibles?",
+                answer:
+                  "Puedes elegir entre Trial, Emprendedor, Pyme, Corporativo Estándar, Corporativo Premium y Corporativo Gold. Trial ofrece 15 días de prueba; los planes de pago tienen una cuota mensual. Compara sus límites de comprobantes, usuarios, sucursales y productos antes de elegir.",
+                links: [{ label: "Comparar los seis planes", href: "/productos/crm#crm-plans-title" }],
+              },
+              {
+                question: "¿Puedo solicitar una demostración de FEMAX CRM?",
+                answer:
+                  "Sí. Escríbenos para coordinar una presentación y revisar qué plan se adapta a tu operación.",
+                links: [
+                  { label: empresa.correo, href: `mailto:${empresa.correo}` },
+                  { label: "Coordinar por WhatsApp", href: externalLinks.whatsapp, external: true },
+                ],
+              },
+              {
+                question: "¿Dónde consulto las condiciones y responsabilidades del CRM?",
+                answer:
+                  "En el centro legal encontrarás los términos y sus cuatro anexos: responsabilidad compartida, niveles de servicio, uso aceptable y respaldo y conservación de información.",
+                links: [{ label: "Documentación legal de FEMAX CRM", href: "/legal/crm" }],
+              },
+            ]}
+          />
+        </div>
+
+        <div id="faq-apis">
+          <h2 class="mb-4 text-2xl">FEMAX APIs</h2>
+          <Accordion items={apiFaq} />
+        </div>
+
+        <div id="faq-pse">
+          <h2 class="mb-4 text-2xl">FEMAX PSE</h2>
+          <Accordion
+            items={[
+              {
+                question: "¿Qué es FEMAX PSE?",
+                answer:
+                  "Es una solución en desarrollo orientada a acompañar la emisión electrónica y su conexión con los procesos de tu empresa. Sus funcionalidades todavía no están disponibles.",
+                links: [{ label: "Conocer el proyecto FEMAX PSE", href: "/productos/pse" }],
+              },
+              {
+                question: "¿Ya puedo registrarme o contratar FEMAX PSE?",
+                answer:
+                  "Todavía no. El producto está en desarrollo y no tiene registro, contratación ni acceso habilitados.",
+              },
+              {
+                question: "¿Cuándo estará disponible FEMAX PSE?",
+                answer:
+                  "No hay una fecha de lanzamiento confirmada. Puedes contactar al equipo para consultar las novedades del producto.",
+                links: [{ label: "Consultar por WhatsApp", href: externalLinks.whatsapp, external: true }],
+              },
+              {
+                question: "¿Los documentos legales de FEMAX PSE ya están vigentes?",
+                answer:
+                  "No. Sus documentos son preliminares y corresponden a un producto en desarrollo. Puedes consultarlos en su centro legal; las condiciones aplicables se comunicarán antes del lanzamiento.",
+                links: [{ label: "Documentación legal de FEMAX PSE", href: "/legal/pse" }],
+              },
+            ]}
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

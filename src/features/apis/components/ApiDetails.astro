@@ -4,39 +4,57 @@ import Accordion from "../../../components/ui/Accordion.astro";
 import Button from "../../../components/ui/Button.astro";
 import { apiFaq } from "../data/faq";
 import { externalLinks } from "../../../config/external-links";
+
+const bestPractices = [
+  "Guarda tu clave API en el servidor. No la compartas ni la expongas en páginas o aplicaciones públicas.",
+  "Permite el acceso a tu cuenta e integración solo a las personas que lo necesitan.",
+  "Consulta únicamente los datos necesarios para tu operación y protege la información que recibes.",
+  "Revisa el resultado de cada documento antes de usar sus datos, especialmente al procesar lotes.",
+  "Configura los errores y reintentos siguiendo la documentación disponible en el portal FEMAX APIs.",
+  "Controla tu saldo de tokens y respeta los límites de solicitudes indicados en el portal.",
+];
 ---
 
 <section class="section">
-  <div class="container grid gap-12 md:grid-cols-2">
+  <div class="container grid items-start gap-10 lg:grid-cols-2">
     <div>
-      <p class="eyebrow mb-3">Fuentes y tecnologías</p><h2>
-        Información externa. Integración independiente.
-      </h2><p class="mt-5">
-        Consultas de DNI relacionadas con RENIEC, de RUC relacionadas con SUNAT y tipo de cambio SUNAT y SBS,
+      <p class="eyebrow mb-3">Fuentes y tecnologías</p>
+      <h2>Información externa. Integración independiente.</h2>
+      <p class="mt-5">
+        Consultas de DNI relacionadas con RENIEC, de RUC relacionadas con SUNAT y tipo de cambio SUNAT y SBS.
         Consulta el catálogo actualizado dentro de la plataforma.
-      </p><p class="text-tinta-suave mt-4">
+      </p>
+      <p class="text-tinta-suave mt-4">
         FEMAX APIs utiliza diferentes fuentes de información pública, sujetas a sus condiciones y
         restricciones. Estas fuentes de consulta de información pública permiten integrar datos en los
         sistemas de tu empresa. La disponibilidad y actualización de los datos dependen de cada fuente.
-      </p><p class="text-naranja-oscuro mt-5 font-semibold">Consultas de placas vehiculares: próximamente.</p>
-    </div><div>
-      <h3>Una consulta o un conjunto de documentos</h3><dl class="mt-5 space-y-6">
-        <div>
-          <dt class="font-bold">Consultas individuales</dt><dd class="text-tinta-suave mt-2">
+      </p>
+      <p class="api-soon-note">Consultas de placas vehiculares: próximamente.</p>
+    </div>
+
+    <div class="api-modes-card">
+      <h3>Una consulta o un conjunto de documentos</h3>
+      <dl class="mt-5 space-y-5">
+        <div class="api-mode-row">
+          <dt class="font-bold">Consultas individuales</dt>
+          <dd class="text-tinta-suave mt-1.5 text-sm leading-relaxed">
             Una consulta por documento. Cada nueva consulta exitosa consume un token, salvo reglas de
             idempotencia o recuperación implementadas y documentadas. Las fallidas no consumen.
           </dd>
-        </div><div>
-          <dt class="font-bold">Lotes de hasta 100 documentos</dt><dd class="text-tinta-suave mt-2">
+        </div>
+        <div class="api-mode-row">
+          <dt class="font-bold">Lotes de hasta 100 documentos</dt>
+          <dd class="text-tinta-suave mt-1.5 text-sm leading-relaxed">
             Envía el conjunto en una operación: un token por documento exitoso y cero por fallido. Consultar
             el estado o los resultados del mismo lote no cobra de nuevo; enviar otro lote implica un nuevo
             procesamiento.
           </dd>
         </div>
-      </dl><p class="text-tinta-suave mt-6 text-sm">
+      </dl>
+      <p class="text-tinta-suave border-borde mt-6 border-t pt-4 text-sm">
         La documentación oficial de FEMAX APIs está disponible dentro del portal.
         <a
-          class="underline underline-offset-4"
+          class="text-verde-oscuro font-semibold underline underline-offset-4"
           href={externalLinks.apis}
           target="_blank"
           rel="noopener noreferrer"
@@ -48,76 +66,194 @@ import { externalLinks } from "../../../config/external-links";
     </div>
   </div>
 </section>
+
 <TokenUsage />
+
 <section class="section">
   <div class="container">
-    <h2>Qué puedes esperar de cada consulta.</h2><div class="mt-8 grid gap-8 md:grid-cols-2">
-      <div>
-        <h3>Disponibilidad del servicio</h3><p class="text-tinta-suave mt-3">
+    <p class="eyebrow mb-3">Comportamiento del servicio</p>
+    <h2>Qué puedes esperar de cada consulta.</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="api-info-card">
+        <h3>Disponibilidad del servicio</h3>
+        <p class="text-tinta-suave mt-3 text-sm leading-relaxed">
           Es la capacidad de FEMAX APIs para recibir y procesar tus solicitudes. Que la plataforma esté
           disponible no significa que todas las fuentes externas puedan responder en ese momento.
-        </p><h3 class="mt-6">Éxito de procesamiento</h3><p class="text-tinta-suave mt-3">
+        </p>
+        <h3 class="mt-6">Éxito de procesamiento</h3>
+        <p class="text-tinta-suave mt-3 text-sm leading-relaxed">
           Una consulta exitosa es un documento procesado correctamente. En un lote, cada documento se evalúa
           por separado: algunos pueden completarse y otros fallar.
         </p>
-      </div><div>
-        <p>
+      </div>
+
+      <div class="api-info-card">
+        <p class="text-sm leading-relaxed">
           El resultado depende de los datos enviados y de la disponibilidad de la fuente consultada. Una
           solicitud con datos inválidos o una interrupción de la fuente puede impedir que la consulta se
           complete.
-        </p><p class="text-tinta-suave mt-4">
+        </p>
+        <p class="text-tinta-suave mt-4 text-sm leading-relaxed">
           Las fuentes de información pública pueden tener mantenimiento, restricciones de acceso o demoras.
           Por eso, el tiempo de respuesta puede variar y no se garantiza que todas las consultas obtengan un
           resultado. Consulta el estado de cada solicitud y el detalle de los errores en el portal FEMAX APIs.
-        </p><p class="mt-4 font-semibold">Las consultas fallidas no generan consumo de tokens.</p>
+        </p>
+        <p class="api-zero-callout">Las consultas fallidas no generan consumo de tokens.</p>
       </div>
     </div>
   </div>
 </section>
-<section class="section bg-crema" id="documentacion">
-  <div class="container grid gap-10 md:grid-cols-2">
+
+<section class="section bg-crema border-borde border-y" id="documentacion">
+  <div class="container grid items-center gap-10 md:grid-cols-2">
     <div>
-      <p class="eyebrow mb-3">Documentación técnica</p><h2>La integración empieza en tu cuenta.</h2><p
-        class="my-5"
-      >
-        La documentación completa se consulta dentro de la plataforma.
-      </p><Button href={externalLinks.apis}>Ingresar a FEMAX APIs</Button>
-    </div><div>
-      <ol class="list-decimal space-y-3 pl-5">
-        <li>Ingresa al portal y elige iniciar sesión o crear una cuenta.</li><li>
-          Revisa y acepta los términos y condiciones del servicio.
-        </li><li>
+      <p class="eyebrow mb-3">Documentación técnica</p>
+      <h2>La integración empieza en tu cuenta.</h2>
+      <p class="text-tinta-suave my-5">La documentación completa se consulta dentro de la plataforma.</p>
+      <Button href={externalLinks.apis}>Ingresar a FEMAX APIs</Button>
+    </div>
+
+    <div class="api-steps-card">
+      <ol class="api-steps-list">
+        <li>Ingresa al portal y elige iniciar sesión o crear una cuenta.</li>
+        <li>Revisa y acepta los términos y condiciones del servicio.</li>
+        <li>
           Lee la política de privacidad y la política de uso aceptable; completa las aceptaciones requeridas.
-        </li><li>Consulta la documentación técnica desde la plataforma.</li>
-      </ol><a class="text-verde-oscuro mt-4 inline-block py-2 underline" href="/legal/apis"
-        >Leer documentos públicos de FEMAX APIs</a
-      >
+        </li>
+        <li>Consulta la documentación técnica desde la plataforma.</li>
+      </ol>
+      <a class="text-verde-oscuro mt-5 inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4" href="/legal/apis">
+        Leer documentos públicos de FEMAX APIs <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
+
 <section class="section">
   <div class="container">
+    <p class="eyebrow mb-3">Recomendaciones</p>
     <h2>Buenas prácticas para tu integración.</h2>
-    <p class="text-tinta-suave mt-4 max-w-3xl">
+    <p class="text-tinta-suave mt-3 max-w-3xl">
       Protege tu cuenta, controla tus consultas y prepara tu sistema para manejar las respuestas de FEMAX
       APIs.
     </p>
-    <ul class="mt-7 grid list-disc gap-x-10 gap-y-3 pl-5 md:grid-cols-2">
+    <ul class="practices-grid">
       {
-        [
-          "Guarda tu clave API en el servidor. No la compartas ni la expongas en páginas o aplicaciones públicas.",
-          "Permite el acceso a tu cuenta e integración solo a las personas que lo necesitan.",
-          "Consulta únicamente los datos necesarios para tu operación y protege la información que recibes.",
-          "Revisa el resultado de cada documento antes de usar sus datos, especialmente al procesar lotes.",
-          "Configura los errores y reintentos siguiendo la documentación disponible en el portal FEMAX APIs.",
-          "Controla tu saldo de tokens y respeta los límites de solicitudes indicados en el portal.",
-        ].map((t) => <li>{t}</li>)
+        bestPractices.map((text) => (
+          <li>
+            <span class="practice-check" aria-hidden="true">✓</span>
+            <span>{text}</span>
+          </li>
+        ))
       }
     </ul>
   </div>
 </section>
-<section class="section bg-crema">
+
+<section class="section bg-crema border-borde border-t">
   <div class="container">
-    <h2 class="mb-8">Preguntas frecuentes de FEMAX APIs</h2><Accordion items={apiFaq} />
+    <p class="eyebrow mb-3">Dudas frecuentes</p>
+    <h2 class="mb-8">Preguntas frecuentes de FEMAX APIs</h2>
+    <Accordion items={apiFaq} />
   </div>
 </section>
+
+<style>
+  .api-soon-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.35rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid #f4d3ad;
+    border-radius: 0.65rem;
+    background: #fef5ea;
+    color: var(--color-naranja-oscuro);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .api-modes-card,
+  .api-info-card,
+  .api-steps-card {
+    padding: 1.65rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .api-modes-card {
+    background: var(--color-crema);
+  }
+
+  .api-mode-row {
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.8rem;
+    background: #ffffff;
+  }
+
+  .api-zero-callout {
+    margin-top: 1.25rem;
+    padding: 0.85rem 1.05rem;
+    border: 1px solid #cce6d5;
+    border-radius: 0.7rem;
+    background: #eaf6ee;
+    color: #0b5d27;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .api-steps-list {
+    margin: 0;
+    padding-left: 1.35rem;
+    list-style: decimal;
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.925rem;
+    color: var(--color-tinta);
+  }
+
+  .practices-grid {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .practices-grid li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.85rem;
+    background: #ffffff;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-tinta);
+  }
+
+  .practice-check {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 0.1rem;
+    border-radius: 999px;
+    background: #eaf6ee;
+    color: var(--color-verde-oscuro);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  @media (max-width: 767px) {
+    .practices-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

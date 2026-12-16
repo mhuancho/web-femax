@@ -1,73 +1,287 @@
 ---
 import type { Product } from "../../types/product";
 import ProductStatus from "./ProductStatus.astro";
-import Button from "../ui/Button.astro";
 import ProductIcon from "./ProductIcon.astro";
+
 interface Props {
   product: Product;
 }
+
 const { product: p } = Astro.props;
+const isSoon = p.status !== "available";
 ---
 
-<article class="product-card rounded-card border-borde shadow-card flex flex-col border bg-white p-7">
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-    <span class="product-card-icon"><ProductIcon id={p.id} /></span><ProductStatus status={p.status} />
-  </div>
-  <p class="eyebrow mb-2">{p.category}</p><h3 class="text-2xl">{p.name}</h3><p class="text-tinta-suave mt-4">
-    {p.summary}
-  </p>
-  <ul class="my-6 space-y-2 text-sm">
-    {p.features.slice(0, 3).map((f) => <li class="border-borde border-b pb-2">{f}</li>)}
-  </ul>
-  <div class="mt-auto flex flex-wrap gap-3">
-    <Button href={p.href} secondary>Conocer producto</Button>{
-      p.accessUrl && p.status === "available" && (
-        <a class="text-verde-oscuro inline-flex min-h-11 items-center font-semibold" href={p.accessUrl}>
-          Acceder
-        </a>
-      )
-    }
+<article class:list={["product-card", `product-card--${p.id}`, { "product-card--soon": isSoon }]}>
+  <header class="product-card-header">
+    <div class="product-card-top">
+      <span class="product-card-icon"><ProductIcon id={p.id} /></span>
+      <ProductStatus status={p.status} compact />
+    </div>
+    <p class="product-card-category">{p.category}</p>
+    <h3 class="product-card-title">{p.name}</h3>
+  </header>
+
+  <div class="product-card-body">
+    <p class="product-card-summary">{p.summary}</p>
+
+    <ul class="product-card-features">
+      {
+        p.features.slice(0, 3).map((feature) => (
+          <li>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>{feature}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="product-card-actions">
+      <a href={p.href} class="btn btn-secondary product-card-primary">
+        Conocer producto
+        <span aria-hidden="true">→</span>
+      </a>
+      {
+        p.accessUrl && p.status === "available" && (
+          <a
+            class="product-card-access"
+            href={p.accessUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Acceder
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        )
+      }
+    </div>
   </div>
 </article>
 
 <style>
   .product-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
     overflow: hidden;
     transition:
-      transform 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
   }
-  .product-card::before {
-    content: "";
-    height: 3px;
-    position: absolute;
-    inset: 0 0 auto;
-    background: var(--color-verde-oscuro);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
+
   .product-card:hover,
   .product-card:focus-within {
-    border-color: #9ebca6;
-    box-shadow: 0 16px 40px #182c1c0a;
-    transform: translateY(-5px);
+    border-color: #9ec5ab;
+    box-shadow: 0 18px 40px -16px rgb(9 24 14 / 15%);
+    transform: translateY(-3px);
   }
-  .product-card:hover::before,
-  .product-card:focus-within::before {
-    transform: scaleX(1);
+
+  .product-card-header {
+    position: relative;
+    padding: 1.4rem 1.65rem 1.25rem;
+    border-bottom: 1px solid #d5e6da;
+    background: linear-gradient(152deg, #eaf6ee 0%, #f5fbf7 100%);
   }
+
+  .product-card-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, #0d7430, #22c55e);
+  }
+
+  .product-card--apis .product-card-header {
+    background: linear-gradient(152deg, #0f271a 0%, #153825 100%);
+    border-bottom-color: rgb(255 255 255 / 10%);
+    color: #f2f8f4;
+  }
+
+  .product-card--apis .product-card-header::before {
+    background: linear-gradient(90deg, #4ade80, #1eb554);
+  }
+
+  .product-card--apis .product-card-icon {
+    background: rgb(74 222 128 / 14%);
+    border-color: rgb(74 222 128 / 32%);
+    color: #86efac;
+  }
+
+  .product-card--apis .product-card-category {
+    color: #98b9a5;
+  }
+
+  .product-card--apis .product-card-title {
+    color: #ffffff;
+  }
+
+  .product-card--apis :global(.status-pill--available) {
+    background: rgb(74 222 128 / 15%);
+    border-color: rgb(74 222 128 / 36%);
+    color: #9af3ba;
+  }
+
+  .product-card--apis :global(.status-pill--available .status-pill-dot) {
+    background: #4ade80;
+  }
+
+  .product-card--soon .product-card-header {
+    background: linear-gradient(152deg, #fef4e6 0%, #fffaf2 100%);
+    border-bottom-color: #f3dcc0;
+  }
+
+  .product-card--soon .product-card-header::before {
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+  }
+
+  .product-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.05rem;
+  }
+
   .product-card-icon {
     display: grid;
     place-items: center;
-    width: 50px;
-    height: 50px;
-    border: 1px solid #dde9df;
-    border-radius: 0.9rem;
-    color: #0e7a32;
-    background: #f1f7f2;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #cce6d5;
+    border-radius: 0.72rem;
+    background: #ffffff;
+    color: var(--color-verde-oscuro);
+  }
+
+  .product-card--soon .product-card-icon {
+    border-color: #f3dcc0;
+    background: #ffffff;
+    color: var(--color-naranja-oscuro);
+  }
+
+  .product-card-category {
+    margin: 0 0 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #365743;
+  }
+
+  .product-card-title {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-tinta);
+  }
+
+  .product-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem 1.65rem 1.6rem;
+  }
+
+  .product-card-summary {
+    margin: 0;
+    font-size: 0.925rem;
+    line-height: 1.58;
+    color: var(--color-tinta-suave);
+  }
+
+  .product-card-features {
+    list-style: none;
+    margin: 1.2rem 0 1.45rem;
+    padding: 1.05rem 0 0;
+    border-top: 1px solid #eaf0ec;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .product-card-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    line-height: 1.48;
+    color: #293b31;
+  }
+
+  .product-card-features svg {
+    flex-shrink: 0;
+    margin-top: 0.18rem;
+    color: var(--color-verde-oscuro);
+  }
+
+  .product-card--soon .product-card-features svg {
+    color: var(--color-naranja-oscuro);
+  }
+
+  .product-card-actions {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    border-top: 1px solid #eaf0ec;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .product-card-primary {
+    flex: 1;
+    font-size: 0.875rem;
+    min-height: 2.65rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .product-card-access {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.65rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-control);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-verde-oscuro);
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .product-card-access:hover {
+    background: #eaf6ee;
+    color: #085020;
   }
 
   @media (prefers-reduced-motion: reduce) {

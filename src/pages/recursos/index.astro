@@ -1,11 +1,86 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { empresa } from "../../data/site";
+import { externalLinks } from "../../config/external-links";
+
+const resources = [
+  {
+    title: "Documentación de APIs",
+    description: "Pasos para acceder al portal técnico de FEMAX APIs y revisar sus documentos legales.",
+    href: "/recursos/documentacion",
+    cta: "Ver documentación",
+  },
+  {
+    title: "Preguntas frecuentes",
+    description: "Respuestas claras sobre CRM, APIs, consumo de tokens, planes y estado de PSE.",
+    href: "/recursos/preguntas-frecuentes",
+    cta: "Consultar FAQ",
+  },
+  {
+    title: "Centro de ayuda",
+    description: "Canales reales de asistencia técnica y comercial, horarios y recomendaciones de soporte.",
+    href: "/recursos/ayuda",
+    cta: "Explorar recursos y ayuda",
+  },
+];
 ---
 
-<BaseLayout title="Recursos | FEMAX" description="Conoce más sobre FEMAX."
-  ><main class="section container">
-    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Recursos</h1><div class="prose mt-10 max-w-4xl">
-      <p><a href="/recursos/ayuda">Explorar recursos y ayuda</a></p>
-    </div>
-  </main></BaseLayout
->
+<BaseLayout title="Recursos | FEMAX" description="Documentación, preguntas frecuentes y centro de ayuda de FEMAX.">
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Recursos</span>
+          </nav>
+          <p class="eyebrow mb-2.5">FEMAX</p>
+          <h1>Recursos</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Guías de acceso, respuestas frecuentes y canales directos de orientación para tus equipos.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Accesos de soporte">
+          <p class="hero-panel-label">Atención directa</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Correo</dt>
+              <dd><a href={"mailto:" + empresa.correo}>{empresa.correo}</a></dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Teléfono</dt>
+              <dd><a href={empresa.telefonoHref}>{empresa.telefono}</a></dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Portal APIs</dt>
+              <dd>
+                <a href={externalLinks.apis} target="_blank" rel="noopener noreferrer">Ingresar ↗</a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid gap-5 md:grid-cols-3">
+        {
+          resources.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-card border-borde shadow-card flex flex-col border bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#9ec5ab]"
+            >
+              <h2 class="text-xl">{item.title}</h2>
+              <p class="text-tinta-suave mt-2.5 text-sm leading-relaxed">{item.description}</p>
+              <span class="text-verde-oscuro mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
+                {item.cta} <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>

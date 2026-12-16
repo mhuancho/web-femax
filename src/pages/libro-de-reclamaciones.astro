@@ -25,9 +25,9 @@ const datosProveedor = [
 ] as const;
 
 const claseCampo =
-  "border-borde focus:border-naranja focus:ring-naranja/20 w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition-colors focus:ring-4";
-const claseEtiqueta = "text-carbon mb-1.5 block font-semibold";
-const claseTarjetaAside = "border-borde rounded-2xl border px-5 py-5";
+  "border-borde focus:border-verde-oscuro focus:ring-verde-oscuro/15 w-full rounded-xl border bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:ring-4";
+const claseEtiqueta = "text-tinta mb-1.5 block font-semibold";
+const claseTarjetaAside = "border-borde rounded-2xl border px-5 py-5 shadow-card";
 const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wider uppercase";
 ---
 
@@ -37,48 +37,45 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
 >
   <!-- HERO -->
   <main>
-    <section class="bg-carbon text-white">
-      <div class="container py-16 sm:py-20">
+    <section class="dark bg-carbon text-white" data-spotlight="dark">
+      <div class="container py-14 sm:py-16">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-14">
           <div class="entrada">
             <p
-              class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-gray-300"
+              class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#4ade80]/25 bg-[#4ade80]/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#86efac]"
             >
-              <span class="bg-verde h-1.5 w-1.5 rounded-full"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[#4ade80]"></span>
               Hoja de Reclamación Virtual
             </p>
             <h1 class="text-4xl leading-tight font-bold sm:text-5xl">
-              Libro de <span class="text-naranja">Reclamaciones</span>
+              Libro de <span class="text-[#4ade80]">Reclamaciones</span>
             </h1>
-            <p class="mt-4 text-lg leading-relaxed text-gray-400">
+            <p class="mt-4 text-lg leading-relaxed text-[#a9bdb0]">
               Este Libro de Reclamaciones Virtual está a disposición del consumidor para registrar un reclamo
               o una queja relacionada con los productos y servicios de FEMAX, conforme al Código de Protección
               y Defensa del Consumidor (Ley N° 29571).
             </p>
-            <div class="mt-8 flex flex-wrap gap-3 text-sm">
-              <span class="rounded-lg bg-white/10 px-3.5 py-2"
+            <div class="mt-7 flex flex-wrap items-center gap-3 text-sm">
+              <span class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-[#d7e5dc]"
                 >Respuesta en <strong class="font-semibold text-white">15 días hábiles</strong></span
               >
-              <span class="rounded-lg bg-white/10 px-3.5 py-2"
+              <span class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-[#d7e5dc]"
                 >Registro <strong class="font-semibold text-white">100 % en línea</strong></span
               >
-              <a
-                href="#formulario"
-                class="bg-verde hover:bg-verde-oscuro rounded-lg px-3.5 py-2 font-semibold text-white transition-colors"
-              >
+              <a href="#formulario" class="btn">
                 Ir al formulario ↓
               </a>
             </div>
           </div>
 
           <!-- Identificación del proveedor -->
-          <aside class="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur sm:p-6">
-            <p class="mb-4 text-xs font-bold tracking-wider text-gray-400 uppercase">Datos del proveedor</p>
+          <aside class="rounded-2xl border border-white/12 bg-white/5 p-5 backdrop-blur sm:p-6">
+            <p class="mb-4 text-xs font-bold tracking-wider text-[#8ba394] uppercase">Datos del proveedor</p>
             <dl class="space-y-3.5 text-sm">
               {
                 datosProveedor.map(([etiqueta, valor]) => (
                   <div>
-                    <dt class="text-xs text-gray-400">{etiqueta}</dt>
+                    <dt class="text-xs text-[#9cb2a4]">{etiqueta}</dt>
                     <dd class="font-semibold text-white">{valor}</dd>
                   </div>
                 ))
@@ -122,12 +119,12 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
             <h2 class={claseTituloAside}>¿Prefieres escribirnos?</h2>
             <ul class="text-tinta space-y-2 text-[0.925rem]">
               <li>
-                <a href={`mailto:${empresa.correo}`} class="text-naranja-oscuro font-semibold hover:underline"
+                <a href={`mailto:${empresa.correo}`} class="text-verde-oscuro font-semibold hover:underline"
                   >{empresa.correo}</a
                 >
               </li>
               <li>
-                <a href={empresa.telefonoHref} class="text-naranja-oscuro font-semibold hover:underline"
+                <a href={empresa.telefonoHref} class="text-verde-oscuro font-semibold hover:underline"
                   >{empresa.telefono}</a
                 >
               </li>
@@ -361,7 +358,7 @@ const claseTituloAside = "text-verde-oscuro mb-3 text-xs font-bold tracking-wide
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="submit"
-                class="bg-naranja shadow-naranja/25 hover:bg-naranja-oscuro w-full rounded-xl px-6 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 sm:w-auto"
+                class="btn w-full sm:w-auto"
               >
                 Enviar reclamo
               </button>

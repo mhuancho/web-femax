@@ -1,7 +1,33 @@
 ---
+import { empresa } from "../../data/site";
 import { products } from "../../data/products";
+import { plans } from "../../features/crm/plans";
 import ProductCard from "../products/ProductCard.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
+
+const nameOf = (id: string) => products.find((product) => product.id === id)?.name ?? id;
+const trial = plans.find((plan) => plan.id === "trial")?.priceLabel ?? "una prueba";
+
+const steps = [
+  {
+    number: "01",
+    title: "Prueba antes de decidir",
+    description: `Solicita ${trial} de ${nameOf("crm")} o coordina una demostración con nuestro equipo.`,
+    icon: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM10 8l6 4-6 4V8Z",
+  },
+  {
+    number: "02",
+    title: "Acceso con tu cuenta",
+    description: `Ingresa a ${nameOf("crm")} o ${nameOf("apis")} desde el botón Acceder del menú superior.`,
+    icon: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3",
+  },
+  {
+    number: "03",
+    title: "Atención directa",
+    description: `Teléfono, correo o WhatsApp. ${empresa.horario}`,
+    icon: "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3",
+  },
+];
 ---
 
 <section id="productos" class="section bg-crema">
@@ -10,8 +36,109 @@ import SectionHeading from "../ui/SectionHeading.astro";
       eyebrow="Nuestro portafolio"
       title="Una solución para cada conexión"
       description="Gestión empresarial, integración de información y nuevas iniciativas de emisión electrónica."
-    /><div class="grid gap-5 lg:grid-cols-3">
+    />
+    <div class="grid gap-6 lg:grid-cols-3">
       {products.map((product) => <ProductCard product={product} />)}
     </div>
+    <ol class="start-strip" aria-label="Cómo empezar con FEMAX">
+      {
+        steps.map((step) => (
+          <li class="start-item">
+            <span class="start-icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={step.icon} />
+              </svg>
+            </span>
+            <div>
+              <span class="start-step">{step.number}</span>
+              <strong>{step.title}</strong>
+              <p>{step.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
+
+<style>
+  .start-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .start-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.95rem;
+    align-items: start;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .start-item + .start-item {
+    border-left: 1px solid #e7eee9;
+  }
+
+  .start-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d5e6da;
+    border-radius: 0.7rem;
+    color: var(--color-verde-oscuro);
+    background: #f1f8f3;
+  }
+
+  .start-step {
+    display: inline-block;
+    margin-bottom: 0.15rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-verde-oscuro);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .start-item strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-tinta);
+  }
+
+  .start-item p {
+    margin-top: 0.3rem;
+    font-size: 0.84rem;
+    line-height: 1.58;
+    color: var(--color-tinta-suave);
+  }
+
+  @media (max-width: 1023px) {
+    .start-strip {
+      grid-template-columns: 1fr;
+    }
+    .start-item + .start-item {
+      border-left: 0;
+      border-top: 1px solid #e7eee9;
+    }
+  }
+</style>

@@ -2,21 +2,28 @@
 import Accordion from "../../components/ui/Accordion.astro";
 ---
 
-<section class="section bg-crema">
+<section class="section bg-crema border-borde border-y">
   <div class="container">
-    <p class="eyebrow mb-3">Una iniciativa en desarrollo</p><h2>El próximo paso en emisión electrónica.</h2><p
-      class="mt-5 max-w-3xl"
-    >
+    <p class="eyebrow mb-3">Una iniciativa en desarrollo</p>
+    <h2>El próximo paso en emisión electrónica.</h2>
+    <p class="text-tinta-suave mt-5 max-w-3xl">
       La visión de FEMAX PSE es acompañar la emisión electrónica y su conexión con los procesos de las
       empresas. Los beneficios son proyectados y las funcionalidades previstas no están disponibles todavía.
-    </p><p class="mt-5 max-w-3xl font-semibold">
-      No se afirma que FEMAX tenga autorización, registro o certificación como PSE ante SUNAT. Su alcance,
-      requisitos y condiciones deberán validarse antes del lanzamiento.
     </p>
+    <div class="pse-notice">
+      <p>
+        No se afirma que FEMAX tenga autorización, registro o certificación como PSE ante SUNAT. Su alcance,
+        requisitos y condiciones deberán validarse antes del lanzamiento.
+      </p>
+    </div>
   </div>
-</section><section class="section">
+</section>
+
+<section class="section">
   <div class="container">
-    <h2 class="mb-8">Preguntas frecuentes de FEMAX PSE</h2><Accordion
+    <p class="eyebrow mb-3">Dudas frecuentes</p>
+    <h2 class="mb-8">Preguntas frecuentes de FEMAX PSE</h2>
+    <Accordion
       items={[
         {
           question: "¿Ya puedo utilizar FEMAX PSE?",
@@ -39,3 +46,23 @@ import Accordion from "../../components/ui/Accordion.astro";
     />
   </div>
 </section>
+
+<style>
+  .pse-notice {
+    margin-top: 1.5rem;
+    max-width: 48rem;
+    padding: 1.15rem 1.35rem;
+    border: 1px solid #f4d3ad;
+    border-left: 3px solid #d97706;
+    border-radius: 0.75rem;
+    background: #fef7ee;
+    color: #7c3704;
+    font-size: 0.925rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .pse-notice p {
+    margin: 0;
+  }
+</style>

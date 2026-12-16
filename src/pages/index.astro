@@ -5,7 +5,28 @@ import ProductsSection from "../components/sections/ProductsSection.astro";
 import UseCasesSection from "../components/sections/UseCasesSection.astro";
 import ContactSection from "../components/sections/ContactSection.astro";
 import BannerHero from "../components/sections/BannerHero.astro";
+import AboutSection from "../components/sections/AboutSection.astro";
 import "../styles/home.css";
+
+const trustItems = [
+  {
+    number: "01",
+    title: "Soluciones especializadas",
+    description: "Elige el producto que corresponde a tu operación.",
+  },
+  {
+    number: "02",
+    title: "Integración responsable",
+    description: "Protege tus credenciales y consulta información con una finalidad legítima.",
+  },
+  {
+    number: "03",
+    title: "Condiciones transparentes",
+    description: "Consulta estados, alcances y documentos legales de cada producto.",
+  },
+];
+
+const values = ["Innovación práctica", "Confianza", "Seguridad", "Cercanía", "Mejora continua"];
 ---
 
 <BaseLayout
@@ -14,84 +35,84 @@ import "../styles/home.css";
 >
   <main class="corporate-home">
     <BannerHero />
-    <section class="section">
-      <div class="container grid gap-8 md:grid-cols-2">
-        <p class="eyebrow">Somos FEMAX</p><div>
-          <h2>La tecnología funciona mejor cuando conecta tu operación.</h2><p class="text-tinta-suave mt-5">
-            Somos una empresa de desarrollo y consultoría tecnológica. Creamos herramientas especializadas
-            para organizar el trabajo, integrar información y acompañar a empresas y equipos técnicos.
-          </p><a
-            class="text-verde-oscuro mt-5 inline-block py-2 font-semibold underline"
-            href="/empresa/nosotros">Conoce nuestra empresa</a
-          >
-        </div>
-      </div>
-    </section>
+    <AboutSection />
     <ProductsSection />
     <UseCasesSection />
+
     <section id="seguridad" class="section dark bg-carbon text-white" data-spotlight="dark">
-      <div class="container grid gap-12 md:grid-cols-2">
+      <div class="container grid items-start gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div>
-          <p class="eyebrow mb-3">Confianza y claridad</p><h2>
-            Una base responsable para tus operaciones.
-          </h2><p class="mt-5 text-gray-300">
+          <p class="eyebrow mb-3">Confianza y claridad</p>
+          <h2>Una base responsable para tus operaciones.</h2>
+          <p class="security-lead">
             Alcances definidos por producto, documentación pública y canales de contacto. La seguridad también
             depende de cómo se administran las cuentas y las integraciones.
-          </p><a class="mt-5 inline-block py-2 underline" href="/empresa/seguridad"
-            >Seguridad, privacidad e infraestructura</a
-          >
-        </div><dl class="space-y-6">
+          </p>
+          <a class="security-link" href="/empresa/seguridad">
+            <span>Seguridad, privacidad e infraestructura</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <dl class="security-list">
           {
-            [
-              ["Soluciones especializadas", "Elige el producto que corresponde a tu operación."],
-              [
-                "Integración responsable",
-                "Protege tus credenciales y consulta información con una finalidad legítima.",
-              ],
-              [
-                "Condiciones transparentes",
-                "Consulta estados, alcances y documentos legales de cada producto.",
-              ],
-            ].map(([a, b]) => (
-              <div class="border-b border-white/15 pb-5">
-                <>
-                  <dt class="font-bold">{a}</dt>
-                  <dd class="mt-2 text-gray-300">{b}</dd>
-                </>
+            trustItems.map((item) => (
+              <div class="security-item">
+                <span class="security-num" aria-hidden="true">
+                  {item.number}
+                </span>
+                <div>
+                  <dt>{item.title}</dt>
+                  <dd>{item.description}</dd>
+                </div>
               </div>
             ))
           }
         </dl>
       </div>
     </section>
+
     <section id="nosotros" class="section bg-crema">
       <div class="container">
-        <p class="eyebrow mb-3">Nuestro propósito</p><h2>Tecnología útil. Relaciones cercanas.</h2><div
-          class="mt-9 grid gap-10 md:grid-cols-2"
-        >
-          <div>
-            <h3>Misión</h3><p class="text-tinta-suave mt-3">
+        <p class="eyebrow mb-3">Nuestro propósito</p>
+        <h2>Tecnología útil. Relaciones cercanas.</h2>
+
+        <div class="purpose-grid">
+          <article class="purpose-card">
+            <span class="purpose-tag">Misión</span>
+            <h3>Facilitar tu operación diaria</h3>
+            <p>
               Facilitar la gestión empresarial mediante tecnología accesible, confiable y conectada, ayudando
               a cada empresa a trabajar con mayor orden, control y eficiencia.
             </p>
-          </div><div>
-            <h3>Visión</h3><p class="text-tinta-suave mt-3">
+          </article>
+          <article class="purpose-card">
+            <span class="purpose-tag">Visión</span>
+            <h3>Conectar procesos con información</h3>
+            <p>
               Crear tecnología útil y accesible que ayude a empresas y equipos a operar mejor y conectar sus
               procesos con información confiable.
             </p>
+          </article>
+        </div>
+
+        <div class="values-bar" aria-label="Valores de FEMAX">
+          <span class="values-label">Nuestros valores</span>
+          <ul class="values-list">
+            {values.map((value) => <li>{value}</li>)}
+          </ul>
+        </div>
+
+        <div class="demo-callout" data-spotlight="green">
+          <div class="demo-callout-copy">
+            <p class="eyebrow mb-2">Evaluación guiada</p>
+            <h3>Encuentra la solución para el siguiente paso de tu empresa.</h3>
           </div>
-        </div><p class="border-borde mt-9 border-t pt-6 font-semibold">
-          Innovación práctica · Confianza · Seguridad · Cercanía · Mejora continua
-        </p>
+          <Button href="/contacto" secondary>Solicitar una demostración</Button>
+        </div>
       </div>
     </section>
-    <section class="bg-verde-oscuro py-12 text-white" data-spotlight="green">
-      <div class="container flex flex-wrap items-center justify-between gap-6">
-        <h2 class="max-w-2xl">Encuentra la solución para el siguiente paso de tu empresa.</h2><Button
-          href="/contacto"
-          secondary>Solicitar una demostración</Button
-        >
-      </div>
-    </section><ContactSection />
-  </main></BaseLayout
->
+
+    <ContactSection />
+  </main>
+</BaseLayout>

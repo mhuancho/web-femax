@@ -1,14 +1,49 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductsSection from "../../components/sections/ProductsSection.astro";
+import { products } from "../../data/products";
 ---
 
 <BaseLayout
   title="Productos | FEMAX CRM, APIs y PSE"
   description="Explora las soluciones de FEMAX para gestión empresarial, integración de información y emisión electrónica."
-  ><main>
-    <section class="section container">
-      <p class="eyebrow mb-3">Productos FEMAX</p><h1>Tecnología especializada para tu empresa.</h1>
-    </section><ProductsSection />
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Productos</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Productos FEMAX</p>
+          <h1>Tecnología especializada para tu empresa.</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Soluciones independientes que se adaptan a tu operación comercial, integraciones técnicas y
+            emisión electrónica.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Estado del portafolio">
+          <p class="hero-panel-label">Estado del portafolio</p>
+          <dl class="hero-panel-list">
+            {
+              products.map((p) => (
+                <div class="hero-panel-row">
+                  <dt>
+                    <a href={p.href} class="text-tinta font-semibold">
+                      {p.name}
+                    </a>
+                  </dt>
+                  <dd>{p.status === "available" ? "Disponible" : "En desarrollo"}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <ProductsSection />
+  </main>
+</BaseLayout>

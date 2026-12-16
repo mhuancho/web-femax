@@ -2,9 +2,11 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { products } from "../../../data/products";
 import { legalDocuments } from "../../../data/legal-documents";
+
 export function getStaticPaths() {
   return products.map((product) => ({ params: { product: product.id }, props: { product } }));
 }
+
 const { product } = Astro.props;
 const documents = (await legalDocuments()).filter((d) => d.product === product.id);
 ---
@@ -12,30 +14,82 @@ const documents = (await legalDocuments()).filter((d) => d.product === product.i
 <BaseLayout
   title={"Documentación legal de " + product.name + " | FEMAX"}
   description={"Consulta los documentos y su estado de aprobación de " + product.name + "."}
-  ><main class="section container">
-    <a class="text-verde-oscuro underline" href="/legal">Centro legal</a><h1 class="mt-6">
-      Documentación legal de {product.name}
-    </h1><p class="text-tinta-suave mt-5 max-w-3xl">
-      {
-        product.id === "crm"
-          ? "Se conservan las condiciones originales del CRM y su fecha declarada de vigencia: 01/12/2026."
-          : product.id === "apis"
-            ? "Consulta los términos, sus cuatro anexos y la política de privacidad de FEMAX APIs. Versión 1.0 · Vigencia desde el 20/11/2026."
-            : "Los documentos siguientes no están vigentes: son " +
-              (product.id === "pse"
-                ? "preliminares de un producto en desarrollo."
-                : "borradores pendientes de revisión y aprobación legal.")
-      }
-    </p><ul class="divide-borde mt-9 max-w-3xl divide-y">
-      {
-        documents.map((d) => (
-          <li>
-            <a class="text-verde-oscuro block py-5 font-semibold underline" href={d.href}>
-              {d.title}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/legal">Centro legal</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>{product.name}</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Centro legal</p>
+          <h1>Documentación legal de {product.name}</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            {
+              product.id === "crm"
+                ? "Se conservan las condiciones originales del CRM y su fecha declarada de vigencia: 01/12/2026."
+                : product.id === "apis"
+                  ? "Consulta los términos, sus cuatro anexos y la política de privacidad de FEMAX APIs. Versión 1.0 · Vigencia desde el 20/11/2026."
+                  : "Los documentos siguientes no están vigentes: son " +
+                    (product.id === "pse"
+                      ? "preliminares de un producto en desarrollo."
+                      : "borradores pendientes de revisión y aprobación legal.")
+            }
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Información de esta colección">
+          <p class="hero-panel-label">Resumen documental</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Producto</dt>
+              <dd>{product.name}</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Documentos</dt>
+              <dd>{documents.length} disponibles</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Vigencia</dt>
+              <dd>
+                {
+                  product.id === "crm"
+                    ? "01/12/2026"
+                    : product.id === "apis"
+                      ? "20/11/2026"
+                      : "No vigente · Preliminar"
+                }
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <ul class="rounded-card border-borde divide-borde shadow-card divide-y border bg-white">
+          {
+            documents.map((d) => (
+              <li>
+                <a
+                  class="flex items-center justify-between gap-4 px-6 py-4 text-sm font-semibold text-[#101f17] transition hover:bg-[#f6faf7] hover:text-[#0d7430]"
+                  href={d.href}
+                >
+                  <span>{d.title}</span>
+                  <span class="text-verde-oscuro shrink-0" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

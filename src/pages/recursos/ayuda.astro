@@ -7,7 +7,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   description="Canales reales de asistencia para los productos FEMAX."
   ><main class="section help-center container">
     <header class="help-header">
-      <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Centro de ayuda</h1>
+      <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+        <a href="/">Inicio</a>
+        <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/recursos">Recursos</a>
+        <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+        <span>Centro de ayuda</span>
+      </nav>
+      <p class="eyebrow mb-3">FEMAX</p>
+      <h1 class="max-w-4xl">Centro de ayuda</h1>
     </header>
     <div class="help-layout">
       <div class="help-contact">
@@ -30,7 +38,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 >
 <style>
   .help-center {
-    padding-block: clamp(3rem, 7vw, 6rem);
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
   }
   .help-header {
     position: relative;

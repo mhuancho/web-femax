@@ -1,40 +1,121 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { externalLinks } from "../../config/external-links";
+
+const legalLinks = [
+  { label: "Términos y condiciones", href: "/legal/apis/terminos-y-condiciones" },
+  { label: "Anexo I — Responsabilidad compartida", href: "/legal/apis/responsabilidad-compartida" },
+  { label: "Anexo II — Niveles de servicio", href: "/legal/apis/sla" },
+  { label: "Anexo III — Política de uso aceptable", href: "/legal/apis/uso-aceptable" },
+  { label: "Anexo IV — Respaldo y conservación", href: "/legal/apis/respaldo-y-conservacion" },
+  { label: "Política de privacidad", href: "/legal/apis/privacidad" },
+];
 ---
 
 <BaseLayout
   title="Documentación de FEMAX APIs | FEMAX"
   description="Consulta la documentación técnica de FEMAX APIs en el portal y sus documentos legales en esta web."
-  ><main class="section container">
-    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Documentación de FEMAX APIs</h1><div
-      class="prose mt-10 max-w-4xl"
-    >
-      <p>
-        La documentación técnica de FEMAX APIs se consulta dentro del portal. Allí encontrarás los detalles
-        para conectar tus sistemas, realizar consultas individuales y por lotes, e interpretar las respuestas
-        y los errores del servicio.
-      </p><ol>
-        <li>Ingresa a la pantalla de acceso y elige iniciar sesión o crear una cuenta.</li><li>
-          Revisa los términos y condiciones, la política de privacidad y la política de uso aceptable.
-        </li><li>
-          Completa las aceptaciones requeridas por el portal y consulta la documentación dentro de tu cuenta.
-        </li>
-      </ol><p>
-        <a class="btn" href={externalLinks.apis} target="_blank" rel="noopener noreferrer"
-          >Acceder a FEMAX APIs</a>
-      </p>
-      <h2>Documentación legal</h2><p>
-        Consulta las condiciones del servicio, las responsabilidades y el tratamiento de tu información.
-        Versión 1.0 · Vigencia desde el 20/11/2026.
-      </p><ul>
-        <li><a href="/legal/apis/terminos-y-condiciones">Términos y condiciones</a></li>
-        <li><a href="/legal/apis/responsabilidad-compartida">Anexo I — Responsabilidad compartida</a></li>
-        <li><a href="/legal/apis/sla">Anexo II — Niveles de servicio</a></li>
-        <li><a href="/legal/apis/uso-aceptable">Anexo III — Política de uso aceptable</a></li>
-        <li><a href="/legal/apis/respaldo-y-conservacion">Anexo IV — Respaldo y conservación</a></li>
-        <li><a href="/legal/apis/privacidad">Política de privacidad</a></li>
-      </ul>
-    </div>
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/recursos">Recursos</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Documentación de APIs</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Integración técnica</p>
+          <h1>Documentación de FEMAX APIs</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            La documentación técnica de FEMAX APIs se consulta dentro del portal. Allí encontrarás los detalles
+            para conectar tus sistemas, realizar consultas individuales y por lotes, e interpretar las
+            respuestas y los errores del servicio.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Acceso rápido al portal FEMAX APIs">
+          <p class="hero-panel-label">Portal técnico</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Acceso</dt>
+              <dd>Con cuenta FEMAX APIs</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Consultas</dt>
+              <dd>DNI, RUC y tipo de cambio</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Lotes</dt>
+              <dd>Hasta 100 documentos</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Documentos legales</dt>
+              <dd>Versión 1.0 · 20/11/2026</dd>
+            </div>
+          </dl>
+          <div class="hero-panel-footer">
+            <a class="btn w-full text-sm" href={externalLinks.apis} target="_blank" rel="noopener noreferrer">
+              Acceder al portal de APIs <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+        <div class="rounded-card border-borde shadow-card border bg-white p-7 sm:p-8">
+          <p class="eyebrow mb-2">Cómo acceder</p>
+          <h2 class="text-2xl">Pasos para consultar la documentación</h2>
+          <ol class="mt-6 space-y-4">
+            <li class="flex gap-3.5 text-sm leading-relaxed">
+              <span class="bg-[#eaf6ee] text-verde-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">1</span>
+              <span>Ingresa a la pantalla de acceso y elige iniciar sesión o crear una cuenta.</span>
+            </li>
+            <li class="flex gap-3.5 text-sm leading-relaxed">
+              <span class="bg-[#eaf6ee] text-verde-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">2</span>
+              <span>Revisa los términos y condiciones, la política de privacidad y la política de uso aceptable.</span>
+            </li>
+            <li class="flex gap-3.5 text-sm leading-relaxed">
+              <span class="bg-[#eaf6ee] text-verde-oscuro flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">3</span>
+              <span>Completa las aceptaciones requeridas por el portal y consulta la documentación dentro de tu cuenta.</span>
+            </li>
+          </ol>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a class="btn" href={externalLinks.apis} target="_blank" rel="noopener noreferrer">
+              Acceder a FEMAX APIs <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary" href="/productos/apis#consumo">Ver paquetes y simulador</a>
+          </div>
+        </div>
+
+        <aside class="rounded-card border-borde bg-crema border p-7">
+          <p class="eyebrow mb-2">Marco documental</p>
+          <h2 class="text-xl">Documentación legal</h2>
+          <p class="text-tinta-suave mt-2.5 text-sm leading-relaxed">
+            Consulta las condiciones del servicio, las responsabilidades y el tratamiento de tu información.
+            Versión 1.0 · Vigencia desde el 20/11/2026.
+          </p>
+          <ul class="divide-borde mt-5 divide-y">
+            {
+              legalLinks.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="text-verde-oscuro flex items-center justify-between gap-3 py-3 text-sm font-semibold hover:underline"
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

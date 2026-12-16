@@ -1,93 +1,129 @@
 ---
 import CrmPlans from "./CrmPlans.astro";
+import Accordion from "../../components/ui/Accordion.astro";
 import { empresa } from "../../data/site";
+
+const crmPillars = [
+  {
+    number: "01",
+    title: "Seguimiento comercial",
+    description:
+      "Organiza oportunidades, interacciones y tareas para dar continuidad a tus relaciones comerciales.",
+  },
+  {
+    number: "02",
+    title: "Operación conectada",
+    description: "Relaciona las ventas con inventario, compras y punto de venta.",
+  },
+  {
+    number: "03",
+    title: "Administración de acceso",
+    description: "Gestiona usuarios, roles y permisos según las responsabilidades de tu equipo.",
+  },
+];
+
+const crmFaq = [
+  {
+    question: "¿Qué módulos describe el proyecto?",
+    answer:
+      "Clientes, contactos, oportunidades, actividades, tareas, usuarios, roles, permisos, inventario, compras, POS y facturación electrónica. El alcance contratado se confirma en la propuesta comercial.",
+  },
+  {
+    question: "¿Cómo ingreso al sistema?",
+    answer: "Selecciona Acceder y luego FEMAX CRM para ingresar a tu plataforma con tu cuenta.",
+  },
+  {
+    question: "¿Puedo solicitar una demostración?",
+    answer: `Sí. Contáctanos al ${empresa.telefono} o escríbenos a ${empresa.correo} para coordinar una presentación.`,
+    links: [
+      { label: empresa.telefono, href: empresa.telefonoHref },
+      { label: empresa.correo, href: `mailto:${empresa.correo}` },
+    ],
+  },
+  {
+    question: "¿Cómo se distribuyen las responsabilidades de seguridad?",
+    answer:
+      "FEMAX administra la infraestructura, la seguridad del servidor, las actualizaciones y las copias de seguridad. El cliente gestiona sus usuarios, permisos y contraseñas, la información registrada y su configuración tributaria.",
+    links: [
+      {
+        label: "Modelo de Responsabilidad Compartida del CRM",
+        href: "/legal/crm/responsabilidad-compartida",
+      },
+    ],
+  },
+  {
+    question: "¿Dónde consulto las condiciones?",
+    answer:
+      "Consulta los términos y sus cuatro anexos en el Centro legal del CRM. Allí se muestra la fecha de vigencia declarada en los documentos originales.",
+    links: [{ label: "Centro legal del CRM", href: "/legal/crm" }],
+  },
+];
 ---
 
-<section class="section bg-crema">
+<section class="section bg-crema border-borde border-y">
   <div class="container">
     <p class="eyebrow mb-3">Del contacto a la operación</p>
     <h2>Menos información dispersa. Más contexto para tu equipo.</h2>
-    <div class="mt-8 grid gap-9 md:grid-cols-3">
-      <article class="border-borde border-t pt-5">
-        <h3>Seguimiento comercial</h3>
-        <p class="text-tinta-suave mt-4">
-          Organiza oportunidades, interacciones y tareas para dar continuidad a tus relaciones comerciales.
-        </p>
-      </article>
-      <article class="border-borde border-t pt-5">
-        <h3>Operación conectada</h3>
-        <p class="text-tinta-suave mt-4">Relaciona las ventas con inventario, compras y punto de venta.</p>
-      </article>
-      <article class="border-borde border-t pt-5">
-        <h3>Administración de acceso</h3>
-        <p class="text-tinta-suave mt-4">
-          Gestiona usuarios, roles y permisos según las responsabilidades de tu equipo.
-        </p>
-      </article>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        crmPillars.map((pillar) => (
+          <article class="crm-pillar-card">
+            <span class="crm-pillar-num" aria-hidden="true">
+              {pillar.number}
+            </span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description}</p>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
 
 <CrmPlans />
 
-<section class="section bg-crema">
+<section class="section bg-crema border-borde border-t">
   <div class="container">
+    <p class="eyebrow mb-3">Dudas frecuentes</p>
     <h2 class="mb-8">Seguridad y preguntas frecuentes</h2>
-    <div class="divide-borde border-borde divide-y border-y">
-      <details class="py-4">
-        <summary class="flex items-center justify-between gap-6 font-semibold">
-          ¿Qué módulos describe el proyecto? <span aria-hidden="true">+</span>
-        </summary>
-        <p class="text-tinta-suave mt-3 max-w-3xl">
-          Clientes, contactos, oportunidades, actividades, tareas, usuarios, roles, permisos, inventario,
-          compras, POS y facturación electrónica. El alcance contratado se confirma en la propuesta comercial.
-        </p>
-      </details>
-      <details class="py-4">
-        <summary class="flex items-center justify-between gap-6 font-semibold">
-          ¿Cómo ingreso al sistema? <span aria-hidden="true">+</span>
-        </summary>
-        <p class="text-tinta-suave mt-3 max-w-3xl">
-          Selecciona Acceder y luego FEMAX CRM para ingresar a tu plataforma con tu cuenta.
-        </p>
-      </details>
-      <details class="py-4">
-        <summary class="flex items-center justify-between gap-6 font-semibold">
-          ¿Puedo solicitar una demostración? <span aria-hidden="true">+</span>
-        </summary>
-        <p class="text-tinta-suave mt-3 max-w-3xl">
-          Sí. Contáctanos al <a class="underline underline-offset-4" href={empresa.telefonoHref}
-            >{empresa.telefono}</a
-          >
-          o escríbenos a <a class="underline underline-offset-4" href={`mailto:${empresa.correo}`}
-            >{empresa.correo}</a
-          >
-          para coordinar una presentación.
-        </p>
-      </details>
-      <details class="py-4">
-        <summary class="flex items-center justify-between gap-6 font-semibold">
-          ¿Cómo se distribuyen las responsabilidades de seguridad? <span aria-hidden="true">+</span>
-        </summary>
-        <p class="text-tinta-suave mt-3 max-w-3xl">
-          FEMAX administra la infraestructura, la seguridad del servidor, las actualizaciones y las copias de
-          seguridad. El cliente gestiona sus usuarios, permisos y contraseñas, la información registrada y su
-          configuración tributaria. Consulta el
-          <a class="underline underline-offset-4" href="/legal/crm/responsabilidad-compartida">
-            Modelo de Responsabilidad Compartida del CRM
-          </a> para conocer el detalle y las exclusiones.
-        </p>
-      </details>
-      <details class="py-4">
-        <summary class="flex items-center justify-between gap-6 font-semibold">
-          ¿Dónde consulto las condiciones? <span aria-hidden="true">+</span>
-        </summary>
-        <p class="text-tinta-suave mt-3 max-w-3xl">
-          Consulta los términos y sus cuatro anexos en el
-          <a class="underline underline-offset-4" href="/legal/crm">Centro legal del CRM</a>. Allí se muestra
-          la fecha de vigencia declarada en los documentos originales.
-        </p>
-      </details>
-    </div>
+    <Accordion items={crmFaq} />
   </div>
 </section>
+
+<style>
+  .crm-pillar-card {
+    padding: 1.65rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .crm-pillar-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cce6d5;
+    background: #eaf6ee;
+    color: var(--color-verde-oscuro);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .crm-pillar-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-tinta);
+  }
+
+  .crm-pillar-card p {
+    margin: 0.65rem 0 0;
+    font-size: 0.925rem;
+    line-height: 1.62;
+    color: var(--color-tinta-suave);
+  }
+</style>

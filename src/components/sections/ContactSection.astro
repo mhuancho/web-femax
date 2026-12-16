@@ -1,25 +1,219 @@
 ---
 import { empresa } from "../../data/site";
+import { externalLinks } from "../../config/external-links";
 import Button from "../ui/Button.astro";
+
+interface Props {
+  standalone?: boolean;
+}
+
+const { standalone = false } = Astro.props;
 ---
 
-<section id="contacto" class="section">
-  <div class="container grid gap-10 md:grid-cols-2">
-    <div>
-      <p class="eyebrow mb-3">Contacto</p><h2>Conversemos sobre tu empresa</h2><p
-        class="text-tinta-suave my-5"
-      >
+<section id="contacto" class="section contact-section">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow mb-3">{standalone ? "Canales directos" : "Contacto"}</p>
+      <h2>{standalone ? "Elige cómo prefieres comunicarte" : "Conversemos sobre tu empresa"}</h2>
+      <p class="contact-lead">
         Consulta por nuestros productos, solicita una demostración o cuéntanos qué necesita tu equipo.
-      </p><Button href={"mailto:" + empresa.correo}>Contactar con ventas</Button>
-    </div><address class="border-borde border-l pl-8 not-italic">
-      <p class="font-bold">{empresa.razonSocial}</p><a
-        class="text-verde-oscuro block py-2 break-all"
-        href={"mailto:" + empresa.correo}>{empresa.correo}</a
-      ><a class="block py-2" href={empresa.telefonoHref}>{empresa.telefono}</a><p>{empresa.direccion}</p><p
-        class="text-tinta-suave mt-3"
-      >
-        {empresa.horario}
       </p>
+      <div class="contact-actions">
+        <Button href={"mailto:" + empresa.correo}>Contactar con ventas</Button>
+        <a
+          class="btn btn-secondary"
+          href={externalLinks.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <address class="contact-card not-italic">
+      <div class="contact-card-header">
+        <span class="contact-card-badge">Atención directa</span>
+        <p class="contact-card-company">{empresa.razonSocial}</p>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </span>
+          <div>
+            <span class="contact-label">Correo electrónico</span>
+            <a class="contact-value contact-value--link" href={"mailto:" + empresa.correo}>
+              {empresa.correo}
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <div>
+            <span class="contact-label">Teléfono</span>
+            <a class="contact-value contact-value--link" href={empresa.telefonoHref}>
+              {empresa.telefono}
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <div>
+            <span class="contact-label">Dirección</span>
+            <p class="contact-value">{empresa.direccion}</p>
+          </div>
+        </li>
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <div>
+            <span class="contact-label">Horario de atención</span>
+            <p class="contact-value">{empresa.horario}</p>
+          </div>
+        </li>
+      </ul>
     </address>
   </div>
 </section>
+
+<style>
+  .contact-section {
+    background: #ffffff;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .contact-lead {
+    max-width: 44ch;
+    margin-top: 1.1rem;
+    color: var(--color-tinta-suave);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .contact-card {
+    padding: 1.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: var(--color-crema);
+    box-shadow: var(--shadow-card);
+  }
+
+  .contact-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  .contact-card-company {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-tinta);
+    order: -1;
+  }
+
+  .contact-card-badge {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid #cce6d5;
+    border-radius: 999px;
+    background: #eaf6ee;
+    color: #0b6128;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .contact-list li {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d5e6da;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    color: var(--color-verde-oscuro);
+  }
+
+  .contact-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-tinta-suave);
+  }
+
+  .contact-value {
+    display: block;
+    margin: 0.1rem 0 0;
+    font-size: 0.935rem;
+    font-weight: 600;
+    color: var(--color-tinta);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .contact-value--link {
+    color: var(--color-verde-oscuro);
+  }
+
+  .contact-value--link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

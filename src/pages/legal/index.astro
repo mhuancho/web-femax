@@ -1,38 +1,97 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { products } from "../../data/products";
+import ProductIcon from "../../components/products/ProductIcon.astro";
+import ProductStatus from "../../components/products/ProductStatus.astro";
 ---
 
 <BaseLayout
   title="Centro legal multiproducto | FEMAX"
   description="Documentos independientes de FEMAX CRM, APIs y PSE. Consulta el estado, alcance y vigencia de cada documento."
-  ><main class="section container">
-    <p class="eyebrow mb-3">Transparencia por producto</p><h1>Centro de documentación legal</h1><p
-      class="text-tinta-suave mt-5 max-w-3xl"
-    >
-      Consulta los términos, anexos y políticas de cada producto, con su alcance y fecha de vigencia.
-    </p><div class="mt-10 grid gap-6 md:grid-cols-3">
-      {
-        products.map((p) => (
-          <article class="rounded-card border-borde border p-7">
-            <>
-              <h2 class="text-xl">{p.name}</h2>
-              <p class="my-5">
-                {p.id === "crm"
-                  ? "Términos y cuatro anexos originales conservados."
-                  : p.id === "apis"
-                    ? "Términos, cuatro anexos y política de privacidad. Vigencia desde el 20/11/2026."
-                    : "Seis documentos preliminares no vigentes."}
-              </p>
-              <a class="text-verde-oscuro inline-block py-2 font-semibold underline" href={p.legalSection}>
-                Consultar documentos
-              </a>
-            </>
-          </article>
-        ))
-      }
-    </div><a class="text-verde-oscuro mt-9 inline-block py-3 underline" href="/legal/privacidad"
-      >Política de privacidad corporativa — Borrador</a
-    >
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Legal</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Transparencia por producto</p>
+          <h1>Centro de documentación legal</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Consulta los términos, anexos y políticas de cada producto, con su alcance y fecha de vigencia.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Resumen de vigencias">
+          <p class="hero-panel-label">Resumen de vigencia</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>FEMAX CRM</dt>
+              <dd>01/12/2026 · 5 documentos</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>FEMAX APIs</dt>
+              <dd>20/11/2026 · 6 documentos</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>FEMAX PSE</dt>
+              <dd>Preliminar · 6 documentos</dd>
+            </div>
+          </dl>
+          <div class="hero-panel-footer">
+            <a href="/libro-de-reclamaciones" class="text-verde-oscuro text-xs font-semibold hover:underline">
+              Libro de Reclamaciones →
+            </a>
+            <a href="/legal/privacidad" class="text-tinta-suave text-xs font-semibold hover:underline">
+              Privacidad →
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid gap-6 md:grid-cols-3">
+          {
+            products.map((p) => (
+              <article class="rounded-card border-borde shadow-card flex flex-col border bg-white p-7">
+                <div class="mb-5 flex items-center justify-between gap-3">
+                  <span class="inline-grid h-11 w-11 place-items-center rounded-xl border border-[#d5e6da] bg-[#f1f8f3] text-[#0d7430]">
+                    <ProductIcon id={p.id} />
+                  </span>
+                  <ProductStatus status={p.status} compact />
+                </div>
+                <h2 class="text-xl">{p.name}</h2>
+                <p class="text-tinta-suave my-4 text-sm leading-relaxed">
+                  {p.id === "crm"
+                    ? "Términos y cuatro anexos originales conservados."
+                    : p.id === "apis"
+                      ? "Términos, cuatro anexos y política de privacidad. Vigencia desde el 20/11/2026."
+                      : "Seis documentos preliminares no vigentes."}
+                </p>
+                <a
+                  class="text-verde-oscuro mt-auto inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold hover:underline"
+                  href={p.legalSection}
+                >
+                  Consultar documentos <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="rounded-card border-borde bg-crema mt-8 flex flex-wrap items-center justify-between gap-4 border p-6">
+          <div>
+            <h2 class="text-lg">Política de privacidad corporativa</h2>
+            <p class="text-tinta-suave mt-1 text-sm">Documento general de referencia — Borrador.</p>
+          </div>
+          <a class="btn btn-secondary" href="/legal/privacidad">Consultar documento</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,11 +1,90 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { empresa } from "../../data/site";
+
+const companyLinks = [
+  {
+    title: "Nosotros",
+    description: "Conoce a FEMAXX S.A.C., nuestro enfoque de desarrollo y el portafolio de productos.",
+    href: "/empresa/nosotros",
+    cta: "Conocer la empresa",
+  },
+  {
+    title: "Misión, visión y valores",
+    description: "Los principios que orientan cómo diseñamos soluciones útiles y cercanas.",
+    href: "/empresa/nosotros#proposito",
+    cta: "Ver propósito",
+  },
+  {
+    title: "Seguridad y tecnología",
+    description: "Responsabilidades compartidas, resguardo de credenciales y transparencia técnica.",
+    href: "/empresa/seguridad",
+    cta: "Explorar seguridad",
+  },
+  {
+    title: "Contacto",
+    description: "Canales directos de ventas, demostraciones y atención comercial.",
+    href: "/contacto",
+    cta: "Ir a contacto",
+  },
+];
 ---
 
-<BaseLayout title="Empresa | FEMAX" description="Conoce más sobre FEMAX."
-  ><main class="section container">
-    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">Empresa</h1><div class="prose mt-10 max-w-4xl">
-      <p><a href="/empresa/nosotros">Explorar la empresa</a></p>
-    </div>
-  </main></BaseLayout
->
+<BaseLayout title="Empresa | FEMAX" description="Conoce más sobre FEMAX, su propósito, seguridad y canales de contacto.">
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Empresa</span>
+          </nav>
+          <p class="eyebrow mb-2.5">FEMAX</p>
+          <h1>Empresa</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Conoce quiénes somos, cómo entendemos la seguridad operativa y cómo ponerte en contacto con
+            nuestro equipo.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Datos corporativos">
+          <p class="hero-panel-label">Datos corporativos</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Razón social</dt>
+              <dd>{empresa.razonSocial}</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Dirección</dt>
+              <dd>{empresa.direccion}</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Horario</dt>
+              <dd>{empresa.horarioCorto}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid gap-5 sm:grid-cols-2">
+        {
+          companyLinks.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-card border-borde shadow-card flex flex-col border bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#9ec5ab]"
+            >
+              <h2 class="text-xl">{item.title}</h2>
+              <p class="text-tinta-suave mt-2.5 text-sm leading-relaxed">{item.description}</p>
+              <span class="text-verde-oscuro mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
+                {item.cta} <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>

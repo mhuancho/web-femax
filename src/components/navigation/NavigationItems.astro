@@ -1,67 +1,117 @@
 ---
 import type { NavItem } from "../../config/navigation";
 import ProductIcon from "../products/ProductIcon.astro";
+
 interface Props {
+  id: string;
   items: NavItem[];
   currentPath: string;
-  mobile?: boolean;
+  isAccess?: boolean;
 }
-const { items, currentPath, mobile = false } = Astro.props;
+
+const { id, items, currentPath, isAccess = false } = Astro.props;
+const mainItems = items.filter((item) => !item.footer);
+const footerItems = items.filter((item) => item.footer);
+const hasIcons = mainItems.some((item) => Boolean(item.icon));
 ---
 
-<ul class:list={[mobile ? "mobile-submenu" : "menu-panel absolute top-full right-0 mt-2"]}>
+<div
+  id={id}
+  class:list={[
+    "dropdown-panel",
+    { "dropdown-panel--rich": hasIcons, "dropdown-panel--access": isAccess },
+  ]}
+>
+  <ul class="dropdown-list">
+    {
+      mainItems.map((item) => {
+        const isCurrent = Boolean(item.href && currentPath === item.href);
+        return (
+          <li>
+            {item.href ? (
+              <a
+                href={item.href}
+                class="nav-item"
+                aria-current={isCurrent ? "page" : undefined}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                {item.icon && (
+                  <span class="nav-item-icon" aria-hidden="true">
+                    <ProductIcon id={item.icon.toLowerCase()} />
+                  </span>
+                )}
+                <span class="nav-item-body">
+                  <span class="nav-item-title-row">
+                    <span class="nav-item-title">{item.label}</span>
+                    {item.badge && <span class="nav-item-badge">{item.badge}</span>}
+                  </span>
+                  {item.description && <span class="nav-item-desc">{item.description}</span>}
+                </span>
+                {item.external && (
+                  <svg
+                    class="nav-item-ext"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                )}
+              </a>
+            ) : (
+              <span class="nav-item nav-item--disabled" aria-disabled="true">
+                {item.icon && (
+                  <span class="nav-item-icon" aria-hidden="true">
+                    <ProductIcon id={item.icon.toLowerCase()} />
+                  </span>
+                )}
+                <span class="nav-item-body">
+                  <span class="nav-item-title-row">
+                    <span class="nav-item-title">{item.label}</span>
+                    {item.badge && <span class="nav-item-badge">{item.badge}</span>}
+                  </span>
+                  {item.description && <span class="nav-item-desc">{item.description}</span>}
+                </span>
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
   {
-    items.map((item) => (
-      <li>
-        {item.href ? (
+    footerItems.length > 0 && (
+      <div class="dropdown-footer">
+        {footerItems.map((item) => (
           <a
             href={item.href}
-            class="navigation-item"
-            aria-current={currentPath === item.href ? "page" : undefined}
-            rel={item.href.startsWith("https://") ? "noopener noreferrer" : undefined}
+            class="nav-footer-link"
+            aria-current={item.href && currentPath === item.href ? "page" : undefined}
           >
-            {item.icon && (
-              <span class="menu-product-icon" aria-hidden="true">
-                <ProductIcon id={item.icon.toLowerCase()} />
-              </span>
-            )}
             <span>{item.label}</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
           </a>
-        ) : (
-          <span class="navigation-item navigation-item--disabled" aria-disabled="true" title="Próximamente">
-            {item.icon && (
-              <span class="menu-product-icon" aria-hidden="true">
-                <ProductIcon id={item.icon.toLowerCase()} />
-              </span>
-            )}
-            <span>{item.label}</span>
-          </span>
-        )}
-      </li>
-    ))
+        ))}
+      </div>
+    )
   }
-</ul>
-<style>
-  .navigation-item {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    min-height: 48px;
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.65rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .navigation-item--disabled {
-    color: #a5b7ab;
-    cursor: default;
-  }
-  .navigation-item--disabled .menu-product-icon {
-    color: #93a999;
-    background: #ffffff03;
-    border-color: #ffffff12;
-  }
-  .mobile-submenu {
-    padding: 0.3rem 0 0.65rem 0.65rem;
-  }
-</style>
+</div>

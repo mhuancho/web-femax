@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { legalDocuments } from "../data/legal-documents";
+
 interface Props {
   product: string;
   title: string;
@@ -10,6 +11,7 @@ interface Props {
   effectiveDate?: string;
   headings?: { depth: number; slug: string; text: string }[];
 }
+
 const { product, title, description, status, version, effectiveDate, headings = [] } = Astro.props;
 const formattedEffectiveDate = effectiveDate?.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1");
 const documents = (await legalDocuments()).filter((d) => d.product === product);
@@ -18,51 +20,70 @@ const statusText =
   status === "original" ? "" : status === "preliminary" ? "Preliminar · No vigente" : "Borrador · No vigente";
 ---
 
-<BaseLayout title={title + " | " + productName} description={description} noindex={status !== "original"}
-  ><main>
-    <section class="border-borde bg-crema border-b py-12">
-      <div class="container">
-        <nav aria-label="Ruta de navegación" class="mb-6 text-sm">
-          <a href="/">Inicio</a> / <a href="/legal">Legal</a> / <a
-            href={product === "general" ? "/legal" : "/legal/" + product}>{productName}</a
-          >
-        </nav><p class="eyebrow mb-4">{productName}</p><h1 class="max-w-4xl text-3xl sm:text-4xl">
-          {title}
-        </h1><dl class="mt-6 flex flex-wrap gap-x-8 gap-y-4 text-sm">
-          {
-            statusText && (
-              <div>
-                <>
-                  <dt class="font-semibold">Estado</dt>
-                  <dd>{statusText}</dd>
-                </>
-              </div>
-            )
-          }{
-            version && (
-              <div>
-                <>
-                  <dt class="font-semibold">Versión</dt>
+<BaseLayout title={title + " | " + productName} description={description} noindex={status !== "original"}>
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/legal">Legal</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href={product === "general" ? "/legal" : "/legal/" + product}>{productName}</a>
+          </nav>
+
+          <p class="eyebrow mb-2.5">{productName}</p>
+          <h1>{title}</h1>
+        </div>
+
+        <aside class="hero-panel" aria-label="Metadatos del documento">
+          <p class="hero-panel-label">Ficha del documento</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Producto</dt>
+              <dd>{productName}</dd>
+            </div>
+            {
+              statusText && (
+                <div class="hero-panel-row">
+                  <dt>Estado</dt>
+                  <dd class="text-naranja-oscuro">{statusText}</dd>
+                </div>
+              )
+            }
+            {
+              version && (
+                <div class="hero-panel-row">
+                  <dt>Versión</dt>
                   <dd>{version}</dd>
-                </>
-              </div>
-            )
-          }<div>
-            <dt class="font-semibold">Vigencia desde</dt><dd>
-              {effectiveDate ? formattedEffectiveDate : "Sin fecha de vigencia aprobada"}
-            </dd>
-          </div>
-        </dl>{status === "original" && <p class="text-tinta-suave mt-5 text-sm"></p>}
+                </div>
+              )
+            }
+            <div class="hero-panel-row">
+              <dt>Vigencia desde</dt>
+              <dd>{effectiveDate ? formattedEffectiveDate : "Sin fecha aprobada"}</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
-    </section><div class="container grid gap-12 py-12 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    </section>
+
+    <div class="container grid gap-10 py-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
       <aside class="legal-nav">
-        <nav aria-label="Documentos del producto" class="lg:sticky lg:top-28">
-          <h2 class="mb-4 text-base">Documentos de {productName}</h2><ul class="space-y-2 text-sm">
+        <nav
+          aria-label="Documentos del producto"
+          class="rounded-card border-borde bg-crema border p-4 lg:sticky lg:top-24"
+        >
+          <h2 class="text-tinta-suave mb-3 px-2 text-xs font-bold tracking-wider uppercase">
+            Documentos de {productName}
+          </h2>
+          <ul class="space-y-1 text-sm">
             {
               documents.map((d) => (
                 <li>
                   <a
-                    class="hover:bg-crema block rounded-lg px-3 py-2"
+                    class="block rounded-lg px-3 py-2 text-[#2c3f34] transition hover:bg-white"
                     aria-current={
                       Astro.url.pathname.split("/").filter(Boolean).join("/") === d.href.slice(1)
                         ? "page"
@@ -75,35 +96,44 @@ const statusText =
                 </li>
               ))
             }
-          </ul><a class="text-verde-oscuro mt-6 inline-block py-2 font-semibold" href="/legal"
-            >Volver al centro legal</a
+          </ul>
+          <a
+            class="border-borde text-verde-oscuro mt-4 flex items-center gap-1.5 border-t px-2 pt-3.5 text-sm font-semibold hover:underline"
+            href="/legal"
           >
+            <span aria-hidden="true">←</span> Volver al centro legal
+          </a>
         </nav>
-      </aside><article class="max-w-3xl min-w-0">
+      </aside>
+
+      <article class="max-w-3xl min-w-0">
         {
           headings.length > 0 && (
-            <details open data-legal-toc class="border-borde mb-8 rounded-lg border p-5">
-              <>
-                <summary class="font-semibold">Índice del documento</summary>
-                <ol class="mt-3 space-y-2 text-sm">
-                  {headings
-                    .filter((h) => h.depth === 2)
-                    .map((h) => (
-                      <li>
-                        <a class="text-verde-oscuro inline-block py-1 underline" href={"#" + h.slug}>
-                          {h.text}
-                        </a>
-                      </li>
-                    ))}
-                </ol>
-              </>
+            <details open data-legal-toc class="rounded-card border-borde bg-crema mb-8 border p-5">
+              <summary class="text-tinta text-sm font-bold">Índice del documento</summary>
+              <ol class="mt-3 space-y-1.5 text-sm">
+                {headings
+                  .filter((h) => h.depth === 2)
+                  .map((h) => (
+                    <li>
+                      <a
+                        class="text-verde-oscuro inline-block py-1 underline-offset-4 hover:underline"
+                        href={"#" + h.slug}
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+              </ol>
             </details>
           )
-        }<div class="prose doc-content"><slot /></div>
+        }
+        <div class="prose doc-content"><slot /></div>
       </article>
     </div>
-  </main></BaseLayout
->
+  </main>
+</BaseLayout>
+
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-legal-toc] a[href^="#"]')];
   const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));

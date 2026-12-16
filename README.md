@@ -147,12 +147,12 @@ Si existe `.astro/crm-original-text.json`, `validate:site` contrasta las 17 secc
 
 ## Mejora visual del inicio
 
-`BannerHero.astro` compone el banner din?mico desde el cat?logo existente; `ProductIcon.astro` centraliza los iconos vectoriales. `styles/home.css` define la composici?n responsive sin cambiar el orden de las secciones. Se refinaron tarjetas, botones y cabecera.
+`BannerHero.astro` compone el banner dinámico desde el catálogo existente; `ProductIcon.astro` centraliza los iconos vectoriales. `styles/home.css` define la composición responsive sin cambiar el orden de las secciones. Se refinaron tarjetas, botones y cabecera.
 
-`node scripts/banner-qa.mjs` verifica cinco anchos (360, 390, 768, 1024 y 1440 px), accesibilidad autom?tica, selecci?n de productos, teclado, reproducci?n, pausa y movimiento reducido; usa la instalaci?n temporal de Playwright y axe descrita arriba.
+`node scripts/banner-qa.mjs` verifica cinco anchos (360, 390, 768, 1024 y 1440 px), accesibilidad automática, selección de productos, teclado, reproducción, pausa y movimiento reducido; usa la instalación temporal de Playwright y axe descrita arriba.
 
-## Spotlight y navegaci?n compartida
+## Spotlight y navegación compartida
 
-`src/styles/surfaces.css` concentra el dise?o del men? y las superficies oscuras. A?adir `data-spotlight="dark"` o `data-spotlight="green"` a una secci?n activa la luz y la trama. `SpotlightEffects.astro`, incluido en BaseLayout, sigue el puntero mediante variables CSS; en pantallas t?ctiles y con movimiento reducido mantiene una luz est?tica. El men? conserva teclado, Escape y navegaci?n m?vil; destaca la ruta activa.
+`src/styles/surfaces.css` concentra el diseño del menú y las superficies oscuras. Añadir `data-spotlight="dark"` o `data-spotlight="green"` a una sección activa la luz y la trama. `SpotlightEffects.astro`, incluido en BaseLayout, sigue el puntero mediante variables CSS; en pantallas táctiles y con movimiento reducido mantiene una luz estática. El menú conserva teclado, Escape y navegación móvil; destaca la ruta activa.
 
-`WhatsAppButton.astro` incluye el icono, la etiqueta Cont?ctanos y un pulso suave, pausado al interactuar y desactivado con movimiento reducido. `node scripts/theme-qa.mjs` verifica men?s abiertos, contraste y accesibilidad en inicio, producto y documento legal a tres resoluciones, adem?s del seguimiento de luz y la animaci?n de contacto.
+`WhatsAppButton.astro` incluye el icono, la etiqueta Contáctanos y un pulso suave, pausado al interactuar y desactivado con movimiento reducido. `node scripts/theme-qa.mjs` verifica menús abiertos, contraste y accesibilidad en inicio, producto y documento legal a tres resoluciones, además del seguimiento de luz y la animación de contacto.

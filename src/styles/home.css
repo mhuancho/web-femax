@@ -1,46 +1,215 @@
 .corporate-home {
-  --spacing-section: clamp(3.75rem, 7vw, 6.5rem);
+  --spacing-section: clamp(2.85rem, 4.6vw, 4.25rem);
 }
-.corporate-home > section:not(.corporate-banner) h2 {
-  letter-spacing: -0.04em;
-}
-.corporate-home > section:nth-child(2) {
-  position: relative;
-  background: #fff;
-}
-.corporate-home > section:nth-child(2) .eyebrow {
-  padding-top: 0.5rem;
-}
-.corporate-home > section:nth-child(2) h2 {
-  max-width: 25ch;
-}
+
 .corporate-home #productos {
-  background: #f3f6f3;
-  border-block: 1px solid #e4ebe5;
+  background: var(--color-crema);
+  border-block: 1px solid var(--color-borde);
 }
+
+/* ---------- Sección Seguridad ---------- */
 .corporate-home #seguridad {
   position: relative;
-  background: #1b2520;
+  overflow: hidden;
+  border-block: 1px solid rgb(255 255 255 / 8%);
+}
+
+.corporate-home .security-lead {
+  max-width: 44ch;
+  margin-top: 1.15rem;
+  color: var(--text-on-dark-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.corporate-home .security-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  color: #86efac;
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.corporate-home .security-link:hover {
+  color: #bbf7d0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.corporate-home .security-list {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.corporate-home .security-item {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 3%);
+}
+
+.corporate-home .security-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgb(74 222 128 / 28%);
+  border-radius: 0.55rem;
+  background: rgb(74 222 128 / 10%);
+  color: #86efac;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.corporate-home .security-item dt {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f2f7f4;
+}
+
+.corporate-home .security-item dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-on-dark-muted);
+}
+
+/* ---------- Sección Propósito ---------- */
+.corporate-home #nosotros {
+  background: var(--color-crema);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.corporate-home .purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.corporate-home .purpose-card {
+  padding: 1.85rem;
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--shadow-card);
+}
+
+.corporate-home .purpose-tag {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #cce6d5;
+  background: #eaf6ee;
+  color: #0b6128;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.corporate-home .purpose-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--color-tinta);
+}
+
+.corporate-home .purpose-card p {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--color-tinta-suave);
+}
+
+.corporate-home .values-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.corporate-home .values-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+}
+
+.corporate-home .values-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.corporate-home .values-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-size: 0.825rem;
+  font-weight: 600;
+}
+
+.corporate-home .values-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-verde);
+}
+
+/* Callout contenido (evita doble franja oscura pegada al footer) */
+.corporate-home .demo-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid rgb(74 222 128 / 22%);
+  border-radius: 1.15rem;
   overflow: hidden;
 }
-.corporate-home #seguridad dl > div {
-  padding-left: 1.5rem;
-  border-left: 2px solid #549d6b;
-  border-bottom: 0;
-  padding-bottom: 0.3rem;
+
+.corporate-home .demo-callout-copy {
+  max-width: 36rem;
 }
-.corporate-home #nosotros {
-  background: #faf9f6;
+
+.corporate-home .demo-callout h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  color: #f2f7f4;
 }
-.corporate-home #nosotros .mt-9.grid > div {
-  padding: 1.75rem;
-  border-radius: 1rem;
-  background: white;
-  border: 1px solid #e7e7df;
-}
-.corporate-home #contacto address {
-  padding: 2rem;
-  background: #f4f7f4;
-  border: 1px solid #e0e9e1;
-  border-radius: 1.25rem;
+
+@media (max-width: 767px) {
+  .corporate-home .purpose-grid {
+    grid-template-columns: 1fr;
+  }
 }

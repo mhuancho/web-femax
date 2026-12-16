@@ -1,17 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
 ---
 
 <BaseLayout
   title="No encontramos esta página | FEMAX"
   description="La dirección solicitada no existe. Regresa al inicio de FEMAX."
-  ><main class="section container">
-    <p class="eyebrow mb-3">FEMAX</p><h1 class="max-w-4xl">No encontramos esta página</h1><div
-      class="prose mt-10 max-w-4xl"
-    >
-      <p>Revisa la dirección o explora los productos de FEMAX.</p><p>
-        <a class="btn" href="/">Volver al inicio</a>
-      </p>
-    </div>
-  </main></BaseLayout
 >
+  <main class="section container">
+    <div class="rounded-card border-borde bg-crema mx-auto max-w-2xl border p-8 text-center sm:p-12">
+      <p class="eyebrow mb-3 justify-center">Error 404</p>
+      <h1 class="text-3xl sm:text-4xl">No encontramos esta página</h1>
+      <p class="text-tinta-suave mx-auto mt-4 max-w-md">
+        Revisa la dirección o explora los productos y recursos de FEMAX desde el inicio.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="/">Volver al inicio</Button>
+        <Button href="/productos" secondary>Ver productos</Button>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

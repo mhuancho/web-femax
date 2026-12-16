@@ -9,268 +9,324 @@ import logo from "../../assets/logo.png";
   <div class="container">
     <div class="footer-invitation">
       <div>
-        <p class="footer-eyebrow">El siguiente paso empieza contigo</p><h2>
-          Conectemos con lo que necesita tu empresa.
-        </h2>
+        <p class="footer-eyebrow">Trabajemos juntos</p>
+        <h2>Conectemos con lo que necesita tu empresa.</h2>
       </div>
-      <a href="/contacto" class="footer-cta"
-        >Conversemos<svg
-          width="19"
-          height="19"
+      <a href="/contacto" class="footer-cta">
+        <span>Conversemos</span>
+        <svg
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.7"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
-          ><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"></path></svg
-        ></a
-      >
+        >
+          <path d="M5 12h14m-6-6 6 6-6 6"></path>
+        </svg>
+      </a>
     </div>
+
     <div class="footer-main">
       <div class="footer-brand">
-        <a href="/" aria-label="FEMAX, inicio"
-          ><Image src={logo} alt="FEMAX" height={64} class="footer-logo" /></a
-        ><p class="footer-description">Tecnología para conectar empresas, información y procesos.</p><a
-          class="footer-email"
-          href={"mailto:" + empresa.correo}>{empresa.correo}</a
-        >
-        <a class="footer-phone" href={empresa.telefonoHref}>{empresa.telefono}</a>
-      </div>{
+        <a href="/" aria-label="FEMAX, inicio">
+          <Image src={logo} alt="FEMAX" height={48} class="footer-logo" />
+        </a>
+        <p class="footer-description">Tecnología para conectar empresas, información y procesos.</p>
+        <div class="footer-contact-links">
+          <a class="footer-email" href={"mailto:" + empresa.correo}>{empresa.correo}</a>
+          <a class="footer-phone" href={empresa.telefonoHref}>{empresa.telefono}</a>
+        </div>
+      </div>
+
+      {
         navigation
           .filter((g) => g.label !== "Acceder")
           .map((group) => (
             <nav class="footer-nav" aria-label={"Pie: " + group.label}>
-              <>
-                <h2>{group.label}</h2>
-                <ul>
-                  {group.items
-                    .filter((i) => i.href)
-                    .map((item) => (
-                      <li>
-                        <a href={item.href}>{item.label}</a>
-                      </li>
-                    ))}
-                </ul>
-              </>
+              <h2>{group.label}</h2>
+              <ul>
+                {group.items
+                  .filter((i) => i.href)
+                  .map((item) => (
+                    <li>
+                      <a href={item.href}>{item.label}</a>
+                    </li>
+                  ))}
+              </ul>
             </nav>
           ))
       }
     </div>
+
     <div class="footer-company">
-      <span>{empresa.razonSocial}</span><span>{empresa.direccion}</span><span>{empresa.horarioCorto}</span>
+      <span>{empresa.razonSocial}</span>
+      <span>{empresa.direccion}</span>
+      <span>{empresa.horarioCorto}</span>
     </div>
+
     <div class="footer-bottom">
-      <p>© {new Date().getFullYear()} {empresa.razonSocial}. Todos los derechos reservados.</p><div>
-        <a href="/legal">Centro legal</a><a href="/legal/privacidad">Privacidad</a>
+      <p>© {new Date().getFullYear()} {empresa.razonSocial}. Todos los derechos reservados.</p>
+      <div class="footer-legal-links">
+        <a href="/legal">Centro legal</a>
+        <a href="/legal/privacidad">Privacidad</a>
         <a href="/libro-de-reclamaciones">Libro de Reclamaciones</a>
-      </div><a class="footer-back" href="#contenido">Volver arriba <span aria-hidden="true">↑</span></a>
+      </div>
+      <a class="footer-back" href="#contenido">
+        <span>Volver arriba</span>
+        <span class="footer-back-icon" aria-hidden="true">↑</span>
+      </a>
     </div>
   </div>
 </footer>
+
 <style>
   .corporate-footer {
-    padding: 0 0 6rem;
-    background: #0b1710;
-    border-top: 1px solid #80ae902b;
-    color: #edf6ef;
+    padding: 0 0 5.25rem;
+    background: #08100c;
+    border-top: 1px solid rgb(255 255 255 / 9%);
+    color: #eef5f0;
   }
+
   .footer-invitation {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 2rem;
-    padding: 3.5rem 0;
-    border-bottom: 1px solid #a7ccb223;
+    padding: clamp(2.5rem, 4.5vw, 3.5rem) 0;
+    border-bottom: 1px solid rgb(255 255 255 / 9%);
   }
+
   .footer-eyebrow {
-    font-size: 0.7rem;
-    font-weight: 650;
+    font-size: 0.72rem;
+    font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: #8fe5ab;
-    margin-bottom: 0.85rem;
+    color: #4ade80;
+    margin: 0 0 0.65rem;
   }
+
   .footer-invitation h2 {
-    max-width: 26ch;
-    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -0.035em;
+    max-width: 24ch;
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
   }
+
   .footer-cta {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 1.2rem;
-    min-height: 48px;
-    padding: 0.8rem 1.3rem;
-    background: #5ee08f;
-    border: 1px solid #8cedaf;
-    color: #092916;
-    font-size: 0.9rem;
-    font-weight: 650;
-    border-radius: 0.7rem;
+    gap: 0.65rem;
+    min-height: 46px;
+    padding: 0.7rem 1.35rem;
+    background: #4ade80;
+    border: 1px solid rgb(255 255 255 / 14%);
+    color: #05140b;
+    font-size: 0.925rem;
+    font-weight: 700;
+    border-radius: 0.625rem;
+    text-decoration: none;
     flex-shrink: 0;
-    transition: background 150ms;
+    transition:
+      background-color 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
   }
+
   .footer-cta:hover {
-    background: #8ef0ae;
+    background: #6ee79c;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -6px rgb(74 222 128 / 38%);
   }
+
   .footer-main {
     display: grid;
-    grid-template-columns: 1.65fr repeat(4, 1fr);
+    grid-template-columns: 1.55fr repeat(4, minmax(0, 1fr));
     gap: 2rem;
-    padding-block: 3.5rem 2.5rem;
+    padding-block: 3rem 2.25rem;
   }
+
   .footer-logo {
     width: auto;
-    height: 42px;
+    height: 36px;
+    display: block;
   }
+
   .footer-description {
-    max-width: 25ch;
-    margin-block: 1.2rem;
-    color: #b2c4b8;
-    font-size: 0.9rem;
-    line-height: 1.8;
+    max-width: 28ch;
+    margin: 1rem 0 1.25rem;
+    color: #9cb2a4;
+    font-size: 0.875rem;
+    line-height: 1.65;
   }
+
+  .footer-contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
   .footer-email,
   .footer-phone {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 36px;
     font-size: 0.85rem;
-    color: #c9e6d1;
+    color: #d3e5d9;
+    text-decoration: none;
     overflow-wrap: anywhere;
+    transition: color 150ms ease;
   }
+
   .footer-phone {
-    color: #b2c4b8;
+    color: #9cb2a4;
   }
+
   .footer-nav h2 {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    font-weight: 650;
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
+    font-weight: 700;
     text-transform: uppercase;
-    color: #f0f8f2;
-    margin-bottom: 0.9rem;
+    color: #f2f7f4;
+    margin: 0 0 0.85rem;
   }
+
   .footer-nav ul {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    gap: 0.1rem;
   }
+
   .footer-nav a {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0.4rem 0;
-    font-size: 0.8rem;
-    line-height: 1.55;
-    color: #b2c4b8;
-    transition: color 150ms;
+    min-height: 36px;
+    padding: 0.25rem 0;
+    font-size: 0.845rem;
+    line-height: 1.45;
+    color: #9cb2a4;
+    text-decoration: none;
+    transition: color 150ms ease;
   }
+
   .footer-nav a:hover,
   .footer-email:hover,
   .footer-phone:hover {
-    color: #96efb3;
+    color: #86efac;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+
   .footer-company {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    color: #9fb5a6;
-    font-size: 0.75rem;
-    padding: 1.2rem 0;
+    gap: 0.6rem 1.75rem;
+    color: #8aa193;
+    font-size: 0.8rem;
+    padding: 1.15rem 0;
+    border-top: 1px solid rgb(255 255 255 / 7%);
   }
+
   .footer-company span:first-child {
-    color: #c6d8cb;
+    color: #cbdcd0;
+    font-weight: 600;
   }
+
   .footer-bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid #a7ccb223;
-    color: #a4b9ab;
-    font-size: 0.7rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgb(255 255 255 / 8%);
+    color: #8aa193;
+    font-size: 0.78rem;
   }
-  .footer-bottom > div {
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-legal-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
+
   .footer-bottom a {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    min-height: 44px;
+    gap: 0.5rem;
+    min-height: 38px;
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
   }
+
   .footer-bottom a:hover {
-    color: #a2f2bd;
+    color: #86efac;
   }
+
   .footer-back {
-    color: #d4e9da;
+    color: #d2e4d8 !important;
+    font-weight: 600;
   }
-  .footer-back span {
+
+  .footer-back-icon {
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
-    border: 1px solid #ffffff20;
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 50%;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
   }
-  .corporate-footer :focus-visible {
-    outline: 2px solid #5ee08f;
-    outline-offset: 4px;
-    border-radius: 3px;
+
+  .footer-back:hover .footer-back-icon {
+    border-color: rgb(74 222 128 / 55%);
+    background: rgb(74 222 128 / 12%);
   }
-  @media (min-width: 1280px) {
-    .corporate-footer {
-      padding-bottom: 5rem;
-    }
-  }
+
   @media (max-width: 1023px) {
     .footer-main {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2.5rem 1.5rem;
+      gap: 2.25rem 1.5rem;
     }
     .footer-brand {
       grid-column: 1 / -1;
     }
     .footer-description {
-      max-width: 40ch;
+      max-width: 44ch;
     }
   }
+
   @media (max-width: 639px) {
     .footer-invitation {
       align-items: flex-start;
       flex-direction: column;
-      padding: 2.5rem 0;
-      gap: 1.5rem;
+      gap: 1.35rem;
     }
     .footer-main {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding-top: 2.5rem;
+      padding-top: 2.25rem;
     }
     .footer-company {
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
     .footer-bottom {
       align-items: flex-start;
       flex-direction: column;
-      padding-top: 1.5rem;
-    }
-    .footer-back {
-      margin-top: 0.25rem;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .footer-cta,
-    .footer-nav a {
-      transition: none;
     }
   }
 </style>

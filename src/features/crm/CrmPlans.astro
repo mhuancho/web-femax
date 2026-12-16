@@ -1,70 +1,108 @@
 ---
 import Button from "../../components/ui/Button.astro";
 import { plans, featureGroups, cardKeys, formatPEN } from "./plans";
+
 const features = featureGroups.flatMap((group) => group.features);
 const highlights = cardKeys
   .map((key) => features.find((feature) => feature.key === key))
   .filter((feature) => !!feature);
+
+const fallbackTaglines: Record<string, string> = {
+  trial: "Evalúa la plataforma sin compromiso inicial",
+  "corporativo-premium": "Operaciones con usuarios y sucursales ilimitados",
+  "corporativo-gold": "Capacidad total sin límites de comprobantes ni catálogo",
+};
+
+const tierMeta: Record<string, { badge: string; theme: string }> = {
+  trial: { badge: "Prueba", theme: "trial" },
+  emprendedor: { badge: "Inicial", theme: "emprendedor" },
+  pyme: { badge: "Crecimiento", theme: "pyme" },
+  "corporativo-estandar": { badge: "Corporativo", theme: "corp-std" },
+  "corporativo-premium": { badge: "Multisede", theme: "corp-prem" },
+  "corporativo-gold": { badge: "Ilimitado", theme: "corp-gold" },
+};
 ---
 
 <section class="section crm-plans" aria-labelledby="crm-plans-title">
   <div class="container">
     <div class="plans-intro">
-      <p class="eyebrow">Planes de FEMAX CRM</p><h2 id="crm-plans-title">Elige cómo quieres crecer.</h2><p>
+      <p class="eyebrow">Planes de FEMAX CRM</p>
+      <h2 id="crm-plans-title">Elige cómo quieres crecer.</h2>
+      <p>
         Encuentra el plan para tu operación. Revisa el precio mensual y compara sus capacidades antes de
         elegir.
       </p>
     </div>
+
     <div class="plans-grid">
       {
-        plans.map((plan, index) => (
-          <article class="plan-card">
-            <p class="plan-name">{plan.name}</p>
-            <p class="plan-price">
-              {plan.monthly === null ? (
-                <strong>{plan.priceLabel}</strong>
-              ) : (
-                <>
-                  <strong>{formatPEN(plan.monthly)}</strong>
-                  <span>/ mes</span>
-                </>
-              )}
-            </p>
-            {plan.tagline && <p class="plan-tagline">{plan.tagline}</p>}
-            <dl class="plan-highlights">
-              {highlights.map((feature) => (
-                <div>
-                  <dt>{feature.label}</dt>
-                  <dd>{String(feature.values[index])}</dd>
+        plans.map((plan, index) => {
+          const isTrial = plan.id === "trial";
+          const meta = tierMeta[plan.id] ?? { badge: "Plan", theme: "emprendedor" };
+          const tagline = plan.tagline ?? fallbackTaglines[plan.id];
+          return (
+            <article class={`plan-card plan-card--${meta.theme}`}>
+              <header class="plan-card-header">
+                <div class="plan-card-head">
+                  <p class="plan-name">{plan.name}</p>
+                  <span class="plan-badge">{meta.badge}</span>
                 </div>
-              ))}
-            </dl>
-            <Button
-              href={
-                "mailto:femaxxsac@gmail.com?subject=" +
-                encodeURIComponent(
-                  plan.id === "trial" ? "Prueba de FEMAX CRM" : "Plan " + plan.name + " de FEMAX CRM",
-                )
-              }
-              secondary
-            >
-              {plan.id === "trial" ? "Solicitar prueba" : "Consultar este plan"}
-            </Button>
-          </article>
-        ))
+
+                <p class="plan-price">
+                  {plan.monthly === null ? (
+                    <strong>{plan.priceLabel}</strong>
+                  ) : (
+                    <>
+                      <strong>{formatPEN(plan.monthly)}</strong>
+                      <span>/ mes</span>
+                    </>
+                  )}
+                </p>
+
+                <p class="plan-tagline">{tagline}</p>
+              </header>
+
+              <div class="plan-card-body">
+                <dl class="plan-highlights">
+                  {highlights.map((feature) => (
+                    <div>
+                      <dt>{feature.label}</dt>
+                      <dd>{String(feature.values[index])}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <Button
+                  href={
+                    "mailto:femaxxsac@gmail.com?subject=" +
+                    encodeURIComponent(
+                      isTrial ? "Prueba de FEMAX CRM" : "Plan " + plan.name + " de FEMAX CRM",
+                    )
+                  }
+                  secondary={plan.id !== "trial" && plan.id !== "pyme" && plan.id !== "corporativo-gold"}
+                >
+                  {isTrial ? "Solicitar prueba" : "Consultar este plan"}
+                </Button>
+              </div>
+            </article>
+          );
+        })
       }
     </div>
+
     <div class="comparison">
       <div class="comparison-heading">
         <div>
-          <p class="eyebrow">Compara antes de elegir</p><h3>Todos los planes, en una sola tabla.</h3><p>
-            Compara precios mensuales, capacidades y funcionalidades de los seis planes.
-          </p>
+          <p class="eyebrow">Compara antes de elegir</p>
+          <h3>Todos los planes, en una sola tabla.</h3>
+          <p>Compara precios mensuales, capacidades y funcionalidades de los seis planes.</p>
         </div>
       </div>
+
       <p class="comparison-hint" id="crm-comparison-hint">
         Desliza la tabla horizontalmente para ver todos los planes.
       </p>
+
       <div
         class="comparison-table-wrap"
         role="region"
@@ -74,22 +112,21 @@ const highlights = cardKeys
       >
         <table>
           <caption class="sr-only">Comparativa de precios mensuales y funcionalidades de FEMAX CRM</caption>
-          <thead
-            ><tr
-              ><th scope="col">Característica</th>{
+          <thead>
+            <tr>
+              <th scope="col">Característica</th>
+              {
                 plans.map((plan) => (
                   <th scope="col">
-                    <>
-                      <span>{plan.name}</span>
-                      <small>
-                        {plan.monthly === null ? plan.priceLabel : formatPEN(plan.monthly) + " / mes"}
-                      </small>
-                    </>
+                    <span class="th-plan-name">{plan.name}</span>
+                    <small>
+                      {plan.monthly === null ? plan.priceLabel : formatPEN(plan.monthly) + " / mes"}
+                    </small>
                   </th>
                 ))
-              }</tr
-            ></thead
-          >
+              }
+            </tr>
+          </thead>
           {
             featureGroups.map((group) => (
               <tbody>
@@ -105,11 +142,13 @@ const highlights = cardKeys
                       <td>
                         {typeof value === "boolean" ? (
                           <span class:list={["feature-state", { "feature-state--excluded": !value }]}>
-                            <span aria-hidden="true">{value ? "✓" : "—"}</span>
+                            <span class="feature-mark" aria-hidden="true">
+                              {value ? "✓" : "—"}
+                            </span>
                             {value ? "Incluido" : "No incluido"}
                           </span>
                         ) : (
-                          value
+                          <span class="feature-value">{value}</span>
                         )}
                       </td>
                     ))}
@@ -120,6 +159,7 @@ const highlights = cardKeys
           }
         </table>
       </div>
+
       <p class="comparison-note">
         Los importes corresponden a la cuota mensual. El alcance y las condiciones finales se confirman en la
         propuesta comercial.
@@ -127,202 +167,466 @@ const highlights = cardKeys
     </div>
   </div>
 </section>
+
 <style>
   .plans-intro {
     max-width: 42rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
   }
+
   .plans-intro h2 {
-    margin-top: 0.75rem;
+    margin-top: 0.65rem;
   }
+
   .plans-intro > p:last-child {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
     color: var(--color-tinta-suave);
   }
+
   .plans-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1.35rem;
   }
+
   .plan-card {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    padding: 1.7rem;
-    border: 1px solid #dce6de;
-    border-radius: 1rem;
-    background: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition:
+      border-color 180ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
   }
+
+  .plan-card:hover {
+    border-color: #9ec5ab;
+    box-shadow: 0 20px 42px -18px rgb(9 24 14 / 16%);
+    transform: translateY(-3px);
+  }
+
+  /* Cabecera a color de cada tarjeta */
+  .plan-card-header {
+    position: relative;
+    padding: 1.35rem 1.5rem 1.3rem;
+    border-bottom: 1px solid rgb(0 0 0 / 6%);
+  }
+
+  .plan-card-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--plan-accent, #1eb554);
+  }
+
+  .plan-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
   .plan-name {
+    margin: 0;
     font-size: 1rem;
-    font-weight: 700;
-    color: #183e25;
+    font-weight: 750;
+    letter-spacing: -0.015em;
   }
+
+  .plan-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
   .plan-price {
     display: flex;
     align-items: baseline;
-    gap: 0.4rem;
+    gap: 0.35rem;
     flex-wrap: wrap;
-    margin-top: 1rem;
+    margin: 0.8rem 0 0;
+    font-variant-numeric: tabular-nums;
   }
+
   .plan-price strong {
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
-    letter-spacing: -0.04em;
-    line-height: 1.2;
+    font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
   }
+
   .plan-price > span {
-    font-size: 0.85rem;
-    color: #58665d;
+    font-size: 0.84rem;
+    font-weight: 500;
   }
+
   .plan-tagline {
-    color: #58665d;
-    font-size: 0.85rem;
-    margin-top: 0.8rem;
+    min-height: 2.4rem;
+    margin: 0.55rem 0 0;
+    font-size: 0.83rem;
+    line-height: 1.45;
   }
+
+  /* ---------- Paleta progresiva por nivel ---------- */
+  /* 1. Trial: menta suave con acento verde */
+  .plan-card--trial {
+    --plan-accent: #1eb554;
+    border-color: #c2e2cd;
+  }
+  .plan-card--trial .plan-card-header {
+    background: linear-gradient(155deg, #e7f6ec 0%, #f3fbf5 100%);
+    border-bottom-color: #d0ead9;
+    color: #0d2b18;
+  }
+  .plan-card--trial .plan-badge {
+    background: #ffffff;
+    border: 1px solid #b8dfc5;
+    color: #0b6128;
+  }
+  .plan-card--trial .plan-price > span,
+  .plan-card--trial .plan-tagline {
+    color: #3f634c;
+  }
+
+  /* 2. Emprendedor: verde pino medio */
+  .plan-card--emprendedor {
+    --plan-accent: #4ade80;
+    border-color: #c5ded0;
+  }
+  .plan-card--emprendedor .plan-card-header {
+    background: linear-gradient(150deg, #13532c 0%, #0d3d20 100%);
+    color: #f3faf5;
+  }
+  .plan-card--emprendedor .plan-badge {
+    background: rgb(255 255 255 / 12%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    color: #d7f8e2;
+  }
+  .plan-card--emprendedor .plan-price > span,
+  .plan-card--emprendedor .plan-tagline {
+    color: #bce4ca;
+  }
+
+  /* 3. Pyme: esmeralda corporativo destacado */
+  .plan-card--pyme {
+    --plan-accent: #86efac;
+    border-color: #8ccca4;
+  }
+  .plan-card--pyme .plan-card-header {
+    background: linear-gradient(150deg, #0d7430 0%, #095523 100%);
+    color: #ffffff;
+  }
+  .plan-card--pyme .plan-badge {
+    background: #4ade80;
+    border: 1px solid rgb(255 255 255 / 20%);
+    color: #051c0d;
+  }
+  .plan-card--pyme .plan-price > span,
+  .plan-card--pyme .plan-tagline {
+    color: #cff5dc;
+  }
+
+  /* 4. Corporativo Estándar: bosque obsidiana */
+  .plan-card--corp-std {
+    --plan-accent: #4ade80;
+  }
+  .plan-card--corp-std .plan-card-header {
+    background: linear-gradient(150deg, #162b20 0%, #0e1e16 100%);
+    color: #f2f8f4;
+  }
+  .plan-card--corp-std .plan-badge {
+    background: rgb(74 222 128 / 14%);
+    border: 1px solid rgb(74 222 128 / 32%);
+    color: #9af3ba;
+  }
+  .plan-card--corp-std .plan-price > span,
+  .plan-card--corp-std .plan-tagline {
+    color: #acc2b4;
+  }
+
+  /* 5. Corporativo Premium: obsidiana esmeralda profundo */
+  .plan-card--corp-prem {
+    --plan-accent: #34d378;
+  }
+  .plan-card--corp-prem .plan-card-header {
+    background: linear-gradient(150deg, #0e2c1c 0%, #091b12 100%);
+    color: #f2f8f4;
+  }
+  .plan-card--corp-prem .plan-badge {
+    background: rgb(52 211 120 / 18%);
+    border: 1px solid rgb(74 222 128 / 42%);
+    color: #86efac;
+  }
+  .plan-card--corp-prem .plan-price > span,
+  .plan-card--corp-prem .plan-tagline {
+    color: #b1c9ba;
+  }
+
+  /* 6. Corporativo Gold: obsidiana + acento ámbar/dorado del isotipo FEMAXX */
+  .plan-card--corp-gold {
+    --plan-accent: #f0923b;
+    border-color: #d9c2a3;
+  }
+  .plan-card--corp-gold .plan-card-header {
+    background: linear-gradient(148deg, #1e1810 0%, #2a2012 52%, #111b15 100%);
+    color: #fffaf3;
+  }
+  .plan-card--corp-gold .plan-badge {
+    background: #f0923b;
+    border: 1px solid rgb(255 255 255 / 15%);
+    color: #1c1205;
+  }
+  .plan-card--corp-gold .plan-price strong {
+    color: #ffd59e;
+  }
+  .plan-card--corp-gold .plan-price > span,
+  .plan-card--corp-gold .plan-tagline {
+    color: #d6c5ae;
+  }
+  .plan-card--corp-gold :global(.btn) {
+    background: #1b1712;
+    border-color: #1b1712;
+    color: #ffd59e;
+  }
+  .plan-card--corp-gold :global(.btn:hover) {
+    background: #2b2217;
+    border-color: #2b2217;
+    color: #ffe4c2;
+  }
+
+  /* Cuerpo de tarjeta */
+  .plan-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.5rem 1.45rem;
+  }
+
   .plan-highlights {
-    margin-block: 1.5rem;
+    margin: 0 0 1.35rem;
   }
+
   .plan-highlights > div {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.25rem 0.7rem;
-    padding: 0.65rem 0;
-    border-top: 1px solid #e8eee9;
-    font-size: 0.8rem;
+    gap: 0.25rem 0.75rem;
+    padding: 0.62rem 0;
+    border-top: 1px solid #e9f0eb;
+    font-size: 0.83rem;
   }
+
+  .plan-highlights > div:first-child {
+    border-top: 0;
+    padding-top: 0.15rem;
+  }
+
   .plan-highlights dt {
-    color: #58665d;
+    color: var(--color-tinta-suave);
   }
+
   .plan-highlights dd {
-    font-weight: 650;
-    color: #213b29;
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-tinta);
+    font-variant-numeric: tabular-nums;
   }
-  .plan-card :global(.btn) {
+
+  .plan-card-body :global(.btn) {
     margin-top: auto;
     width: 100%;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
+
+  /* ---------- Comparativa ---------- */
   .comparison {
-    margin-top: 4rem;
+    margin-top: 3.75rem;
   }
+
   .comparison-heading {
     display: flex;
     align-items: end;
     justify-content: space-between;
     gap: 2rem;
   }
+
   .comparison-heading h3 {
-    margin-top: 0.65rem;
-    font-size: 1.6rem;
-  }
-  .comparison-heading p:last-child {
-    color: #58665d;
-    font-size: 0.9rem;
     margin-top: 0.6rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   }
+
+  .comparison-heading p:last-child {
+    color: var(--color-tinta-suave);
+    font-size: 0.925rem;
+    margin-top: 0.5rem;
+  }
+
   .comparison-hint {
-    margin-block: 1.3rem 0.7rem;
-    color: #4a6151;
+    margin: 1.1rem 0 0.65rem;
+    color: var(--color-tinta-suave);
     font-size: 0.8rem;
   }
+
+  @media (min-width: 1220px) {
+    .comparison-hint {
+      display: none;
+    }
+  }
+
   .comparison-table-wrap {
-    border: 1px solid #dce6de;
-    border-radius: 0.9rem;
+    margin-top: 1.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
     max-width: 100%;
     overflow-x: auto;
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
   }
+
   .comparison-table-wrap:focus-visible {
-    outline: 3px solid #168843;
+    outline: 2px solid var(--color-verde-oscuro);
     outline-offset: 4px;
   }
+
   table {
-    min-width: 72rem;
+    min-width: 68rem;
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
     font-size: 0.85rem;
   }
+
   th,
   td {
-    padding: 1rem 0.85rem;
+    padding: 0.9rem 0.85rem;
     overflow-wrap: anywhere;
     text-align: left;
     vertical-align: top;
-    border-bottom: 1px solid #e5ece6;
+    border-bottom: 1px solid #e7eee9;
   }
+
   thead th:first-child,
   tbody th[scope="row"] {
     position: sticky;
     left: 0;
-    width: 14rem;
+    width: 14.5rem;
     z-index: 1;
-    box-shadow: 1px 0 #dce6de;
+    box-shadow: 1px 0 var(--color-borde);
   }
+
   thead th {
-    color: #f0f8f2;
-    background: #163d25;
-    font-weight: 650;
+    color: #f2f7f4;
+    background: #0d2216;
+    font-weight: 700;
+    font-size: 0.85rem;
   }
+
+  .th-plan-name {
+    display: block;
+  }
+
   thead small {
     display: block;
-    margin-top: 0.4rem;
-    color: #bce4c8;
-    font-size: 0.8rem;
-    font-weight: 400;
-  }
-  tbody th[scope="row"] {
+    margin-top: 0.3rem;
+    color: #9be8b4;
+    font-size: 0.78rem;
     font-weight: 500;
-    color: #405547;
-    background: #fff;
+    font-variant-numeric: tabular-nums;
   }
+
+  tbody th[scope="row"] {
+    font-weight: 550;
+    color: #24372d;
+    background: #ffffff;
+  }
+
   tbody tr:nth-child(odd):not(.comparison-group),
   tbody tr:nth-child(odd) th[scope="row"] {
     background: #fafcfa;
   }
+
   tbody tr:hover:not(.comparison-group),
   tbody tr:hover th[scope="row"] {
-    background: #f0f7f1;
+    background: #f0f7f2;
   }
+
   .comparison-group th {
-    padding: 0.65rem 1.2rem;
-    background: #edf4ee;
-    color: #245532;
-    font-size: 0.8rem;
+    padding: 0.65rem 1rem;
+    background: #edf5ef;
+    color: #0b5a25;
+    font-size: 0.75rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .feature-state {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.4rem;
-    color: #116b31;
+    color: #0c652b;
     font-size: 0.8rem;
+    font-weight: 600;
   }
+
+  .feature-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #e5f5ea;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
   .feature-state--excluded {
-    color: #66736a;
+    color: #77877d;
+    font-weight: 500;
   }
+
+  .feature-state--excluded .feature-mark {
+    background: #f0f4f1;
+    color: #8b9a91;
+  }
+
+  .feature-value {
+    color: var(--color-tinta);
+    font-weight: 500;
+  }
+
   .comparison-note {
     margin-top: 1rem;
-    color: #66736a;
-    font-size: 0.8rem;
+    color: var(--color-tinta-suave);
+    font-size: 0.82rem;
   }
+
   @media (max-width: 1023px) {
     .plans-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .comparison-heading {
-      align-items: start;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
   }
+
   @media (max-width: 639px) {
     .plans-grid {
       grid-template-columns: 1fr;
     }
-    .plan-card {
-      padding: 1.4rem;
+    .plan-card-header,
+    .plan-card-body {
+      padding-inline: 1.25rem;
+    }
+    .plan-tagline {
+      min-height: 0;
     }
   }
 </style>

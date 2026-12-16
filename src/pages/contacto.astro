@@ -1,12 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactSection from "../components/sections/ContactSection.astro";
+import { empresa } from "../data/site";
 ---
 
 <BaseLayout
   title="Contacto y ventas | FEMAX"
   description="Contacta a FEMAX por correo, teléfono o WhatsApp. Consulta por CRM, APIs y futuras novedades de PSE."
-  ><main>
-    <section class="container pt-16"><h1>Hablemos de tu próximo proyecto.</h1></section><ContactSection />
-  </main></BaseLayout
 >
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>Contacto</span>
+          </nav>
+          <p class="eyebrow mb-2.5">Equipo FEMAX</p>
+          <h1>Hablemos de tu próximo proyecto.</h1>
+          <p class="text-tinta-suave mt-3 max-w-2xl text-base leading-relaxed">
+            Escríbenos o llámanos para coordinar una demostración de FEMAX CRM, resolver dudas de FEMAX APIs o
+            consultar por soluciones a medida.
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Resumen de atención">
+          <p class="hero-panel-label">Horario y canales</p>
+          <dl class="hero-panel-list">
+            <div class="hero-panel-row">
+              <dt>Atención</dt>
+              <dd>{empresa.horarioCorto}</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Canales</dt>
+              <dd>Correo · Teléfono · WhatsApp</dd>
+            </div>
+            <div class="hero-panel-row">
+              <dt>Ubicación</dt>
+              <dd>{empresa.direccion}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <ContactSection standalone />
+  </main>
+</BaseLayout>

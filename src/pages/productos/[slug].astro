@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { products } from "../../data/products";
 import Button from "../../components/ui/Button.astro";
 import ProductStatus from "../../components/products/ProductStatus.astro";
+import ProductIcon from "../../components/products/ProductIcon.astro";
 import ApiDetails from "../../features/apis/components/ApiDetails.astro";
 import CrmDetails from "../../features/crm/CrmDetails.astro";
 import PseDetails from "../../features/pse/PseDetails.astro";
@@ -11,19 +12,71 @@ export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product: p } = Astro.props;
+
+const quickFacts: Record<
+  string,
+  { label: string; rows: [string, string][]; footerLabel: string; footerHref: string }
+> = {
+  crm: {
+    label: "Ficha rápida · CRM",
+    rows: [
+      ["Disponibilidad", "Activo y operativo"],
+      ["Planes", "Trial 15 días + 5 planes mensuales"],
+      ["Alcance", "CRM, POS, inventario y facturación"],
+      ["Documentación", "Términos y 4 anexos vigentes"],
+    ],
+    footerLabel: "Comparar planes y precios ↓",
+    footerHref: "#crm-plans-title",
+  },
+  apis: {
+    label: "Ficha rápida · APIs",
+    rows: [
+      ["Modelo de consumo", "1 token por consulta exitosa"],
+      ["Consultas fallidas", "0 tokens descontados"],
+      ["Lotes masivos", "Hasta 100 documentos por envío"],
+      ["Inicio", "Plan Free + paquetes desde PEN 10.00"],
+    ],
+    footerLabel: "Ver paquetes y simulador ↓",
+    footerHref: "#consumo",
+  },
+  pse: {
+    label: "Ficha rápida · PSE",
+    rows: [
+      ["Estado actual", "En desarrollo"],
+      ["Registro y acceso", "No habilitados todavía"],
+      ["Lanzamiento", "Sin fecha confirmada"],
+      ["Documentos legales", "6 documentos preliminares"],
+    ],
+    footerLabel: "Ver documentos preliminares →",
+    footerHref: "/legal/pse",
+  },
+};
+
+const facts = quickFacts[p.id];
 ---
 
 <BaseLayout title={p.name + " | FEMAX"} description={p.description}>
   <main>
-    <section class="section dark bg-carbon text-white" data-spotlight="dark">
-      <div class="container">
-        <nav aria-label="Ruta de navegación" class="mb-9 text-sm text-gray-300">
-          <a href="/">Inicio</a> / <a href="/productos">Productos</a> / <span>{p.name}</span>
-        </nav>
-        <div class="max-w-3xl">
-          <ProductStatus status={p.status} />
-          <p class="eyebrow mt-6 mb-3">{p.name}</p>
-          <h1>
+    <section class="product-hero dark bg-carbon text-white" data-spotlight="dark">
+      <div class="page-hero-grid container">
+        <div class="page-hero-main">
+          <nav aria-label="Ruta de navegación" class="page-breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/productos">Productos</a>
+            <span class="page-breadcrumb-sep" aria-hidden="true">/</span>
+            <span>{p.name}</span>
+          </nav>
+
+          <div class="product-hero-meta">
+            <span class="product-hero-icon" aria-hidden="true">
+              <ProductIcon id={p.id} />
+            </span>
+            <p class="eyebrow">{p.name}</p>
+            <ProductStatus status={p.status} />
+          </div>
+
+          <h1 class="mt-4">
             {
               p.id === "apis"
                 ? "Conecta tus sistemas con información mediante una sola integración."
@@ -32,8 +85,10 @@ const { product: p } = Astro.props;
                   : "FEMAX PSE — Próximamente"
             }
           </h1>
-          <p class="my-6 text-lg text-gray-300">{p.description}</p>
-          <div class="flex flex-wrap gap-3">
+
+          <p class="product-hero-desc">{p.description}</p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
             {
               p.accessUrl && p.status === "available" && (
                 <Button href={p.accessUrl}>Acceder a la plataforma</Button>
@@ -49,41 +104,188 @@ const { product: p } = Astro.props;
             <Button
               href={"mailto:femaxxsac@gmail.com?subject=" + encodeURIComponent("Información de " + p.name)}
               secondary
-              >{
+            >
+              {
                 p.id === "crm"
                   ? "Solicitar demostración"
                   : p.id === "pse"
                     ? "Consultar futuras novedades"
                     : "Información comercial"
-              }</Button
-            >
+              }
+            </Button>
           </div>
+
           {
             p.id === "crm" && !p.accessUrl && (
-              <p class="mt-5 text-sm text-gray-300">
+              <p class="mt-4 text-sm text-[#a9bdb0]">
                 Para acceder al CRM, solicita el enlace de tu plataforma al equipo FEMAX.
               </p>
             )
           }
         </div>
+
+        {
+          facts && (
+            <aside class="hero-panel hero-panel--dark" aria-label={facts.label}>
+              <p class="hero-panel-label">{facts.label}</p>
+              <dl class="hero-panel-list">
+                {facts.rows.map(([k, v]) => (
+                  <div class="hero-panel-row">
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div class="hero-panel-footer">
+                <a href={facts.footerHref} class="text-xs font-semibold text-[#86efac] hover:underline">
+                  {facts.footerLabel}
+                </a>
+                <a href={p.legalSection} class="text-xs font-semibold text-[#a9bdb0] hover:underline">
+                  Legal →
+                </a>
+              </div>
+            </aside>
+          )
+        }
       </div>
     </section>
+
     <section class="section">
-      <div class="container grid gap-8 md:grid-cols-2">
-        <h2>{p.id === "pse" ? "Beneficios proyectados y alcance futuro" : "Capacidades de " + p.name}</h2><ul
-          class="divide-borde divide-y"
-        >
-          {p.features.map((feature) => <li class="py-4 first:pt-0">{feature}</li>)}
+      <div class="container grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div>
+          <p class="eyebrow mb-3">{p.id === "pse" ? "Alcance previsto" : "Capacidades clave"}</p>
+          <h2>{p.id === "pse" ? "Beneficios proyectados y alcance futuro" : "Capacidades de " + p.name}</h2>
+        </div>
+
+        <ul class="capabilities-grid">
+          {
+            p.features.map((feature) => (
+              <li class="capability-item">
+                <span class="capability-check" aria-hidden="true">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span>{feature}</span>
+              </li>
+            ))
+          }
         </ul>
       </div>
     </section>
+
     {p.id === "apis" ? <ApiDetails /> : p.id === "crm" ? <CrmDetails /> : <PseDetails />}
+
     <section class="section">
-      <div class="border-borde container flex flex-wrap justify-between gap-8 border-t pt-10">
-        <Button href={p.legalSection} secondary
-          >{"Ver documentación legal de " + p.name}</Button
-        >
+      <div class="container">
+        <div class="product-legal-card">
+          <div>
+            <p class="eyebrow mb-2">Transparencia documental</p>
+            <h2 class="text-xl sm:text-2xl">Documentación legal de {p.name}</h2>
+            <p class="text-tinta-suave mt-2 max-w-2xl text-sm">
+              Revisa términos, niveles de servicio, política de uso aceptable y responsabilidades de este
+              producto.
+            </p>
+          </div>
+          <Button href={p.legalSection} secondary>{"Ver documentación legal de " + p.name}</Button>
+        </div>
       </div>
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  .product-hero {
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    border-bottom: 1px solid rgb(255 255 255 / 9%);
+  }
+
+  .product-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .product-hero-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgb(74 222 128 / 30%);
+    border-radius: 0.65rem;
+    background: rgb(74 222 128 / 11%);
+    color: #4ade80;
+  }
+
+  .product-hero-desc {
+    margin-top: 1rem;
+    max-width: 54ch;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-on-dark-muted);
+  }
+
+  .capabilities-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .capability-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.05rem 1.15rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.85rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(9 20 14 / 3%);
+    font-size: 0.925rem;
+    font-weight: 500;
+    line-height: 1.48;
+    color: var(--color-tinta);
+  }
+
+  .capability-check {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 0.05rem;
+    border-radius: 999px;
+    background: #eaf6ee;
+    color: var(--color-verde-oscuro);
+  }
+
+  .product-legal-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-card);
+    background: var(--color-crema);
+  }
+
+  @media (max-width: 639px) {
+    .capabilities-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
