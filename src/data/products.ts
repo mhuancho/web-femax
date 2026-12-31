@@ -74,10 +74,10 @@ export const products: Product[] = [
     legalSection: "/legal/yapago",
     summary: "Valida todos tus pagos desde una sola aplicación móvil con aviso por voz.",
     description:
-      "Valida todos tus pagos desde una sola aplicación móvil leyendo las notificaciones de cobro y anunciando por voz quién te yapeó, plineó o sipeó.",
+      "Valida los pagos recibidos desde una sola aplicación móvil leyendo las notificaciones de cobro y anunciando por voz quién te yapeó o sipeó.",
     features: [
       "Validación de todos tus pagos desde una sola aplicación móvil",
-      "Aviso por voz automático indicando quién te yapeó, plineó o sipeó",
+      "Aviso por voz automático indicando quién te yapeó o sipeó",
       "Lectura de notificaciones en tiempo real en tu dispositivo",
       "Confirmación rápida en caja o mostrador sin revisar el teléfono",
       "Mayor agilidad y control en tus cobros digitales diarios",

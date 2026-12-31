@@ -21,7 +21,7 @@ YapaGo permite configurar dispositivos y fuentes compatibles, procesar notificac
 
 YapaGo **detecta información presente en una notificación**. No accede a cuentas bancarias, no inicia sesión en billeteras, no mueve ni custodia dinero y no confirma que los fondos hayan ingresado o estén disponibles. Un aviso, registro, comprobante o coincidencia no constituye confirmación bancaria. El comercio debe verificar el abono en la aplicación, cuenta o canal oficial del proveedor financiero antes de entregar productos, prestar servicios o declarar pagada una deuda.
 
-FEMAXX no es propietaria ni representante de Yape, Plin, SIP u otras aplicaciones mencionadas. Sus marcas, notificaciones, servicios, disponibilidad y reglas pertenecen a sus respectivos titulares.
+FEMAXX no es propietaria ni representante de las billeteras o aplicaciones de pago compatibles. Sus marcas, notificaciones, servicios, disponibilidad y reglas pertenecen a sus respectivos titulares.
 
 ## 3. Cuenta, personal y dispositivos
 
