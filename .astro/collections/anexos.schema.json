@@ -1,31 +1,37 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "badge": {
-      "type": "string"
-    },
-    "titulo": {
-      "type": "string"
-    },
-    "description": {
-      "type": "string"
-    },
-    "seccionRelacionada": {
-      "type": "string"
-    },
-    "notaReferencia": {
-      "type": "string"
-    },
-    "$schema": {
-      "type": "string"
+  "$ref": "#/definitions/anexos",
+  "definitions": {
+    "anexos": {
+      "type": "object",
+      "properties": {
+        "badge": {
+          "type": "string"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "seccionRelacionada": {
+          "type": "string"
+        },
+        "notaReferencia": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "badge",
+        "titulo",
+        "description",
+        "seccionRelacionada",
+        "notaReferencia"
+      ],
+      "additionalProperties": false
     }
   },
-  "required": [
-    "badge",
-    "titulo",
-    "description",
-    "seccionRelacionada",
-    "notaReferencia"
-  ]
+  "$schema": "http://json-schema.org/draft-07/schema#"
 }

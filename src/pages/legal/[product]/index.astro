@@ -36,7 +36,9 @@ const documents = (await legalDocuments()).filter((d) => d.product === product.i
                   ? "Consulta los términos, sus cuatro anexos y la política de privacidad de FEMAX APIs. Versión 1.0 · Vigencia desde el 20/11/2026."
                   : product.id === "pse"
                     ? "Los documentos siguientes no están vigentes: son preliminares de un producto en desarrollo."
-                    : "Los documentos siguientes no están vigentes: son documentos preliminares pendientes de revisión y aprobación legal."
+                    : product.id === "yapago"
+                      ? "Términos, privacidad y cuatro documentos complementarios de YapaGo. Vigentes desde el 01/01/2027."
+                      : "Los documentos siguientes no están vigentes: son documentos preliminares pendientes de revisión y aprobación legal."
             }
           </p>
         </div>
@@ -60,7 +62,9 @@ const documents = (await legalDocuments()).filter((d) => d.product === product.i
                     ? "01/12/2026"
                     : product.id === "apis"
                       ? "20/11/2026"
-                      : "No vigente · Preliminar"
+                      : product.id === "yapago"
+                        ? "01/01/2027"
+                        : "No vigente · Preliminar"
                 }
               </dd>
             </div>

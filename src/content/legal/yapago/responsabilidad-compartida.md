@@ -1,22 +1,46 @@
 ---
 product: yapago
-title: "Anexo I — Responsabilidad compartida"
-description: "Anexo I — Responsabilidad compartida de YapaGo. Documento preliminar no vigente, pendiente de revisión legal."
+title: "Responsabilidad compartida en YapaGo"
+description: "Responsabilidades de FEMAXX y de la empresa cliente para operar YapaGo con autorización, seguridad y validación humana."
 slug: responsabilidad-compartida
-status: preliminary
+status: original
+version: "1.0"
+effectiveDate: "2027-01-01"
 order: 1
 ---
 
-> Documento preliminar no vigente. Pendiente de revisión legal y aprobación antes de su aplicación. No sustituye las condiciones informadas por las plataformas de pago de terceros.
+## 1. Principio general
 
-## Responsabilidad de FEMAX
+FEMAXX desarrolla y opera los componentes de YapaGo bajo su control. La empresa cliente administra sus usuarios, fuentes de pago autorizadas, dispositivos y decisiones comerciales. Cada parte protege la información a la que accede y responde por las decisiones y acciones que le corresponden.
 
-Definir el mantenimiento de la aplicación móvil YapaGo, las actualizaciones de compatibilidad y la seguridad del software desarrollado por FEMAX, conforme al alcance operativo verificado.
+## 2. Responsabilidades de FEMAXX
 
-## Responsabilidad del usuario
+FEMAXX debe:
 
-El usuario administra su equipo móvil, los permisos de acceso a notificaciones, la conectividad, el volumen y salida de audio para los avisos por voz, así como la verificación final de sus abonos en las cuentas o billeteras de terceros.
+- Mantener los servicios de YapaGo bajo su control y aplicar medidas de seguridad razonables para el tipo de información tratada.
+- Proporcionar las funciones y controles descritos en la oferta vigente, documentar cambios relevantes y atender solicitudes por los canales publicados.
+- Restringir el tratamiento a las finalidades del servicio y a las instrucciones válidas de la empresa cuando actúe como encargada del tratamiento.
+- Gestionar incidentes de seguridad, accesos y solicitudes de derechos de acuerdo con su rol y la normativa aplicable.
+- Informar cuando cambios de Android o de terceros puedan afectar fuentes compatibles, sin prometer que una notificación externa se mantendrá inalterada.
 
-## Validación previa
+## 3. Responsabilidades de la empresa cliente
 
-Las obligaciones específicas y límites de responsabilidad deberán formalizarse antes de aprobar la versión vigente de este anexo.
+La empresa debe:
+
+- Tener autorización para vincular la empresa, sus sucursales, cuentas y dispositivos; mantener sus datos correctos y administrar usuarios con permisos mínimos.
+- Informar a sus trabajadores y a las personas cuyos datos de pago incorpora, y contar con la base legal y autorizaciones requeridas.
+- Asegurar que cada usuario conceda el permiso de Android y el consentimiento dentro de YapaGo antes de capturar notificaciones.
+- Mantener seguros el teléfono, sus cuentas y sus credenciales; revisar permisos, restricciones de batería, conectividad y volumen de los avisos.
+- Verificar cada pago en la fuente oficial antes de entregar un producto o servicio. YapaGo no confirma el abono ni reemplaza la conciliación contable.
+- Definir quién puede acceder a los datos de pagadores, historial, exportaciones y comprobantes de suscripción, y solicitar la baja de accesos que ya no correspondan.
+- Conservar exportaciones necesarias y comunicar a FEMAXX errores de datos o incidentes con la información mínima necesaria.
+
+## 4. Personal y roles de protección de datos
+
+La empresa cliente determina las finalidades empresariales del historial de pagos y responde por informar a su personal y por sus decisiones de acceso. FEMAXX administra la identidad, seguridad y operación de la plataforma y puede tratar los registros de pagos por cuenta de la empresa para prestar el servicio. Las partes deben formalizar en el contrato o anexo de tratamiento las instrucciones, categorías de datos, subencargados y atención de derechos que correspondan.
+
+## 5. Dependencias de terceros
+
+El sistema operativo, el fabricante del teléfono, las redes y las aplicaciones financieras no están controlados por FEMAXX. Sus cambios, interrupciones, filtros, formatos y políticas pueden afectar la captura, sincronización o voz. Cada usuario debe mantener Android y YapaGo actualizados y revisar las notificaciones y el historial oficial de sus cuentas financieras.
+
+**Vigencia:** 1 de enero de 2027. **Versión:** 1.0.

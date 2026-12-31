@@ -35,7 +35,7 @@ const legalDescriptions: Record<string, string> = {
   crm: "Términos vigentes y cuatro anexos",
   apis: "Condiciones, SLA y privacidad",
   pse: "Documentos preliminares en revisión",
-  yapago: "Documentos preliminares en revisión",
+  yapago: "Términos, privacidad y documentos vigentes",
 };
 
 export const navigation: NavGroup[] = [
@@ -112,7 +112,7 @@ export const navigation: NavGroup[] = [
         label: p.name,
         href: p.legalSection,
         description: legalDescriptions[p.id],
-        badge: p.status === "coming-soon" || p.id === "yapago" ? "Preliminar" : undefined,
+        badge: p.status === "coming-soon" ? "Preliminar" : undefined,
       })),
       {
         label: "Política de privacidad",

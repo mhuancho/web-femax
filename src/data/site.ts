@@ -4,11 +4,12 @@
 
 export const empresa = {
   razonSocial: "FEMAXX S.A.C.",
+  ruc: "20616301862",
   nombreComercial: "FeMaxx",
   correo: "femaxxsac@gmail.com",
   telefono: "+51 922 030 906",
   telefonoHref: "tel:+51922030906",
-  direccion: "Av. Petit Thouars, 9 - 6",
+  direccion: "Av. Du Petit Thouars N.° 1306, Urb. Santa Beatriz, Lima, Lima, Lima, Perú",
   horario: "Lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
   horarioCorto: "Lun a Vie, 9:00 a.m. – 6:00 p.m.",
 } as const;
